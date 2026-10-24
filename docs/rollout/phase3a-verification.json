@@ -1,0 +1,56 @@
+{
+  "verifiedAt": "2026-10-18T14:00:29.704Z",
+  "scope": "Synthetic takeoff intake and reviewed measurement foundation",
+  "implemented": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiTests": {
+    "passed": 61,
+    "failed": 0
+  },
+  "totalTests": 89,
+  "browserChecks": {
+    "passed": 13,
+    "failed": 0,
+    "pageErrors": 0
+  },
+  "build": {
+    "passed": true,
+    "modules": 1607,
+    "splitTakeoffWorkspace": true
+  },
+  "independentReview": {
+    "completed": true,
+    "findings": 1,
+    "resolved": 1,
+    "remainingMaterialFindings": 0,
+    "regression": "Archive while waiting on job lock; fresh locked read now blocks calculation"
+  },
+  "recovery": {
+    "coherentSnapshot": true,
+    "takeoffsMatch": true,
+    "takeoffs": 1,
+    "takeoffVersions": 3,
+    "calculationsReproduced": true,
+    "reviewedHandoffReproduced": true,
+    "replayWithoutDuplicate": true
+  },
+  "preview": {
+    "recordsPreserved": true,
+    "fixtureReset": false,
+    "adminLoginPassed": true,
+    "sourceScanGate": true,
+    "priorWorkspacesRetained": true,
+    "accountingRetained": true,
+    "readyStatus": 200
+  },
+  "financialPostings": 0,
+  "externalProviderCalls": 0,
+  "automaticRoofExtraction": false,
+  "fieldVerificationClaimed": false,
+  "productionAcceptance": false,
+  "nextSlice": "P3B controlled estimating quantity bindings"
+}

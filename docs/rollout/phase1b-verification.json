@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-16",
+  "slice": "P1B",
+  "status": "implemented; synthetic development verified; external provider acceptance pending",
+  "provider_choice": "undecided; provider-neutral",
+  "released": false,
+  "real_data_ready": false,
+  "checks": [
+    {
+      "command": "npm test (services/roof-api)",
+      "exit_code": 0,
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "scope": "OIDC cryptographic loopback issuer, real PostgreSQL, HTTP injection, session persistence, live grants, CSRF, migrations, RLS, commands, dump/restore"
+    },
+    {
+      "command": "npm test (workspace root)",
+      "exit_code": 0,
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "scope": "ledger calculations and posting/replay invariants"
+    },
+    {
+      "command": "npm run build (workspace root)",
+      "exit_code": 0,
+      "scope": "React production build and 13 public-document links"
+    }
+  ],
+  "acceptance": {
+    "oidc_pkce_state_nonce_signatures": "confirmed with controlled test issuer",
+    "issuer_audience_expiry_rejection": "confirmed",
+    "prepublished_signing_key_rotation": "confirmed without adapter restart",
+    "server_owned_session_persistence": "confirmed across application adapter restart",
+    "absolute_idle_expiry_and_logout": "confirmed",
+    "current_grants_before_receipt_replay": "confirmed",
+    "current_active_branch_assignments": "confirmed",
+    "cross_company_scope_denial": "confirmed",
+    "csrf_and_origin": "confirmed",
+    "secure_host_cookie_configuration": "confirmed by endpoint response; deployed browser/TLS unverified",
+    "operator_bootstrap_and_runtime_denial": "confirmed",
+    "audit_append_only_runtime": "confirmed",
+    "transient_sessions_cleared_on_restore": "confirmed; source session preserved",
+    "external_provider_login": "unverified; provider undecided",
+    "protected_ui": "not implemented; P1D",
+    "private_documents": "not implemented; P1C"
+  },
+  "independent_review": {
+    "agent": "phase1b_identity_review",
+    "scope": "identity adapter, HTTP/startup integration, migration, provisioning, tests and recovery follow-up",
+    "important_findings": 0,
+    "mode": "read-only; no shared-database execution"
+  },
+  "external_effects": {
+    "identity_registration": false,
+    "deployment": false,
+    "live_import": false,
+    "provider_send": false,
+    "payments": false
+  },
+  "limitations": [
+    "One tenant/entity assignment per issuer/subject",
+    "RS256 signing only",
+    "No provider logout, MFA/step-up acceptance or production load test",
+    "No company administrator membership-edit interface",
+    "Membership change applies to subsequent authenticated requests; already in-flight work may complete",
+    "Public React preview remains synthetic until P1D"
+  ],
+  "sources": [
+    "https://github.com/panva/openid-client/blob/main/docs/functions/authorizationCodeGrant.md",
+    "https://github.com/panva/openid-client/blob/main/docs/functions/buildAuthorizationUrl.md"
+  ],
+  "implementation_files": {
+    "services/roof-api/src/auth/identity.ts": "4a2608e5cb0571cf11eb2c00941fee0b5d8c5f1adba6aa21cc83e3362e1af05b",
+    "services/roof-api/src/http/app.ts": "32ec68a1149b51e576f3ed2e3d8779d3b3ed787fefb0c59d956c287ce502fe0d",
+    "services/roof-api/src/server.ts": "e2c1a258aa3be910a57fd1f7fc7b5bac25e5a8cc5dc650772ddbc956357ec278",
+    "services/roof-api/src/db/migrations/002_identity_sessions.sql": "30797c0d1f0b38bde547343eeaa57c4f62bda30954cc98cb6aaf66fc5da8b719",
+    "services/roof-api/scripts/provision-identity.ts": "09e4cfdfef3241cc216662c80f5d3f9612be1e21fa9af214087c25d9c1a0aefd",
+    "services/roof-api/scripts/verify-restore.ts": "9b07b9322375447797389e15e73dbfe4a36ee2d6c79dd00219afc1e0172b1a69",
+    "services/roof-api/tests/identity.test.ts": "650a75c76f4fdf23ac84b5b7fa9f58837c56112dac37d9aeb790af194c639f0f",
+    "services/roof-api/tests/helpers/issuer.ts": "acc8df1b5566fd6999fb3e90e323adcc3e5627a734141529296d3947f96c2517",
+    "services/roof-api/tests/recovery.test.ts": "cd5b77ba30bca3cb0a252b907234e5eeb7f45d43ef9a6f459b53f9f20de1a52c"
+  }
+}

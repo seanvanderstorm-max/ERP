@@ -1,0 +1,35 @@
+# Phase 5G — controlled cash shadow posting and reversals
+
+Implemented October 21, 2026 for local synthetic development. QuickBooks remains authoritative. Production remains unreleased.
+
+## Delivered
+
+Cash shadow ledger is a separate protected workspace with posting policies, posting requests, reversals and replacements. Policies require exact current accepted USD accrual financial foundation, an open period, distinct typed bank/AR/unapplied liability accounts, explicit supported treatments, private authority evidence and independent approval. A separate post action requires current authority, exact approved hash and an explicitly enabled marked loopback synthetic runtime.
+
+Receipt recognition debits bank and credits unapplied liability. Receipt allocation debits unapplied liability and credits invoice AR. Credit allocation debits source credit AR and credits invoice AR, preserving zero aggregate AR movement because the original credit was already recognized in Phase 5E. Invoice allocation rows preserve customer, invoice/version, funding/version, job, branch, contract and exact AR journal identity. Neither observed receipt evidence nor a synthetic bank debit establishes collected or cleared funds.
+
+Every post retains an immutable journal, reviewed request, version and command receipt in one transaction. A shared entity lock serializes admission with cash preparation and AR corrections. Competing commands cannot duplicate a source; exact retries return the retained command result. Posted records cannot be edited. A reversal exactly swaps original rows using independently reviewed current-period authority. Receipt applications must reverse before their receipt; cash and credit applications must reverse before their upstream AR journal. Replacements require a reversed target and a new accepted version of the same preparation under compatible retained accounts. Phase 5F claims remain reserved throughout corrections/reversals; no downstream replacement is automatic.
+
+Reports show synthetic bank, unapplied liability and AR movement, receipt allocations, credit transfers, per-customer activity, source correction/posting status, trial balance and three control differences. Unknown openings, unreconciled statements, unverified collection/bank clearance and QuickBooks production authority remain explicit. Existing AP/AR reports and preparation records are unchanged.
+
+Migration 032 adds four forced-RLS tables, bringing the runtime total to 100. Only mutable request preparation fields are updateable; journal/version/command history is append-only. New cash-shadow grants supplement current entity/branch, billing, AR, cash and private-document authority. Recovery validates historical pins and hashes, actual private bytes, source-derived rows, exact reversal/replacement relationships, independent reviews, temporal references, active dependency ordering and command/journal correspondence in the same coherent database snapshot as earlier modules.
+
+## Evidence
+
+The baseline protected-route check failed with the expected HTTP 404 before implementation. Focused tests then covered the public route, empty report, current access/private evidence, exact movements, explicit policy/typed controls, independent review, runtime gating, competing requests/replay, reversal dependencies, pending corrections/new-version replacement, optimistic edits/atomic rollback and coherent restore. The focused run passed ten cases and exposed one test expectation mismatch: missing branch authority correctly returned the existing FINANCE_ENTITY_SCOPE code. That expectation was corrected; its complete access/private-proof scenario passed on recheck. The complete API regression passed all 346 tests with zero failures, cancellations or skips in 1,362,716.4604 ms (about 22.7 minutes). With 29 application tests, all 375 unique tests passed. See [verification](phase5g-verification.json).
+
+Eight Chrome workflow groups passed with two actual cookie/OIDC identities: separate policy review; independent acceptance; lost committed post response/retry without duplication; partial receipt and zero-net credit transfer; private audit download; linked reversal; mobile lazy history; and CSRF/logout. The original 250-version/100-row history scenario also passed. One independent reviewer caught a UI source-selector lookup error; it was corrected, browser-tested and rechecked with no remaining important findings.
+
+Coherent restore matched four cash posting requests, thirteen versions and two journals, including a pending reversal; exact original post replay did not duplicate a journal. Preview admin/admin login, all four cash posting tabs, mobile layout, prior workspaces, /demo accounting, logout and health/readiness passed. No business fixtures were inserted into preview. Existing record/private-byte/audit/history preservation hashes match, including Phase 5F cash preparation tables. All 57 public files passed private-data/internal-source boundary checks.
+
+See [browser](phase5g-browser-verification.json), [restore](phase5g-restore-verification.json), [preservation](phase5g-preview-preservation.json), [preview](phase5g-preview-login.json), [public boundary](phase5g-public-build-scan.json), and the [implementation contract](PHASE-5G-IMPLEMENTATION-CONTRACT.md).
+
+Preview: http://127.0.0.1:8787/workspace, Cash shadow ledger, synthetic admin/admin. The sponsor subsequently authorized website-asset publication after each completed phase at erp.seanharris.net and confirmed no hosted API. That public deployment is tracked separately; /demo is the website landing while the protected API remains local. No commit, bank/payment call, external message, collection, verified bank clearance, production financial posting or QuickBooks write occurred. Production identity/scanning, company/controller acceptance, opening balances, actual provider reconciliation and complete pilot sign-off remain open.
+
+Proposed next slice: [Phase 5H — customer balance reconciliation and statement preparation](PHASE-5H-NEXT-SLICE.md).
+
+## Website publication
+
+After technical verification, the sponsor explicitly requested publication after each completed phase and confirmed website assets only. Published at https://erp.seanharris.net, Netlify deploy 6ad9142ae78035decc16d1a0. ERP is now the primary custom domain; roof.seanharris.net remains an alias. Managed DNS and wildcard TLS coverage were verified. The first public check showed the root index taking precedence over the demo redirect; adding force=true and publishing a corrected snapshot resolved it. Final actual Chrome checks passed HTTPS, root302-to-/demo, accounting screens, mobile layout, public analysis evidence and no page errors. The exact 57-file public build was scanned before upload. Source analysis is partial because of static graph resource limits; it is not a security or runtime certification.
+
+The protected API/database remain local. Production financial release is still false. See [website verification](phase5g-netlify-browser.json), [domain configuration](phase5g-netlify-domain.json) and [deployment policy](DEPLOYMENT-POLICY.md).

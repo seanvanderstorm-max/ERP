@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-16",
+  "attachments_match_workspace_normalized": true,
+  "root_tests": {
+    "command": "npm test",
+    "cwd": "repository root",
+    "passed": 22,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "backend_initial_sandbox_tests": {
+    "command": "npm test",
+    "cwd": "roof-backend",
+    "passed": 23,
+    "failed": 1,
+    "cause": "fetch connect EACCES on local loopback; sandbox restriction",
+    "exit_code": 1
+  },
+  "backend_permitted_loopback_tests": {
+    "command": "bundled Node --test tests/backend.test.mjs",
+    "cwd": "roof-backend",
+    "passed": 24,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "build": {
+    "command": "npm run build",
+    "status": "passed",
+    "exit_code": 0,
+    "modules_transformed": 1586,
+    "deployment_performed": false
+  },
+  "database_discovery": {
+    "docker_psql_on_path": false,
+    "standard_postgresql_directory_exists": false,
+    "service_inventory": "denied Service Control Manager; not established"
+  },
+  "git": "Unborn master; existing project files untracked; no history or blanket commit created",
+  "limitations": [
+    "No real PostgreSQL instance tested",
+    "No actual authentication or private storage implemented",
+    "No provider or company data connected",
+    "Source-level vendor parity remains pending"
+  ],
+  "new_product_code_written": false,
+  "rollout_document_checks": {
+    "local_links_checked": 15,
+    "unique_atomic_stories": 18,
+    "master_references_valid": true,
+    "implementation_tasks": 7,
+    "internal_rollout_documents_absent_from_static_build": true,
+    "documents": [
+      {
+        "file": "docs/rollout/DECISIONS-AND-AUTHORITY.md",
+        "sha256": "e2e7df958994cc4a8be7b24edb67a91470c8cfcb08e3cdf69efe76dfa5b884bc"
+      },
+      {
+        "file": "docs/rollout/PHASE-0-BASELINE-AND-PILOT-CHARTER.md",
+        "sha256": "81158b866c674e20eb8bf512708f502a8cbf6f5c3cbeeb49eb5c4eb7abac9057"
+      },
+      {
+        "file": "docs/rollout/PHASE-1A-DESIGN.md",
+        "sha256": "074f16f9b2c1be50e15deef3ef39f146453b6c06ca8a1970377ba8e6de2ca85b"
+      },
+      {
+        "file": "docs/rollout/README.md",
+        "sha256": "d4b2ce71781621ec08e0c8a0053e801e80d6b0a3896f2f5f7e623c9507823387"
+      },
+      {
+        "file": "docs/superpowers/plans/2026-10-16-roof-phase-1a-foundation.md",
+        "sha256": "9827c8bda670c2fb5e9b60c7d2112e2067702ce28f50577fa1b4d55fdc90171b"
+      }
+    ]
+  }
+}

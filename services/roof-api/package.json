@@ -1,0 +1,34 @@
+{
+  "name": "@roof/operational-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --env-file-if-exists=.local/development.env --env-file=.local/test.env --test --test-concurrency=1 dist/tests/*.test.js",
+    "migrate": "npm run build && node --env-file-if-exists=.local/development.env dist/src/db/migrate.js",
+    "seed:development": "npm run build && node --env-file-if-exists=.local/development.env dist/scripts/seed-development.js",
+    "start": "node dist/src/server.js",
+    "verify:restore": "node --env-file-if-exists=.local/development.env dist/scripts/verify-restore.js",
+    "export:development": "node --env-file-if-exists=.local/development.env dist/scripts/export-development.js",
+    "identity:provision": "npm run build && node --env-file-if-exists=.local/development.env dist/scripts/provision-identity.js",
+    "worker:takeoffs": "npm run build && node dist/scripts/takeoff-worker.js",
+    "benchmark:provider": "npm run build && node dist/scripts/benchmark-provider.js"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "11.2.1",
+    "@fastify/static": "10.1.6",
+    "fastify": "5.12.7",
+    "jose": "6.2.12",
+    "openid-client": "6.8.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "typescript": "7.0.2"
+  }
+}

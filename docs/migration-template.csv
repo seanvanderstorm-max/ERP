@@ -1,0 +1,2 @@
+batch_id,row_id,external_system,external_id,tenant_code,entity_code,branch_code,job_number,source_type,source_number,document_date,accounting_date,due_date,currency,amount,debit_account,credit_account,policy_version,balance_bearing,attachment_hash
+DEMO-ONLY,1,synthetic,deposit-001,DEMO,ROOF-US,CHICAGO,RF-1024,customer_deposit,DEP-001,2026-10-15,2026-10-15,,USD,10000.00,1000,2200,roof-us-completion-v1,true,

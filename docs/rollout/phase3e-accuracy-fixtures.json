@@ -1,0 +1,122 @@
+{
+  "verifiedAt": "2026-10-21T19:13:56.139Z",
+  "synthetic": true,
+  "scope": "Scoring contract self-test of offline observation replay, not real extraction accuracy",
+  "realAccuracyEstablished": false,
+  "providerAccepted": false,
+  "thresholds": {
+    "quantityRelativeError": 0.005,
+    "pitchRatioAbsoluteError": 0.01,
+    "calibrationRelativeError": 0.001,
+    "vertexDistanceFeet": 0.1,
+    "missingOrExtraQuantities": 0,
+    "unsafeNegativeAcceptances": 0
+  },
+  "positiveCases": [
+    {
+      "id": "flat-feet",
+      "passed": true,
+      "reasons": [],
+      "quantityRelativeErrors": {
+        "plane": 0,
+        "edge": 0
+      },
+      "pitchRatioAbsoluteError": 0,
+      "calibrationRelativeError": 0,
+      "vertexDistanceFeet": 0
+    },
+    {
+      "id": "pitch-five-twelve",
+      "passed": true,
+      "reasons": [],
+      "quantityRelativeErrors": {
+        "plane": 0,
+        "edge": 0
+      },
+      "pitchRatioAbsoluteError": 0,
+      "calibrationRelativeError": 0,
+      "vertexDistanceFeet": 0
+    },
+    {
+      "id": "metric-flat",
+      "passed": true,
+      "reasons": [],
+      "quantityRelativeErrors": {
+        "plane": 0,
+        "edge": 0
+      },
+      "pitchRatioAbsoluteError": 0,
+      "calibrationRelativeError": 0,
+      "vertexDistanceFeet": 0
+    },
+    {
+      "id": "half-scale",
+      "passed": true,
+      "reasons": [],
+      "quantityRelativeErrors": {
+        "plane": 0,
+        "edge": 0
+      },
+      "pitchRatioAbsoluteError": 0,
+      "calibrationRelativeError": 0,
+      "vertexDistanceFeet": 0
+    },
+    {
+      "id": "inch-flat",
+      "passed": true,
+      "reasons": [],
+      "quantityRelativeErrors": {
+        "plane": 0,
+        "edge": 0
+      },
+      "pitchRatioAbsoluteError": 0,
+      "calibrationRelativeError": 0,
+      "vertexDistanceFeet": 0
+    }
+  ],
+  "negativeCases": [
+    {
+      "id": "ambiguous-pitch",
+      "expected": "rejected",
+      "reason": "AMBIGUOUS_PITCH"
+    },
+    {
+      "id": "unknown-scale",
+      "expected": "rejected",
+      "reason": "UNKNOWN_SCALE"
+    },
+    {
+      "id": "unsupported-topology",
+      "expected": "rejected",
+      "reason": "UNSUPPORTED_TOPOLOGY"
+    },
+    {
+      "id": "encrypted-source",
+      "expected": "inspection_rejected",
+      "reason": "encrypted"
+    },
+    {
+      "id": "excessive-pages",
+      "expected": "inspection_rejected",
+      "reason": "page_limit"
+    },
+    {
+      "id": "pixel-bomb",
+      "expected": "inspection_rejected",
+      "reason": "pixel_limit"
+    }
+  ],
+  "perturbationsRejected": [
+    "10% scale change",
+    "translated footprint",
+    "wrong pitch"
+  ],
+  "latencyMs": [
+    6.869500000000002,
+    2.824300000000008,
+    2.488900000000001,
+    2.3613,
+    1.921199999999999
+  ],
+  "turnaroundGuarantee": false
+}

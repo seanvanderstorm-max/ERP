@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-10-20T20:26:57.023Z",
+  "adminLoginPassed": true,
+  "shadowLedgerAvailable": true,
+  "shadowRecords": 0,
+  "shadowJournals": 0,
+  "noShadowFixturesInserted": true,
+  "payablePreparationAvailable": true,
+  "payableRecords": 0,
+  "noPayableFixturesInserted": true,
+  "liveSupplierSending": false,
+  "mobileOverflow": false,
+  "healthPhase": "P5C",
+  "readyStatus": 200,
+  "priorWorkspacesRetained": true,
+  "logoutPassed": true,
+  "accountingScreensRetained": true,
+  "previewBusinessFixturesInserted": 0,
+  "pageErrors": []
+}

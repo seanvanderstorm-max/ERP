@@ -1,0 +1,32 @@
+# Public front door for RoofUs. Only erp.seanharris.net is served; anything else gets 404.
+{
+	email {$CADDY_EMAIL:seanvanderstorm@gmail.com}
+}
+
+erp.seanharris.net {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	# Identity provider (Dex) shares the app's network namespace.
+	handle /dex/* {
+		reverse_proxy 127.0.0.1:5556
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8787 {
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+	log {
+		output stdout
+		format json
+	}
+}
+
+:80, :443 {
+	respond 404
+}

@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-10-18T22:20:11.490Z",
+  "checks": [
+    "declared crew capacity skills and local IANA availability save through protected UI",
+    "work scope usable material private prerequisites and explicit exceptions are selected",
+    "lost committed response replays one frozen production draft",
+    "independent exact readiness approval reserves correct Texas-local interval",
+    "reviewed work package private proof and immutable history fit mobile",
+    "pending schedule revision and discard preserve original reserved capacity",
+    "only independent cancellation approval releases crew reservation",
+    "CSRF and signed-out production reads are denied"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "jobResetPassed": true,
+  "removedPackageSkillsPassed": true,
+  "materialPlaceholderPassed": true
+}

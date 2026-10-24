@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "protected estimating workspace starts with an empty scoped list",
+    "lost-response creation replays without duplication; unresolved inputs block review",
+    "unsaved calculation uses pinned verified quantities and exact cost/discount/tax without writing a version",
+    "saved commercial version reproduces the independent $1,461.38 fixture",
+    "submitted estimates freeze inputs and prevent self approval",
+    "independent user approval survives lost response; only the matching command can be retried",
+    "internal alternative creates a separate draft with immutable parent-version lineage",
+    "new inspection evidence does not silently update estimate quantities or permit stale submission",
+    "explicit source rebase requires verified rebinding, recalculates to $1,759.06 and retains prior approved totals",
+    "stale commercial edits cannot overwrite a concurrent saved version",
+    "application restart preserves session, versions, alternatives and pinned evidence",
+    "mobile estimate list and commercial component forms fit the viewport",
+    "estimate search and state filters operate on saved versions",
+    "revoked grants remove editing and alternative creation without leaking drafts",
+    "branch reassignment clears prior estimates and denies direct history retrieval",
+    "expired sessions clear private estimating views without browser persistence",
+    "existing accounting demo and Financials navigation remain available"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "verifiedAt": "2026-10-17T15:57:22.596Z"
+}

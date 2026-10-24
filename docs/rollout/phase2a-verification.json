@@ -1,0 +1,74 @@
+{
+  "verifiedAt": "2026-10-17T14:35:45.792Z",
+  "slice": "P2A",
+  "implemented": true,
+  "syntheticDevelopmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "command": "npm test",
+    "passed": 26,
+    "failed": 0
+  },
+  "apiTests": {
+    "command": "npm test (services/roof-api)",
+    "passed": 23,
+    "failed": 0,
+    "database": "roof_phase2a_test",
+    "restoreDatabase": "roof_phase2a_restore"
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true,
+    "modules": 1597
+  },
+  "browser": {
+    "command": "ROOF_BROWSER_SYNTHETIC=roof_phase2a_synthetic; node --env-file=.local/development.env --env-file=.local/test.env tests/browser/verify-crm.mjs",
+    "passed": 14,
+    "pageErrors": [],
+    "evidence": "phase2a-browser-verification.json"
+  },
+  "recovery": {
+    "coherentSnapshot": true,
+    "crmLeadsActivitiesStagesReceiptsMatch": true,
+    "restoredLeadReceiptReplay": true,
+    "restoredSessionsInvalidated": true,
+    "sourceDataRetained": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/",
+    "adminLoginPassed": true,
+    "leadsAvailable": true,
+    "readyStatus": 200,
+    "existingRecordsUnchanged": true,
+    "evidence": "phase2a-preview-preservation.json"
+  },
+  "independentReview": {
+    "reviewer": "phase2a_review",
+    "resolved": [
+      {
+        "severity": "P1",
+        "issue": "Missing isolated config could fall back to preview fixture reset",
+        "fix": "Require test.env and refuse all fixture databases except roof_phase2a_test before opening any connection",
+        "regressionTest": true,
+        "reviewerConfirmed": true
+      }
+    ],
+    "unresolvedMaterialFindings": 0
+  },
+  "limitations": [
+    "Synthetic development only; no real-data or production release",
+    "Actual identity/scanner, retention/storage operations and pilot business acceptance remain open",
+    "Inspection, estimating, proposals, signatures and lineage-preserving conversion remain following increments"
+  ],
+  "externalEffects": {
+    "deployment": false,
+    "liveImport": false,
+    "providerSend": false,
+    "payment": false
+  },
+  "publicBuildScan": {
+    "passed": true,
+    "files": 34,
+    "privateFixtureOrCredentialMatches": 0
+  }
+}

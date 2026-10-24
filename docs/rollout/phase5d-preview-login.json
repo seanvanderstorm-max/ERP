@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-10-20T21:19:20.745Z",
+  "adminLoginPassed": true,
+  "customerBillingAvailable": true,
+  "billingRecords": 0,
+  "noBillingFixturesInserted": true,
+  "shadowLedgerAvailable": true,
+  "shadowRecords": 0,
+  "shadowJournals": 0,
+  "noShadowFixturesInserted": true,
+  "payablePreparationAvailable": true,
+  "payableRecords": 0,
+  "noPayableFixturesInserted": true,
+  "liveSupplierSending": false,
+  "mobileOverflow": false,
+  "healthPhase": "P5D",
+  "readyStatus": 200,
+  "priorWorkspacesRetained": true,
+  "logoutPassed": true,
+  "accountingScreensRetained": true,
+  "previewBusinessFixturesInserted": 0,
+  "pageErrors": []
+}

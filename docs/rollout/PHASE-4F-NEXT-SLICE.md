@@ -1,0 +1,9 @@
+# Phase 4F — field execution and daily production records
+
+Implemented and verified in synthetic development; production unreleased. See [execution ledger](PHASE-4F-EXECUTION-LEDGER.md) and [verification](phase4f-verification.json). Original planning scope follows. Preserve approved Phase 4E work packages and crew reservations, canonical jobs, commercial budgets, supplier receipts and delivery cases.
+
+Add branch-scoped daily field records linked to exact approved plan/work-package evidence. Distinguish planned intervals from actual site arrival/departure, work performed, production quantities, material-use observations, weather/site declarations, safety/access blockers and private photos/documents. Record explicit actual dates/timezones and the declared crew rather than creating employee/payroll facts. Field capture must remain possible when a genuine blocker is observed; it must not invent prior readiness or dispatch.
+
+Provide draft, supervisor review, reasoned correction, immutable history, exact quantity/unit validation, current role/branch access, idempotency, duplicate handling and coherent recovery. Preserve evidence when the underlying plan changes or is cancelled. Late/after-cancellation actual facts require explicit reviewed explanation rather than silently attaching to a different approved scope. Make mobile work packages and actual-versus-planned differences clear.
+
+Operational material-use declarations do not change inventory or job actual costs until accepted stock/cost contracts exist. Actual hours do not run payroll, compensation, overtime rules or subcontractor payment. Notifications, customer reports, offline synchronization, automatic weather/provider decisions and financial postings need their own controlled workflows. Existing identity/scanner/company authority, provider and pilot gates remain unchanged.

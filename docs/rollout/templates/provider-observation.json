@@ -1,0 +1,5 @@
+{
+  "schema": "roof-provider-observation-v1", "sourceSha256": null, "providerArtifactSha256": null,
+  "providerId": "hover", "providerVersion": null, "synthetic": false, "identity": null,
+  "mappedBy": null, "reviewedBy": null, "startedAt": null, "completedAt": null, "status": "pending", "features": []
+}

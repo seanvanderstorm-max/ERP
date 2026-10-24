@@ -1,0 +1,49 @@
+# Dex OIDC provider for RoofUs. The dex image's entrypoint renders this file with gomplate before
+# Dex reads it, so environment values are inserted with {{ getenv "NAME" }}. Dex does not expand
+# $NAME itself. Secrets use Dex's own *Env fields so they never pass through templating.
+issuer: '{{ getenv "DEX_ISSUER" }}'
+storage:
+  type: sqlite3
+  config: {file: /var/dex/dex.db}
+web:
+  http: 127.0.0.1:5556
+oauth2:
+  skipApprovalScreen: true
+  responseTypes: ["code"]
+staticClients:
+  - id: roofus
+    name: RoofUs
+    secretEnv: ROOF_OIDC_CLIENT_SECRET
+    redirectURIs: ['{{ getenv "ROOF_AUTH_ORIGIN" }}/auth/callback']
+enablePasswordDB: true
+staticPasswords:
+  - email: '{{ getenv "DEX_OWNER_EMAIL" }}'
+    hashFromEnv: DEX_OWNER_HASH
+    username: '{{ getenv "DEX_OWNER_NAME" }}'
+    userID: '{{ getenv "DEX_OWNER_USERID" }}'
+  # Extra sign-ins added with "Add RoofUs User.cmd" (slots 2-5). A slot renders only when its
+  # email is set in /opt/roofus/.env, so unused slots never reach Dex.
+{{ if getenv "DEX_USER2_EMAIL" }}
+  - email: '{{ getenv "DEX_USER2_EMAIL" }}'
+    hashFromEnv: DEX_USER2_HASH
+    username: '{{ getenv "DEX_USER2_NAME" }}'
+    userID: '{{ getenv "DEX_USER2_USERID" }}'
+{{ end }}
+{{ if getenv "DEX_USER3_EMAIL" }}
+  - email: '{{ getenv "DEX_USER3_EMAIL" }}'
+    hashFromEnv: DEX_USER3_HASH
+    username: '{{ getenv "DEX_USER3_NAME" }}'
+    userID: '{{ getenv "DEX_USER3_USERID" }}'
+{{ end }}
+{{ if getenv "DEX_USER4_EMAIL" }}
+  - email: '{{ getenv "DEX_USER4_EMAIL" }}'
+    hashFromEnv: DEX_USER4_HASH
+    username: '{{ getenv "DEX_USER4_NAME" }}'
+    userID: '{{ getenv "DEX_USER4_USERID" }}'
+{{ end }}
+{{ if getenv "DEX_USER5_EMAIL" }}
+  - email: '{{ getenv "DEX_USER5_EMAIL" }}'
+    hashFromEnv: DEX_USER5_HASH
+    username: '{{ getenv "DEX_USER5_NAME" }}'
+    userID: '{{ getenv "DEX_USER5_USERID" }}'
+{{ end }}

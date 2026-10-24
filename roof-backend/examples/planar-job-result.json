@@ -1,0 +1,173 @@
+{
+  "case": "Synthetic planar example; invented prices and new orchestration policy",
+  "inputUnits": "millimetres",
+  "nativeJobImported": false,
+  "runtimeParityVerified": false,
+  "geometry": {
+    "operation": "measure-planar-loops",
+    "result": {
+      "area": 96000000,
+      "perimeter": 48000,
+      "centroid": [
+        5125,
+        5125
+      ],
+      "coordinateSystem": "Caller-supplied planar coordinates",
+      "topologyValidated": false
+    },
+    "provenance": {
+      "address": "0x004a70f0",
+      "basis": "partial-reconstructed-static-rule",
+      "sourceSha256": "4c5cb3b82743971c2b19692ffd1fa6b175f45e099d75efca369c9e5dcd2f06c7",
+      "evidenceId": "ev_29fc9787360e977c7163d1524d7b56863a1bf0f2037e5fa7ed25d0c044f4ea72",
+      "originalSource": false,
+      "runtimeParityVerified": false
+    }
+  },
+  "area": {
+    "operation": "convert-measurement",
+    "result": {
+      "value": 96,
+      "unit": "m2",
+      "sourceUnit": "mm2",
+      "interpretation": "Unit names inferred from recovered conversion constants"
+    },
+    "provenance": {
+      "address": "0x00d3b350",
+      "basis": "inferred-unit-contract",
+      "sourceSha256": "4c5cb3b82743971c2b19692ffd1fa6b175f45e099d75efca369c9e5dcd2f06c7",
+      "evidenceId": "ev_2ed2bff62a5183407f7a85650e1f2e494aada6fce9c6959a809d0639cedfc6cb",
+      "originalSource": false,
+      "runtimeParityVerified": false
+    }
+  },
+  "edgePieces": {
+    "operation": "split-pieces",
+    "result": {
+      "count": 2,
+      "pieceLength": 5075,
+      "fallback": false
+    },
+    "provenance": {
+      "address": "0x0094add0",
+      "basis": "reconstructed-static-rule",
+      "sourceSha256": "4c5cb3b82743971c2b19692ffd1fa6b175f45e099d75efca369c9e5dcd2f06c7",
+      "evidenceId": "ev_9cf5a452750fbb39b67f1a2095b1313dc7322b41f9af0000448a0c473aee5dc8",
+      "originalSource": false,
+      "runtimeParityVerified": false
+    }
+  },
+  "rate": {
+    "operation": "rate-band",
+    "result": {
+      "band": 1,
+      "rate": 3.5
+    },
+    "provenance": {
+      "address": "0x00d5eac0",
+      "basis": "reconstructed-static-rule",
+      "sourceSha256": "4c5cb3b82743971c2b19692ffd1fa6b175f45e099d75efca369c9e5dcd2f06c7",
+      "evidenceId": "ev_181e8d03489c26137bf64012b670bbfdff39b5e52c6c0b31bfefb156841ca5c3",
+      "originalSource": false,
+      "runtimeParityVerified": false
+    }
+  },
+  "labour": {
+    "operation": "accumulate-labour-line",
+    "result": {
+      "rows": [
+        {
+          "description": "Synthetic area labour",
+          "quantity": 96,
+          "rate": 3.5,
+          "amount": 336
+        }
+      ],
+      "action": "appended",
+      "matchedRows": [],
+      "nativeReturn": 1,
+      "amountsRecalculated": false
+    },
+    "provenance": {
+      "address": "0x00d63130",
+      "basis": "bounded-reconstructed-static-rule",
+      "sourceSha256": "4c5cb3b82743971c2b19692ffd1fa6b175f45e099d75efca369c9e5dcd2f06c7",
+      "evidenceId": "ev_5e4b1bc66f0f12b5be11a6620d096234efe587304aa416437d336dce8e03f4e3",
+      "originalSource": false,
+      "runtimeParityVerified": false
+    }
+  },
+  "materialLines": {
+    "operation": "quote-lines",
+    "result": {
+      "lines": [
+        {
+          "index": 0,
+          "unitPriceCents": 280,
+          "quantityMilli": 96000,
+          "totalCents": 26880
+        },
+        {
+          "index": 1,
+          "unitPriceCents": 1500,
+          "quantityMilli": 2000,
+          "totalCents": 3000
+        }
+      ],
+      "subtotalCents": 29880,
+      "policy": "New API policy: each line rounded half up to cents; no waste, markup or tax added"
+    },
+    "provenance": {
+      "address": null,
+      "basis": "new-orchestration-policy",
+      "sourceSha256": null,
+      "evidenceId": null,
+      "originalSource": false,
+      "runtimeParityVerified": false
+    }
+  },
+  "labourLines": {
+    "operation": "quote-lines",
+    "result": {
+      "lines": [
+        {
+          "index": 0,
+          "unitPriceCents": 350,
+          "quantityMilli": 96000,
+          "totalCents": 33600
+        }
+      ],
+      "subtotalCents": 33600,
+      "policy": "New API policy: each line rounded half up to cents; no waste, markup or tax added"
+    },
+    "provenance": {
+      "address": null,
+      "basis": "new-orchestration-policy",
+      "sourceSha256": null,
+      "evidenceId": null,
+      "originalSource": false,
+      "runtimeParityVerified": false
+    }
+  },
+  "summary": {
+    "operation": "quote-summary",
+    "result": {
+      "materialTotalCents": 34362,
+      "labourTotalCents": 36960,
+      "beforeTaxCents": 71322,
+      "taxCents": 7132,
+      "totalCents": 78454,
+      "policy": "New explicit policy consistent with one 1999 tutorial example: round marked category totals half up to cents, then tax their sum; current native parity unverified"
+    },
+    "provenance": {
+      "address": null,
+      "basis": "new-policy-with-historical-document-example",
+      "documentSha256": "add7f93475960a2810c0ae590269ebe253a7fea9fa00eed493d2c1df7bea1936",
+      "documentPage": 11,
+      "sourceSha256": null,
+      "evidenceId": null,
+      "originalSource": false,
+      "runtimeParityVerified": false
+    }
+  }
+}

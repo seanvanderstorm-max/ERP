@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-17",
+  "slice": "P1C",
+  "status": "implemented; synthetic development verified; scanner and operational acceptance open",
+  "released": false,
+  "real_data_ready": false,
+  "storage": "transactional private PostgreSQL bytea adapter",
+  "scanner": {
+    "configured_for_standalone": false,
+    "test_only_adapter": true,
+    "default_result": "quarantined; downloads refused"
+  },
+  "checks": [
+    {
+      "command": "npm test (services/roof-api)",
+      "exit_code": 0,
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "scope": "PostgreSQL, API/identity/documents, concurrency on separate connections, failure rollback, RLS, coherent restore"
+    },
+    {
+      "command": "npm test (workspace root)",
+      "exit_code": 0,
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "scope": "existing ledger invariants"
+    },
+    {
+      "command": "npm run build (workspace root)",
+      "exit_code": 0,
+      "scope": "React production build and public document-link validation"
+    }
+  ],
+  "acceptance": {
+    "anonymous_and_cross_scope_denials": "confirmed",
+    "cookie_csrf_on_binary_uploads": "confirmed",
+    "payload_size_filename_type_signature_validation": "confirmed",
+    "quarantine_and_rejection_download_denial": "confirmed",
+    "scanner_outage_fails_closed": "confirmed with failing test adapter",
+    "scanner_timeout": "implemented five-second deadline; elapsed timeout path not separately exercised",
+    "actual_malware_detection": "not configured or claimed",
+    "immutable_version_history_and_revision_conflicts": "confirmed",
+    "concurrent_initial_retry_and_append_serialization": "confirmed on separate PostgreSQL connections",
+    "interrupted_write_rollback_no_orphans": "confirmed by injected content-adapter failure after insert",
+    "current_grants_before_retry_replay": "confirmed",
+    "authenticated_attachment_and_read_only_HEAD": "confirmed",
+    "runtime_content_version_audit_mutation_denial": "confirmed",
+    "retirement_with_retained_bytes": "confirmed",
+    "checksum_failure_on_download": "confirmed with corrupted-content test adapter",
+    "coherent_database_snapshot": "confirmed; same exported snapshot used by manifests and pg_dump",
+    "restored_metadata_content_and_audit": "confirmed by manifest comparison and actual restored byte retrieval",
+    "restored_upload_retry": "confirmed without duplicate version",
+    "source_backup_corruption_rejection": "confirmed; source fixture repaired afterward",
+    "restored_session_invalidation": "confirmed; source session remains",
+    "production_storage_scanning_retention_and_tls": "unverified",
+    "protected_browser_ui": "planned P1D"
+  },
+  "independent_review": {
+    "agent": "phase1c_documents_review",
+    "mode": "read-only; no credential access or shared-database tests",
+    "important_findings": 0
+  },
+  "restore_evidence": "phase1c-restore-verification.json",
+  "external_effects": {
+    "deployment": false,
+    "live_import": false,
+    "provider_send": false,
+    "payments": false,
+    "storage_account_creation": false
+  },
+  "limitations": [
+    "5 MiB file limit; PDF/PNG/JPEG signature checks only",
+    "No configured scanner, default clean verdict, or user-facing quarantine release",
+    "Existing versions immutable; later rescan/release workers require separate design",
+    "Retirement retains bytes indefinitely; no physical purge or retention policy approved",
+    "Remote object storage needs its own commit/recovery adapter contract",
+    "Recovery report verifies selected synthetic entity fixture; not production-scale tenant restore",
+    "Protected RoofUs interface and actual external identity provider remain open"
+  ],
+  "sources": [
+    "https://fastify.dev/docs/latest/Reference/ContentTypeParser/",
+    "https://www.postgresql.org/docs/current/datatype-binary.html",
+    "https://www.postgresql.org/docs/current/app-pgdump.html"
+  ],
+  "implementation_files": {
+    "services/roof-api/src/documents/service.ts": "48adf70049f9dc8a37cdf0310e31c059809b19b52367828548a3301e65777852",
+    "services/roof-api/src/documents/http.ts": "82739b27e96c7179f2653442af0f22330aef6b91d79d603288768f2712b79cb9",
+    "services/roof-api/src/documents/manifest.ts": "a42819d3d7ea580c7878fab6cf5c72686cd0acd4c0b88519453e8c1ad54496f9",
+    "services/roof-api/src/db/migrations/003_private_documents.sql": "bf47bef2a9ea834b1f3faedca5874d2f8a1ebc7b3921320dc78c07aa7d30f959",
+    "services/roof-api/src/http/app.ts": "be94a3b97f57e6ef8cfad49b2f93e86427c89debba4dab2b6f10cb7f386046ba",
+    "services/roof-api/scripts/export-development.ts": "97a9aacfb6a7d783ebd3baf56017b92b303781ddbde532819dde7f952a513999",
+    "services/roof-api/scripts/verify-restore.ts": "cbd0138bf5411a50f025ece14ada162c7ad545d757e48e097763a0417969a79b",
+    "services/roof-api/scripts/provision-identity.ts": "c0fb4040ca2e956de4369fb01d64f9ca1cf3a82d2357806277663b1f6a5bce1c",
+    "services/roof-api/tests/documents.test.ts": "ed89224a696cd7ec67aa84fae6f3e75a123e0c4dc82d4e8cc989656a5ac92337",
+    "services/roof-api/tests/identity.test.ts": "7f26f0f8b2dfb12962e449bdfe93cab19d47bf5462b64bd8480bc51a7fe42961",
+    "services/roof-api/tests/recovery.test.ts": "d7d0cebcdf3b748931b51e0b1825a9b8d45bfd53fbdfbdea19bd34955f3c9c27",
+    "services/roof-api/tests/helpers/database.ts": "a105713f2ad1ae6a36e479b60750b318049046a8813f6b859183c29426161d8c"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "verifiedAt": "2026-10-20T20:53:52.401Z",
+  "scope": "Phase 5C synthetic shadow ledger and controlled journal posting",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 29,
+    "failed": 0,
+    "log": "artifacts/phase5c-root-tests.log"
+  },
+  "apiRegression": {
+    "passed": 301,
+    "failed": 0,
+    "log": "services/roof-api/.local/phase5c-api-tests.log"
+  },
+  "focusedShadow": {
+    "passed": 9,
+    "failed": 0,
+    "evidence": "Full serial API regression",
+    "includes": [
+      "Separate explicit synthetic posting policy, independent review and runtime gate",
+      "Compact balanced immutable source/job/branch/allocation lines",
+      "Concurrent once-only source admission, stable replay and live authority",
+      "Supplier credits with reversed direction and no payment/application",
+      "Reversal after compatible chart revision and visible unposted preparation",
+      "Linked replacement from a new accepted payable version",
+      "Current scope, replaced private proof and pending period/source gates",
+      "Atomic journal/history rollback and coherent restore with original post replay",
+      "Unsafe input rejection and exact whole cents beyond floating-point precision"
+    ]
+  },
+  "totalTests": 330,
+  "browser": {
+    "workflowChecks": 7,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "explicitSeparatePost": true,
+    "privateAuditDownload": true,
+    "linkedReversal": true,
+    "csrfLogoutDenied": true
+  },
+  "historyRendering": {
+    "retainedVersions": 250,
+    "rowsPerVersion": 100,
+    "collapsedFactsUnmounted": true,
+    "openCloseReopenPassed": true,
+    "completePrivateExportPayload": true,
+    "log": "artifacts/phase5c-history-browser.log"
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true,
+    "uiModules": 1625
+  },
+  "recovery": {
+    "shadowMatch": true,
+    "shadowRecords": 2,
+    "shadowVersions": 7,
+    "shadowJournals": 1,
+    "coherentSnapshot": true,
+    "currentExportMembershipRechecked": true,
+    "originalPostingReplay": true,
+    "noDuplicateJournal": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "b6e6bdf72b4fd7a5d61187f4b3007a9a287613204c08c96bce024362de6e4bf6",
+    "businessRecordsInserted": 0,
+    "shadowRecords": 0,
+    "shadowJournals": 0
+  },
+  "publicBuild": {
+    "filesScanned": 53,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "allReportedFindingsResolved": true,
+    "finalRecheck": "No remaining important source/UI issues after reversal/chart, current-version report, AP tie-out and recovery symmetry fixes; independent read-only review"
+  },
+  "runtimeScopedTables": 86,
+  "bookAuthority": "quickbooks",
+  "ledgerPurpose": "synthetic_shadow",
+  "syntheticPostingExplicitlyConfigured": true,
+  "productionPostingEnabled": false,
+  "openingBalancesEstablished": false,
+  "financialStatementsReconciled": false,
+  "externalReleaseEnabled": false,
+  "productionApEffects": 0,
+  "productionGlEffects": 0,
+  "inventoryEffects": 0,
+  "payrollEffects": 0,
+  "paymentEffects": 0,
+  "taxFilingEffects": 0,
+  "quickbooksEffects": 0,
+  "canonicalJobStateEffects": 0,
+  "externalMessages": 0,
+  "liveSupplierCalls": 0,
+  "remaining": [
+    "Actual company/controller acceptance of chart, policies and posting authority",
+    "Explicit opening balances, provider reconciliation and production ledger/cutover contract",
+    "Production identity/scanner, pilot-scale performance and full pilot acceptance",
+    "Exact QuickBooks edition/access and deferred provider qualification",
+    "Unsupported cash, inventory, payroll and tax-recognition contracts"
+  ],
+  "nextSlice": "P5D customer billing and accounts receivable preparation"
+}

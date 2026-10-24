@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-10-17T14:35:09.972Z",
+  "url": "http://127.0.0.1:8787/",
+  "adminLoginPassed": true,
+  "leadsAvailable": true,
+  "leadCreationEnabled": true,
+  "existingCustomerRetained": true,
+  "healthPhase": "P2A",
+  "readyStatus": 200,
+  "logoutPassed": true
+}

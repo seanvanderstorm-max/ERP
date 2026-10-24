@@ -1,0 +1,89 @@
+{
+  "verifiedAt": "2026-10-18T17:07:20.576Z",
+  "scope": "Provider-neutral extraction contracts, durable candidate workflow and synthetic accuracy fixtures",
+  "implemented": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiTests": {
+    "passed": 106,
+    "failed": 0
+  },
+  "totalTests": 134,
+  "finalRecoveryReplay": {
+    "passed": 1,
+    "failed": 0,
+    "adoptedCandidateRestored": true
+  },
+  "browserChecks": {
+    "passed": 12,
+    "failed": 0,
+    "pageErrors": 0
+  },
+  "build": {
+    "passed": true,
+    "modules": 1611,
+    "forcedRlsTables": 47
+  },
+  "independentReview": {
+    "completed": true,
+    "findings": 3,
+    "resolved": 3,
+    "remainingActionableFindings": 0,
+    "resolution": [
+      "Comparison acknowledgement bound to task/output hash",
+      "Feature directional pitch, confidence and waste visible",
+      "Immutable claim snapshot prevents duplicate submit lease from performing premature lookup"
+    ],
+    "readOnlyRecheckPassed": true
+  },
+  "accuracyFixtures": {
+    "synthetic": true,
+    "positiveCases": 5,
+    "negativeCases": 6,
+    "thresholds": {
+      "quantityRelativeError": 0.005,
+      "pitchRatioAbsoluteError": 0.01,
+      "calibrationRelativeError": 0.001,
+      "vertexDistanceFeet": 0.1,
+      "missingOrExtraQuantities": 0,
+      "unsafeNegativeAcceptances": 0
+    },
+    "realExtractionAccuracyEstablished": false,
+    "providerAccepted": false,
+    "perturbationsRejected": [
+      "10% scale change",
+      "translated footprint",
+      "wrong pitch"
+    ]
+  },
+  "recovery": {
+    "coherentSnapshot": true,
+    "extractionMatch": true,
+    "extractionTasks": 3,
+    "extractionEvents": 14,
+    "syntheticEffects": 3,
+    "extractionLeasesFenced": 1,
+    "oldLeaseRejected": true,
+    "lookupWithoutResubmit": true,
+    "adoptionReceiptReplayPassed": true,
+    "priorManifestsRetained": true
+  },
+  "preview": {
+    "recordsPreserved": true,
+    "fixtureReset": false,
+    "adminLoginPassed": true,
+    "extractionAdapterConfigured": false,
+    "syntheticExtractionAdapterInjected": false,
+    "readyStatus": 200,
+    "priorWorkspacesRetained": true,
+    "accountingRetained": true
+  },
+  "financialPostings": 0,
+  "externalProviderCalls": 0,
+  "fieldVerificationClaimed": false,
+  "productionAcceptance": false,
+  "nextSlice": "P3F provider qualification and real-source accuracy benchmarking"
+}

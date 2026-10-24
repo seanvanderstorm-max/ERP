@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-10-19T18:46:03.234Z",
+  "checks": [
+    "entity policy uses explicit accounting basis and private proof; lost committed response retries once",
+    "separate entity controller acknowledges and accepts exact profile hash",
+    "typed control accounts and explicit cost-code mappings receive independent chart review",
+    "exact monthly period opens through independent review without closing the external ledger",
+    "private readiness download pins accepted chart policy period and exact package with no posting authority",
+    "financial readiness and immutable source history fit mobile",
+    "pending financial corrections retain evidence freeze package identity and disable preparation download",
+    "restricted branch financial scope displays stable access denial without parent reload loops",
+    "financial routes reject CSRF and signed-out reads with no browser errors"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

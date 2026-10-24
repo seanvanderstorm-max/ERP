@@ -1,0 +1,21 @@
+{
+  "manifestAfter": "203a6f79b10d765902e7276dc1a5aa6f5fa270c20318221e82e4fed18ec2ffa8",
+  "date": "2026-10-16",
+  "database": "roof_phase1a_test",
+  "manifestBefore": "203a6f79b10d765902e7276dc1a5aa6f5fa270c20318221e82e4fed18ec2ffa8",
+  "productionGuarantee": false,
+  "counts": {
+    "tenant": 1,
+    "legal_entity": 1,
+    "branch": 2,
+    "customer": 1,
+    "property": 1,
+    "job": 1,
+    "command_receipt": 3,
+    "audit_event": 4
+  },
+  "matched": true,
+  "scope": "synthetic entity A with linked customer/property/job and revision-two edit",
+  "databaseStoppedAndStarted": true,
+  "cluster": "workspace-only PostgreSQL 18.6"
+}

@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-17",
+  "slice": "P1D",
+  "status": "implemented; protected browser workflow verified in synthetic development; full Phase 1 business/production acceptance open",
+  "released": false,
+  "real_data_ready": false,
+  "preview": {
+    "url": "http://127.0.0.1:8787/",
+    "kind": "explicit opt-in loopback synthetic test issuer and marked PostgreSQL fixtures",
+    "company_provider": false
+  },
+  "checks": [
+    {
+      "command": "npm test (workspace root)",
+      "exit_code": 0,
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "scope": "22 ledger plus 4 protected API client scenarios"
+    },
+    {
+      "command": "npm test (services/roof-api)",
+      "exit_code": 0,
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "scope": "identity, documents, concurrency, RLS, recovery and same-origin web exposure"
+    },
+    {
+      "command": "npm run build (workspace root)",
+      "exit_code": 0,
+      "scope": "React production build and 13 published document links"
+    },
+    {
+      "command": "ROOF_BROWSER_SYNTHETIC=roof_phase1d_synthetic node --env-file=.local/development.env tests/browser/verify-workspace.mjs",
+      "checks": 29,
+      "passed": 29,
+      "failed": 0,
+      "scope": "real browser; real PostgreSQL; controlled OIDC issuer; actual application/database restart"
+    }
+  ],
+  "browser_evidence": "phase1d-browser-verification.json",
+  "public_files_privacy_scanned": 34,
+  "acceptance": {
+    "protected_record_creation_and_retrieval": "confirmed",
+    "string_zip_and_stable_relationships": "confirmed",
+    "uncertain_command_retry_without_duplicate": "confirmed by dropped response after actual commit",
+    "job_conflict_and_explicit_review": "confirmed",
+    "cookie_csrf_private_uploads": "confirmed",
+    "file_size_filename_recovery_and_quarantine": "confirmed",
+    "approved_attachment_bytes": "confirmed with controlled clean test fixture; not malware detection",
+    "immutable_version_append_and_retirement": "confirmed",
+    "browser_application_and_database_restart": "confirmed; test connections explicitly closed before restart",
+    "current_grants_and_wrong_branch_company_entity": "confirmed",
+    "account_switch_draft_isolation": "confirmed; no POST into changed company",
+    "permission_denied_expired_and_failed_service_states": "confirmed",
+    "logout_server_revocation": "confirmed",
+    "no_private_browser_storage_or_build_values": "confirmed for tested workflow and scanned public files",
+    "centered_brand_mobile_keyboard_no_overflow": "confirmed at 1440 and 390 pixels",
+    "separate_sample_demo_and_docs": "confirmed",
+    "external_provider_scanner_tls_live_pilot": "unverified; open release gates"
+  },
+  "independent_review": {
+    "agent": "phase1d_ui_review",
+    "mode": "read-only; unit client tests permitted; no shared-database/browser execution",
+    "initial_findings": 1,
+    "resolved_findings": 1,
+    "residual_important_findings": 0,
+    "fix": "Recoverable filename/type/size validation before header construction; regression and browser picker recovery verified",
+    "followup": "Reviewed bodyless mutation headers, post-body session epochs, authority pinning and explicit public docs routes"
+  },
+  "external_effects": {
+    "deployment": false,
+    "identity_account_creation": false,
+    "live_import": false,
+    "provider_message": false,
+    "payments": false
+  },
+  "limitations": [
+    "Test-only issuer; company provider undecided",
+    "Default scanner absent; uploaded files remain quarantined",
+    "Production TLS/proxy/storage/retention and pilot business sign-off remain open",
+    "Session/grant UI refresh is activity-bound polling, not push revocation",
+    "Loaded list limit is bounded; server-side search and scale behavior remain future work",
+    "Existing synthetic accounting demo remains separate and nonauthoritative"
+  ],
+  "implementation_files": {
+    "src/ProtectedWorkspace.jsx": "6fcac6782e99eba5b12badb7cafe96b315f53d2b2476ca2916b6603bc7a85ac6",
+    "src/protected-workspace.css": "91e90df77f87ff16bcadd5dc43f0af043671aeb01ab23f2b01868a112b26b235",
+    "src/lib/workspace-api.mjs": "08aab0e2d97ea14aad3f01eaaa859aa80b059c5e4c32f97705240ff34750aee0",
+    "src/RoofUsWorkspace.jsx": "1dde2d183579ba15ff681e8a5122dae45525b25a74b630cc7d60a3f567879dcb",
+    "src/main.jsx": "140d29cc349e1edfa6ea72021f64adc69cc03312adbfcc3027e06200a04891ad",
+    "vite.config.js": "2b189c645d3ac26d7833e31b1f7f6c8d61e4d1f9d3bf976501a99843fe1b2587",
+    "services/roof-api/src/http/web.ts": "197836e0ff69875995f4401c441daad58805ae1400f985a1e01379207a3b23b4",
+    "services/roof-api/src/http/app.ts": "dc83397e63cfc52d93c1b0bf48f208b06f847e0591249898235fe57d6f0e6c67",
+    "services/roof-api/src/server.ts": "34dd6812f2d0622a2d7828f36793c8b54a2f9e9c81e9a0c5ada1121436417e85",
+    "services/roof-api/src/auth/identity.ts": "499665505623eeef7b97ea3d5c03e92951891ffac6d6b44c03bc78cff72ebb26",
+    "tests/workspace-api.test.mjs": "d254b7e722de0a48e497eb0b02608133f1e15e4578b25aa8a7b8e3b639c7138c",
+    "services/roof-api/tests/web.test.ts": "aae85995129ef06a4e0a88ea34a52b9fa17be5f3beb770c6cba85ac0c6f9f585",
+    "services/roof-api/tests/browser/verify-workspace.mjs": "26ddfb7d3579d59ce468443be7c836ec3d1a7a6f0bf6105982e70cef0e57c188"
+  }
+}

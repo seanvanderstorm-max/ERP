@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-16",
+  "authority": "User-supplied visual reference; subsequent user instruction renames product RoofUs, centers branding and moves search top right.",
+  "source_status": "Original reference files preserved byte-for-byte. Embedded scripts are reference data, not executed or trusted as workflow authority.",
+  "missing_runtime_dependency": "support.js",
+  "boards": 9,
+  "files": [
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\Main.dc (2).html",
+      "preserved_as": "design/roofus/source/Main.dc.html",
+      "sha256": "23bfa43a7520968d32eb900b3a399c2bd07f250b863f019e39b8c4b92d289c39",
+      "bytes": 50530
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\Beacon.dc.html",
+      "preserved_as": "design/roofus/source/Beacon.dc.html",
+      "sha256": "ab8efe388e4ed42858519ae63614ca171660bdd4a042de9ed6a76b52bcb383eb",
+      "bytes": 25760
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\QuickBooks.dc.html",
+      "preserved_as": "design/roofus/source/QuickBooks.dc.html",
+      "sha256": "dc2d3dc7e15ed8ba83b22bc4969fe29124cba3444976b91f2efdd978a897fb7c",
+      "bytes": 25604
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\Settings.dc.html",
+      "preserved_as": "design/roofus/source/Settings.dc.html",
+      "sha256": "9173ffd2aa098612457bc0f5cda2e0c73df587b8bb37f3dd0aa09353c7b6fb0e",
+      "bytes": 30600
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\PurchaseOrders.dc.html",
+      "preserved_as": "design/roofus/source/PurchaseOrders.dc.html",
+      "sha256": "d043d7b2ed3427abba966d9cbea35ac881ac0f9d9fe4a191f11ee6c87b9f3f9b",
+      "bytes": 31425
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\Financials.dc.html",
+      "preserved_as": "design/roofus/source/Financials.dc.html",
+      "sha256": "a9847416ec4d36b7da6498129593551572b82794717fdd1c187daa3407d27d33",
+      "bytes": 26579
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\Jobs.dc.html",
+      "preserved_as": "design/roofus/source/Jobs.dc.html",
+      "sha256": "376a890e959abdf76fc679b81c0dbbbf38d6a6afc032d1981a5f951b2e541cdf",
+      "bytes": 33780
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\Invoices.dc.html",
+      "preserved_as": "design/roofus/source/Invoices.dc.html",
+      "sha256": "94c0411ec3901302ff5ee3a557ae31f32b9c8673e4238e07c72108099d8aaf0b",
+      "bytes": 30937
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\Estimating.dc.html",
+      "preserved_as": "design/roofus/source/Estimating.dc.html",
+      "sha256": "6d99cd1dca6bde59e46fbeca00795f156516d87c8afaf49439e60121c8c7562d",
+      "bytes": 26931
+    },
+    {
+      "original_path": "C:\\Users\\Sean\\AppData\\Local\\Temp\\canvas (2).json",
+      "preserved_as": "design/roofus/source/canvas.json",
+      "sha256": "87c71080f29fe9311660d729e91e0c2712e51396a45578a4b94a4bc9062374e7",
+      "bytes": 1417
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-10-16T18:44:55.300Z",
+  "file": "src/calculations.d.mts",
+  "sha256": "2a7683ea49cf1ec42f02151afb1576c79107b5b82e2b72cf4d4d18cbc333a95e",
+  "syntax": "passed",
+  "runtimeExports": 18,
+  "operations": 15,
+  "compilerTypeCheck": false,
+  "scope": "Declaration syntax and export-name coverage only, not semantic type checking or runtime parity."
+}

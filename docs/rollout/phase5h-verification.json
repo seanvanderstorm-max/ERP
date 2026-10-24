@@ -1,0 +1,76 @@
+{
+  "phase": "P5H",
+  "verifiedAt": "2026-10-23T23:41:49.385325+00:00",
+  "platform": {
+    "os": "linux",
+    "node": "22.22.0",
+    "postgres": "16.15",
+    "typescript": "6.0.2 (pinned 7.0.2 has no linux binary)"
+  },
+  "apiSuite": {
+    "command": "node --env-file-if-exists=.local/development.env --env-file=.local/test.env --test --test-concurrency=1 dist/tests/*.test.js",
+    "tests": 361,
+    "pass": 361,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 1286670.784756,
+    "phase5hTests": 13,
+    "bootstrapCompanyTests": 2,
+    "baselineBeforePhase5h": {
+      "tests": 346,
+      "pass": 327,
+      "fail": 19,
+      "failCause": "scripts/verify-restore.ts hard-coded .local/postgres/bin/pg_dump.exe; fixed to honour ROOF_PG_BIN and add .exe only on win32"
+    },
+    "afterIndependentReview": true
+  },
+  "browser": {
+    "verifiedAt": "2026-10-23T23:41:34.590Z",
+    "acceptedStatementId": "967365cd-8045-48a5-b868-2573437e0e39",
+    "checks": [
+      "live customer balances show exact synthetic AR movement with unknown openings",
+      "frozen reconciliation basis with self-acceptance denial",
+      "independent exact-hash acceptance",
+      "private statement export carries disclosures and exact balances",
+      "lost committed submit replays once without a duplicate record",
+      "changed ledgers block acceptance of a stale frozen basis",
+      "mobile immutable history has no overflow or page errors",
+      "CSRF and signed-out read boundaries"
+    ],
+    "pageErrors": [],
+    "previewDatabaseReset": false,
+    "identities": 2,
+    "mobileViewport": "390x844"
+  },
+  "restore": {
+    "statementMatch": true,
+    "statementRecords": 2,
+    "statementVersions": 5,
+    "cashShadowMatch": true
+  },
+  "publicBuildScan": {
+    "verifiedAt": "2026-10-23T23:41:35.438Z",
+    "filesScanned": 58,
+    "sourceMaps": false,
+    "privateEnvironmentPublished": false,
+    "privateAdapterKeyPublished": false,
+    "privateFixturesPublished": false,
+    "nestedRolloutDocumentsPublished": false,
+    "restrictedPathsDenied": true
+  },
+  "runtimeTables": 103,
+  "previewPreservation": "not run: the preserved admin/admin preview database exists only on the Windows laptop; run tests/browser/verify-statements-preview.mjs there before publishing",
+  "windowsSuite": "not run on Windows yet; the Linux run is the authoritative evidence for this checkpoint",
+  "productionRelease": false,
+  "bookAuthority": "quickbooks",
+  "statementDelivery": false,
+  "openingBalancesEstablished": false,
+  "independentReview": {
+    "critical": 1,
+    "important": 2,
+    "fixed": 3,
+    "minorRecorded": 5,
+    "ledger": "PHASE-5H-EXECUTION-LEDGER.md#independent-review"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-10-19T19:46:00.596Z",
+  "checks": [
+    "explicit unconfigured policy and private evidence survive lost committed response without duplicate identity",
+    "unknown treatment blocks submission and the preparer cannot approve explicit expense tax policy",
+    "different current controller independently accepts the exact declared treatment policy",
+    "actual bill retains original source amounts and cannot approve an unconfigured treatment",
+    "private bill preparation balances exact discount freight tax and AP rows with disputed/unprepared evidence separate",
+    "actual supplier credit reverses component/AP direction without a due payment or application/settlement claim",
+    "supplier credit preview and immutable private history fit mobile",
+    "pending bill correction retains source/allocations disables download and can restore accepted evidence",
+    "restricted branch payable scope shows stable access denial without reload loops",
+    "payable CSRF and signed-out reads are rejected with no browser errors"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

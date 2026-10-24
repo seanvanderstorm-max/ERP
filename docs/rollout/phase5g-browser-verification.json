@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-10-21T19:06:27.787Z",
+  "checks": [
+    "separate cash posting policy and self-approval denial",
+    "independent exact policy acceptance",
+    "lost committed post response replays once without duplicate recognition",
+    "partial receipt application and zero-net credit transfer retain preparation and AR books",
+    "private immutable posting audit download",
+    "linked reversal restores synthetic unapplied funds while preparation reservations remain",
+    "mobile immutable history has no overflow or page errors",
+    "CSRF and signed-out read boundaries"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

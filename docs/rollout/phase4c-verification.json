@@ -1,0 +1,94 @@
+{
+  "verifiedAt": "2026-10-18T21:41:05.241Z",
+  "scope": "Phase 4C material receipts and delivery discrepancies",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiRegression": {
+    "log": "services/roof-api/.local/phase4c-api-tests.log",
+    "passed": 153,
+    "failed": 0
+  },
+  "focusedMaterialReceipts": {
+    "passed": 14,
+    "failed": 0,
+    "includes": [
+      "Real parallel PostgreSQL receipt acceptance",
+      "Exact ten-place quantities and count-unit guards",
+      "Current clean private packing-slip evidence",
+      "Independent hash review and open discrepancy acknowledgment",
+      "Pending correction retains immutable accepted allocation",
+      "Stale balance forces explicit resubmission",
+      "Missing effective history fails closed",
+      "Atomic history rollback and immutable privileges",
+      "Actual coherent pending-correction dump/restore and command replay"
+    ]
+  },
+  "totalTests": 181,
+  "browser": {
+    "workflowChecks": 7,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "linkedExceptionAndLineObservationsVisible": true,
+    "lostResponseRetry": true,
+    "correctionDiscardPreservesAllocation": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "uiModules": 1615,
+    "apiPassed": true,
+    "uiPassed": true
+  },
+  "recovery": {
+    "materialReceiptsMatch": true,
+    "materialReceipts": 1,
+    "materialReceiptVersions": 5,
+    "coherentSnapshot": true,
+    "pendingCorrectionOriginalAllocationRetained": true,
+    "originalCommandReplay": true,
+    "independentRestoredCorrectionAccepted": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "35f402607958c0f6ca454f5bc1a5068dce0ade815e53eea0e01da9cc3db2df5a",
+    "businessRecordsInserted": 0,
+    "acknowledgedOrders": 0,
+    "createBlockedWithoutAcknowledgedOrder": true,
+    "supplierAdapterConfigured": false,
+    "spendingLimitsConfigured": false
+  },
+  "publicBuild": {
+    "filesScanned": 43,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "findings": 1,
+    "resolved": 1,
+    "remaining": 0,
+    "scope": "Read-only allocation/correction/evidence/recovery and UI review; visibility omission fixed and rechecked"
+  },
+  "runtimeScopedTables": 58,
+  "liveSupplierCalls": 0,
+  "liveOrdersIssued": 0,
+  "inventoryEffects": 0,
+  "jobActualCostEffects": 0,
+  "financialEffects": 0,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "remaining": [
+    "Controlled discrepancy resolution and supplier returns",
+    "Live supplier activation and actual company authority",
+    "Inventory/costing/AP/GL and QuickBooks contracts",
+    "Existing identity/scanner and full pilot acceptance"
+  ],
+  "nextSlice": "P4D controlled delivery discrepancy resolution and supplier returns"
+}

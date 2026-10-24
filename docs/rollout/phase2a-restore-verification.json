@@ -1,0 +1,32 @@
+{
+  "crmMatch": true,
+  "crmLeads": 1,
+  "crmActivities": 2,
+  "source": "roof_phase2a_test",
+  "target": "roof_phase2a_restore",
+  "restoredSessionsInvalidated": true,
+  "documentsMatch": true,
+  "documentManifestSha256": "29eca027f6bd69371701b764fa175732d3572cf64880ac74b376fd8efa62b63c",
+  "documentVersions": 1,
+  "documentBytes": 43,
+  "coherentSnapshot": true,
+  "manifestsMatch": true,
+  "manifestSha256": "f3009431d422ce3d586b49395e875b5bd87b65c1220375928b17f4f1c1ad5905",
+  "counts": {
+    "tenant": 1,
+    "legal_entity": 1,
+    "branch": 2,
+    "customer": 1,
+    "property": 1,
+    "job": 1,
+    "command_receipt": 3,
+    "audit_event": 4
+  },
+  "dumpSha256": "26dc1f1c72705d6f1894a0f7ad6a3a9eeef3d7dd2db22c1a7a8b4e22b129192b",
+  "replayedCommandId": "1db6b06c-a6de-4fd8-aaba-5eb32a38552a",
+  "auditCountAfterReplay": 4,
+  "runtimeRoleRestricted": true,
+  "elapsedMilliseconds": 1799,
+  "tool": "pg_dump (PostgreSQL) 18.6",
+  "externalEffects": 0
+}

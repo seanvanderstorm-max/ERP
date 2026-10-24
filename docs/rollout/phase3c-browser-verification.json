@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "protected coordinate editor captures plane pitch, calibrated real units and classified plan edge with declared sketch",
+    "zero calibration is rejected without a revision; dropped geometry-save response confirms one immutable intake revision",
+    "bounded geometry processing reproduces plan/surface/waste and linear quantities once and blocks self-review",
+    "independent geometry review freezes exact source, vertices, pitch and calibration in estimating handoff",
+    "geometry surface quantity binds through existing exact unit conversion with zero additional waste and retained plan/pitch provenance",
+    "geometry-bound estimating retains separate independent commercial approval",
+    "explicit pitch revision shows previous geometry, requires new review and preserves approved estimate totals",
+    "stale geometry binding blocks submission until explicit estimate revision and exact reviewed rebind",
+    "restart retains original geometry/pitch history and declared sketch fits mobile without horizontal overflow",
+    "cancelled geometry edits do not change retained pitch or quantities",
+    "current permissions and branch reassignment protect geometry history without browser persistence",
+    "accounting Financials remain available"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "verifiedAt": "2026-10-18T14:48:34.201Z"
+}

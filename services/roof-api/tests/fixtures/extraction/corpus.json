@@ -1,0 +1,17 @@
+{
+ "schema":"roof-extraction-accuracy-corpus-v1","synthetic":true,"realAccuracyEstablished":false,
+ "thresholds":{"quantityRelativeError":0.005,"pitchRatioAbsoluteError":0.01,"calibrationRelativeError":0.001,"vertexDistanceFeet":0.1,"missingOrExtraQuantities":0,"unsafeNegativeAcceptances":0},
+ "cases":[
+  {"id":"flat-feet","expected":"candidate","quantities":{"plane":"200","edge":"30"},"unit":"ft","calibration":1,"pitchRatio":0,"vertices":[[0,0],[20,0],[20,10],[0,10]]},
+  {"id":"pitch-five-twelve","expected":"candidate","quantities":{"plane":"1083.333333","edge":"50"},"unit":"ft","calibration":1,"pitchRatio":0.4166666666666667,"vertices":[[0,0],[40,0],[40,25],[0,25]]},
+  {"id":"metric-flat","expected":"candidate","quantities":{"plane":"1076.391042","edge":"32.808399"},"unit":"m","calibration":1,"pitchRatio":0,"vertices":[[0,0],[10,0],[10,10],[0,10]]},
+  {"id":"half-scale","expected":"candidate","quantities":{"plane":"1083.333333","edge":"50"},"unit":"ft","calibration":0.5,"pitchRatio":0.4166666666666667,"vertices":[[0,0],[80,0],[80,50],[0,50]]},
+  {"id":"inch-flat","expected":"candidate","quantities":{"plane":"100","edge":"10"},"unit":"in","calibration":1,"pitchRatio":0,"vertices":[[0,0],[120,0],[120,120],[0,120]]},
+  {"id":"ambiguous-pitch","expected":"rejected","reason":"AMBIGUOUS_PITCH"},
+  {"id":"unknown-scale","expected":"rejected","reason":"UNKNOWN_SCALE"},
+  {"id":"unsupported-topology","expected":"rejected","reason":"UNSUPPORTED_TOPOLOGY"},
+  {"id":"encrypted-source","expected":"inspection_rejected","reason":"encrypted"},
+  {"id":"excessive-pages","expected":"inspection_rejected","reason":"page_limit"},
+  {"id":"pixel-bomb","expected":"inspection_rejected","reason":"pixel_limit"}
+ ]
+}

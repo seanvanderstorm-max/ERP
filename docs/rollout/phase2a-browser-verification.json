@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "protected OIDC workspace exposes an empty scoped pipeline",
+    "uncertain lead save replays the original command without duplication",
+    "search, stage and overdue follow-up filters operate on persisted leads",
+    "duplicate requires explicit review and creates a separate lead with history",
+    "qualification and notes persist in immutable revision history",
+    "stale browser edits cannot overwrite a concurrent revision",
+    "loss and reviewed reopening retain before/after history",
+    "authorized stage configuration updates labels without changing semantic codes",
+    "application restart preserves session, leads, stages and activity history",
+    "mobile pipeline fits the viewport",
+    "live revoked grants remove lead creation and configuration controls",
+    "branch reassignment clears the prior branch pipeline",
+    "CRM records and credentials are not stored in browser persistence",
+    "session expiration removes private CRM views"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "date": "2026-10-17T14:34:11.010Z"
+}

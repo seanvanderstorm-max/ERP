@@ -1,0 +1,9 @@
+# Phase 5D — customer billing and accounts receivable preparation
+
+Implemented locally; see [execution and verification](PHASE-5D-EXECUTION-LEDGER.md). The following scope was the accepted implementation basis. Preserve QuickBooks as the authoritative books, existing shadow journals and all prior operational workspaces. Define explicit customer-billing authority from accepted contract/change/milestone evidence and actual approved billing progress; never infer completion or billability solely from a field record or production closeout.
+
+Prepare versioned customer invoices and credit memos with exact source allocations, billing-cap/duplicate-claim protection, explicit dates/terms, and independent review. Keep deposits, retention, earned/unearned revenue, sales-tax treatment and exemption decisions explicit and blocked where unconfigured. No tax rate or jurisdiction rule is guessed. Do not reuse supplier expense-tax policy as customer sales-tax authority.
+
+Retain partial billing history, linked corrections and private source proofs. Build proposed balanced AR/revenue/tax lines only against accepted company policies and chart mappings. Distinguish invoice preparation, delivery, receivable posting, cash receipt and application as separate authorized boundaries. Integrate with the synthetic shadow ledger only under a separately accepted posting contract; no automatic posting, external invoice delivery, payment collection or QuickBooks write follows preparation approval.
+
+Verify source authority/currentness, amounts, remaining billable capacity, concurrency, grants, exact review hashes, idempotency, private exports and coherent restore/replay. Preserve existing preview records and sample accounting, keep synthetic fixtures isolated, and document production/provider/controller acceptance gates.

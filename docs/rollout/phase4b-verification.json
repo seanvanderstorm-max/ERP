@@ -1,0 +1,86 @@
+{
+  "verifiedAt": "2026-10-18T21:20:12.8764486Z",
+  "scope": "Phase 4B purchase authorization and controlled supplier issuance foundation",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiRegression": {
+    "log": "services/roof-api/.local/phase4b-api-tests.log",
+    "passed": 139,
+    "failed": 0
+  },
+  "focusedIssuance": {
+    "passed": 15,
+    "includes": [
+      "Parallel PostgreSQL connections",
+      "Duplicate execution fencing",
+      "Pre-dispatch snapshot restore",
+      "Disabled branch recovery",
+      "Independent third authorizer",
+      "Authenticated receipts",
+      "History rollback"
+    ],
+    "failed": 0
+  },
+  "totalTests": 167,
+  "browser": {
+    "pageErrors": 0,
+    "workflowChecks": 6,
+    "supplierResponseLossReconciled": true,
+    "authorizationResponseReplay": true,
+    "mobileOverflow": false,
+    "oneSyntheticEffect": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "uiModules": 1614,
+    "apiPassed": true,
+    "uiPassed": true
+  },
+  "recovery": {
+    "originalCommandReplay": true,
+    "restoredIdentitiesLookupOnly": true,
+    "queuedSnapshotManifestMatch": true,
+    "disabledBranchesFenced": true,
+    "uncertainEffectManifestMatch": true
+  },
+  "preview": {
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "url": "http://127.0.0.1:8787/workspace",
+    "supplierAdapterConfigured": false,
+    "businessRecordsInserted": 0,
+    "readyStatus": 200,
+    "adminLoginPassed": true,
+    "spendingLimitsConfigured": false
+  },
+  "publicBuild": {
+    "privateDataPublished": false,
+    "filesScanned": 41,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "resolved": 3,
+    "remaining": 0,
+    "findings": 3
+  },
+  "runtimeScopedTables": 55,
+  "liveSupplierCalls": 0,
+  "liveOrdersIssued": 0,
+  "inventoryEffects": 0,
+  "financialEffects": 0,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "remaining": [
+    "Live supplier integration and commercial terms",
+    "Accepted company spending policy and administration",
+    "Live supplier changes/cancellations",
+    "Material receipt, inventory and financial contracts",
+    "Existing identity/scanner and pilot gates"
+  ],
+  "nextSlice": "P4C controlled material receipt and delivery discrepancies"
+}

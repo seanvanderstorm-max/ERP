@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "draft estimate explicitly selects compatible reviewed takeoff, canonical job revision and saved component",
+    "lost binding response confirms one version and preserves unrelated ventilation, costs, price provenance and tax",
+    "bound quantity/unit/waste/removal are protected while ordinary cost editing retains source provenance",
+    "waste-inclusive selection converts 1100 sqft to 11 squares and forces zero extra waste with identical cost",
+    "estimate submission rechecks sources and requires independent commercial approval",
+    "new takeoff geometry leaves approved estimate totals and frozen binding unchanged",
+    "explicit revision blocks stale submission and rebind shows old versus new quantity before committing",
+    "restart retains exact historical approved quantities and mobile binding layout has no overflow",
+    "explicit detach safely confirms a dropped response and retains quantity as an estimated assumption",
+    "missing takeoff read dependency does not request sources or eject users from ordinary estimating",
+    "branch reassignment clears bound estimates and denies source/history access without browser persistence",
+    "accounting Financials remain available"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "verifiedAt": "2026-10-18T14:32:34.311Z"
+}

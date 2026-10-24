@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-10-17T14:36:06.276Z",
+  "unchanged": true,
+  "beforeSha256": "65e35cbf21bc82fb0dab4c26cce035ecbd6b76abbf299718ab7b2c3a66754010",
+  "afterSha256": "65e35cbf21bc82fb0dab4c26cce035ecbd6b76abbf299718ab7b2c3a66754010",
+  "counts": {
+    "customer": 1,
+    "property": 1,
+    "job": 1,
+    "command_receipt": 3,
+    "audit_event": 4,
+    "document": 2,
+    "document_content": 3,
+    "document_version": 3,
+    "document_receipt": 3,
+    "document_audit": 5
+  },
+  "excluded": "Transient identity/session records; additive CRM tables",
+  "fixtureReset": false
+}

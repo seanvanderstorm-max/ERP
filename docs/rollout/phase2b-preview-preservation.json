@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-10-17T15:24:04.354Z",
+  "unchanged": true,
+  "beforeSha256": "d93d9ae6f6022808f3d3c66a6c317742281e7c02c48151d27cafd7046ae58238",
+  "afterSha256": "d93d9ae6f6022808f3d3c66a6c317742281e7c02c48151d27cafd7046ae58238",
+  "counts": {
+    "customer": 1,
+    "property": 1,
+    "job": 1,
+    "command_receipt": 3,
+    "audit_event": 4,
+    "document": 2,
+    "document_content": 3,
+    "document_version": 3,
+    "document_receipt": 3,
+    "document_audit": 5,
+    "lead": 0,
+    "lead_stage": 15,
+    "lead_activity": 0,
+    "lead_receipt": 0
+  },
+  "excluded": "Transient identity/session records and additive tables; document owner column normalized to original fields",
+  "fixtureReset": false
+}

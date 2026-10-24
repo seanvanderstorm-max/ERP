@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-10-18T21:15:09.094Z",
+  "checks": [
+    "prepared purchase shows separate authorization and explicit branch spending limit",
+    "lost authorization response retries one retained authorization without duplication",
+    "lost supplier response shows uncertainty and removes unsafe local cancellation",
+    "lookup verifies acknowledgment and retains one supplier effect with immutable history",
+    "mobile issuance evidence has no horizontal overflow",
+    "CSRF and signed-out issuance reads are denied"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-10-18T20:40:13.865Z",
+  "checks": [
+    "protected purchasing starts empty",
+    "vendor form creates durable version",
+    "lost save response replays same draft; exact $1,215.75 retained and text escaped",
+    "submitted draft freezes editing and blocks self preparation",
+    "independent reviewer prepares exact snapshot and retains history",
+    "mobile prepared draft has no horizontal overflow",
+    "explicit revision reopens frozen preparation with retained terms",
+    "CSRF and signed-out reads denied"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

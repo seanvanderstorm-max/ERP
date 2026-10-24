@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-17",
+  "incorrectPasswordRejected": true,
+  "adminAdminBrowserLogin": true,
+  "existingSyntheticRecordsPreserved": true,
+  "logout": true,
+  "productionAuthenticatorChanged": false,
+  "unitTest": {
+    "command": "npm run build; node --test dist/tests/preview-login.test.js",
+    "passed": 1,
+    "failed": 0
+  },
+  "runner": "services/roof-api/tests/browser/serve-preview.mjs",
+  "implementation": {
+    "services/roof-api/tests/helpers/issuer.ts": "7f09b3d5a6d450479e6fb2c35efb7c91501a319069404cdbfdf0b7b1d8988210",
+    "services/roof-api/tests/preview-login.test.ts": "cf9b2d431bdbff5ad38e62b280395cf613cdee4a98e368d9b3ea1a2618d16a98",
+    "services/roof-api/tests/browser/serve-preview.mjs": "b39734c7d661aa100d5a0bbb49549696750cba3383b7aa3aa4767a1eca658350"
+  }
+}

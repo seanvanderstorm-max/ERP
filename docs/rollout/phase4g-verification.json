@@ -1,0 +1,96 @@
+{
+  "verifiedAt": "2026-10-18T23:52:50.366Z",
+  "scope": "Phase 4G production progress, punch lists and closeout review",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiRegression": {
+    "log": "services/roof-api/.local/phase4g-api-tests.log",
+    "passed": 223,
+    "failed": 0
+  },
+  "focusedCompletion": {
+    "passed": 15,
+    "failed": 0,
+    "includes": [
+      "Exact observed quantities separated from target and reviewed completion",
+      "Independently resolved access punch and exact current daily-version mapping",
+      "Current approved scope and pending production/receipt correction closeout blockers",
+      "Nonoverridable safety/access, scope and evidence coverage",
+      "Current roles, branch access, exact hashes, independent review and stable replay",
+      "Real concurrent duplicate progress capture",
+      "Current private proof, atomic rollback and effective accepted corrections",
+      "Full source-set partial draft manifest reproduction",
+      "Coherent pending-correction dump/restore with original command replay and independent replacement"
+    ]
+  },
+  "totalTests": 251,
+  "browser": {
+    "workflowChecks": 7,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "progressPunchCloseoutForms": true,
+    "pendingCorrectionDiscard": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "uiModules": 1619,
+    "apiPassed": true,
+    "uiPassed": true
+  },
+  "recovery": {
+    "completionMatch": true,
+    "completionRecords": 3,
+    "completionVersions": 11,
+    "coherentSnapshot": true,
+    "pendingCorrectionAcceptedEvidenceRetained": true,
+    "originalCommandReplay": true,
+    "independentRestoredCorrectionAccepted": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "66999ddb43e777cbd71da8864d053e8105506b9e74c6872cac906229d67287ce",
+    "businessRecordsInserted": 0,
+    "completionRecords": 0,
+    "supplierAdapterConfigured": false,
+    "spendingLimitsConfigured": false
+  },
+  "publicBuild": {
+    "filesScanned": 47,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "allReportedFindingsResolved": true,
+    "finalRecheck": "No remaining concrete critical issue found; read-only independent inspection"
+  },
+  "runtimeScopedTables": 70,
+  "canonicalJobCompletionEffects": 0,
+  "customerLegalAcceptanceEffects": 0,
+  "warrantyEffects": 0,
+  "billingEffects": 0,
+  "inventoryEffects": 0,
+  "payrollEffects": 0,
+  "jobActualCostEffects": 0,
+  "financialEffects": 0,
+  "liveSupplierCalls": 0,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "remaining": [
+    "Controlled job-cost intake and variance review",
+    "Accepted inventory/payroll/financial posting contracts",
+    "Production identity/scanner/company policies and complete pilot acceptance",
+    "Deferred provider/real-source qualification"
+  ],
+  "nextSlice": "P4H controlled job-cost intake and variance review"
+}

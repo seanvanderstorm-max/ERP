@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "protected delivery workspace starts empty with an explicitly synthetic adapter",
+    "lost create response replays without duplication; frozen artifact is sandboxed and self authorization is denied",
+    "independent authorization survives a dropped response and permits only the matching retry",
+    "durable provider lookup reconciles a lost send response after application/adapter restart without a second send",
+    "lost link response retains the same capability; portal strips the fragment, stores no token and exposes only customer content",
+    "typed synthetic consent binds the exact artifact and lost signature response retries without duplicate execution",
+    "protected evidence and recipient artifacts fit mobile viewports",
+    "revocation closes recipient access while retaining executed synthetic evidence",
+    "a dropped decline response confirms the retained decision instead of reporting an unavailable link",
+    "expiry is enforced on signing even when the recipient form was already open",
+    "delivery search and state filters use retained records",
+    "revoked delivery authority removes mutation controls",
+    "branch changes clear delivery records and deny direct artifacts",
+    "session expiry clears protected delivery and link views",
+    "accounting Financials remain available"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "verifiedAt": "2026-10-17T16:52:39.039Z"
+}

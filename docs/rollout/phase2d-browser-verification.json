@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "protected proposal workspace starts empty and enables creation from an approved estimate",
+    "lost creation response retries once without duplication; incomplete terms block review",
+    "saved version uses controlled template, escapes text, reconciles $1,488.44 and excludes internal commercial data",
+    "submission freezes editing and prevents self preparation",
+    "independent preparation acknowledges exact preview and lost response permits only matching retry",
+    "customer changes require explicit source refresh and preserve prior prepared customer terms",
+    "stale proposal edits cannot overwrite concurrent versions",
+    "restart retains exact prepared history and current source identity",
+    "mobile proposal editor, retained previews and list fit the viewport",
+    "proposal search and workflow filters use saved records",
+    "revoked proposal permissions remove editor and workflow controls",
+    "branch reassignment clears retained proposals and denies direct preview access",
+    "session expiry clears private proposal views and browser storage stays empty",
+    "accounting Financials remain accessible"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "verifiedAt": "2026-10-17T16:29:01.309Z"
+}

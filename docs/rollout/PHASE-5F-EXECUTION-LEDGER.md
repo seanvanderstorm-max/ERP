@@ -1,0 +1,37 @@
+# Phase 5F — controlled cash receipt and application preparation
+
+Implemented for local synthetic US/Texas development. QuickBooks remains authoritative. Cash preparation is separate from observed bank clearance, actual collection, invoice settlement and ledger posting. Production remains unreleased.
+
+## Delivered workflow
+
+Cash preparation provides Receipt policies, Receipt evidence and Proposed applications. Policies pin current independently accepted USD accrual profile/chart/open-period versions, explicitly declared active postable bank and AR asset controls, current clean private authority proof and preparation-only treatments. Unconfigured treatment, incorrect controls and unsupported clearance claims block acceptance. Policies do not establish cleared cash or deposit/revenue recognition.
+
+Receipts declare an active customer, amount, nonfuture date, explicitly selected method, normalized internal reference, normalized bank/payment reference, documented observation and clean private evidence owned by that customer's job. Receipt method is explicitly selected. Bank clearance is fixed to not verified. Internal references and bank-account/external-reference identities are unique across customers. Unicode compatibility normalization, whitespace normalization and case folding prevent superficial duplicate references. Accepted receipt amounts cannot shrink and source/customer/date/reference identities remain retained during corrections.
+
+Applications select exact accepted receipt evidence or an independently accepted posted credit and positive whole-cent allocations to exact eligible invoice versions. Each invoice/credit requires an active AR shadow journal for that exact accepted version and compatible current financial profile/chart/AR control, active customer/job/branch and current invoice/progress proof. Historical invoice accounting periods do not have to be reopened: original accepted billing and journal lineage is retained while the preparation date and current cash policy must use a current open period. Receipt funding must retain its customer/bank/AR classification and cannot postdate the proposal. A credit initially proposes an allocation only to its original invoice.
+
+## Capacity and corrections
+
+Both receipt and credit proposals consume invoice preparation capacity. The same funding source cannot be over-reserved, and duplicate invoice allocations are rejected. The existing shared entity mutation lock serializes approval across distinct concurrent records and command keys. Accepted effective claims remain counted by stable receipt/credit/invoice identity across source version changes and pending corrections. Accepted allocations cannot be removed/reduced; new independently reviewed proposals and corrections retain all earlier claims.
+
+A pending receipt or invoice correction blocks dependent current preparation/export without freeing reserved amounts. New invoice versions require their active replacement AR posting before new proposals can use them. Historical proposals remain in recovery/history and count against the corrected source's capacity. Discarding a pending correction restores the earlier reviewed source exactly. Private prepared JSON separates the frozen review calculation from current remaining capacity, so unrelated approved proposals do not invalidate original source lineage.
+
+The report shows receipt references, invoice capacity, unapplied credit evidence, proposed reservations, remaining preparation capacity and pending/not-current source status. None is a cleared bank balance, collection, settlement or reconciled real-company receivable. Existing customer AR reports/journals and billing claims remain unchanged. There is no cash posting endpoint, journal, bank connector, collection, credit application, invoice sending or QuickBooks write in this slice.
+
+## Access, recovery and interface
+
+Migration 031 adds cash_record, cash_version and cash_command, bringing scoped forced-RLS runtime tables to 96. Runtime may update only mutable root preparation fields and cannot change/delete immutable versions or receipts. Protected /v1/cash-preparation routes use cash:read/write/submit/review/void/export alongside current financial entity/branch, billing/AR and private permissions. CSRF, optimistic revisions, stable command keys and independent exact-hash acceptance protect commands. Root/history/receipt writes commit atomically. Replay checks current authority and retained immutable root integrity.
+
+The interface includes exact USD inputs, accepted source/version choices, explicit control/treatment declarations, readiness checks, independent review, private JSON exports and lazy immutable history. Uncertain committed saves retain the exact action/payload/key and lock editing until replay resolves. Invoice corrections expose retained source rows and require explicit selection of a current invoice version. Frozen receipt and application capacities are labelled at this review; the report and current-check/export result expose current capacity separately.
+
+Coherent recovery includes cash with all prior manifests in the same exported snapshot and pg_dump. Validation reproduces normalized data, policy treatment, exact source/version/journal pins, actual private bytes, source-proof ownership, whole-cent capacity, retained claims and command/history correspondence. Reference versions/journals must predate their captured preparation version. Current authority is checked for nonempty recovery exports without requiring historical sources to remain current. The isolated restore contains three cash records, ten versions and a pending application correction; exact original replay and restored discard retain the 30,000-cent proposal reservation without duplicating it.
+
+## Verification and remaining gates
+
+Fourteen focused API/integration/concurrency/recovery tests passed. Eight actual Chrome workflow groups passed, including policy gating, independent review, committed-response loss, exact receipt/credit proposals, mobile history, private exports, dependent export blocking and CSRF/logout. The existing 250-version/100-row payable-history scenario passed. API/UI builds passed with 1,628 UI modules; 29 application tests passed. Preview preservation hashes match, all earlier workspaces/accounting remain, no cash fixtures were inserted and 56 public files passed the private-data/internal-route scan. Independent read-only review and final recheck found no important issues.
+
+The complete API regression passed all 335 tests with zero failures, cancellations or skips in 1,260,876.5259 ms (about 21 minutes). With the 29 application tests, all 364 unique tests passed. See [verification](phase5f-verification.json), [browser](phase5f-browser-verification.json), [restore](phase5f-restore-verification.json), [preservation](phase5f-preview-preservation.json), [preview login](phase5f-preview-login.json) and [public boundary](phase5f-public-build-scan.json).
+
+Preview: http://127.0.0.1:8787/workspace, synthetic admin/admin. Sample accounting remains at /demo. No deployment, commit, external message or financial activation occurred. Production identity/scanning, actual company/controller policy acceptance, real provider access, opening balances/reconciliation, unsupported accounting treatments and full pilot acceptance remain open.
+
+Proposed next development: [Phase 5G controlled cash shadow posting and reversal contracts](PHASE-5G-NEXT-SLICE.md).

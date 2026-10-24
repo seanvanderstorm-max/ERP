@@ -1,0 +1,11 @@
+# Phase 4H — controlled job-cost intake and variance review
+
+Implemented in synthetic local development on October 18, 2026. See [execution ledger](PHASE-4H-EXECUTION-LEDGER.md), [implementation contract](PHASE-4H-IMPLEMENTATION-CONTRACT.md) and [verification](phase4h-verification.json). Full Phase 4 production/company acceptance remains open.
+
+The protected Job costs workspace contains Cost documents, Cost allocations, Budget changes and Variance reviews. Invoice/credit/expense evidence declares vendor, accounting date, USD, source quantities, category, tax/freight/discount/disputed amounts, optional authorized order lines and accepted operational proof. Partial allocations consume exact accepted source quantities and components once, without allocating disputed balances. Credits reduce candidates explicitly. Accepted corrections retain prior effective facts until replacement review.
+
+Original budget versions remain pinned to an approved estimate matched to job/customer/property/branch and to converted contract lineage when present. Independent budget changes preserve the baseline and private authority evidence; effective-date balances cannot become negative. Variance reviews include effective evidence automatically, expose pending corrections and source gaps, and retain historical authorization/cancellation event states through the declared review date.
+
+Commitment gaps are measured per authorized purchase line with separate order tax/charge balances, preventing one line's overrun from concealing another's unmatched balance. Original/current budgets, commitments, reviewed candidates, disputed amounts and unallocated evidence remain distinct. They are not added into a combined exposure or forecast. Posted accounting amounts remain null/unconnected. Labor observations cannot be accepted as payroll costs.
+
+Current branch grants, clean private proof, independent exact-hash review, exception authority, replay, concurrent capacity checks, immutable history, mobile inspection and coherent recovery are verified. No AP, payroll, inventory, GL, payment, QuickBooks exchange, external message or canonical job-state change is created. Next proposed slice: [Phase 4I — cost reconciliation and accounting handoff preparation](PHASE-4I-NEXT-SLICE.md).

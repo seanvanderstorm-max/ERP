@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-10-21T14:14:42.973Z",
+  "checks": [
+    "disabled synthetic policy blocks approval and enabled policy requires a different controller",
+    "separate controller accepts exact policy without creating a journal",
+    "lost committed save replays once and independent approval remains unposted",
+    "explicit separate post creates one balanced immutable journal with private audit download",
+    "customer AR report shows missing openings matched source movements and fits mobile",
+    "linked credit posts only after its exact invoice and remains unapplied in customer AR movements",
+    "separate reviewed credit reversal retains original milestone and customer dimensions",
+    "independently reviewed linked reversal offsets original lines and exposes the unreplaced preparation",
+    "shadow writes require CSRF and signed-out reports are denied without browser errors"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

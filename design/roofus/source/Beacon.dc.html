@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoofLedger — Beacon integration</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#08111A}
+*{box-sizing:border-box}
+a{color:#60A5FA;text-decoration:none}a:hover{color:#93C5FD}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icf{fill:currentColor;stroke:none;flex:none}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.btn-p{transition:filter .15s ease,transform .1s ease}.btn-p:hover{filter:brightness(1.1)}.btn-p:active{transform:scale(.97)}
+.ghost{transition:background .15s ease,color .15s ease}.ghost:hover{background:rgba(148,163,184,.1);color:#FFFFFF}
+.nav-i{transition:background .15s ease,color .15s ease}.nav-i:hover{background:rgba(148,163,184,.08);color:#FFFFFF}
+.row-h{transition:background .15s ease}.row-h:hover{background:rgba(148,163,184,.05)}
+.pop{animation:pop .25s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none} }
+@keyframes spin{to{transform:rotate(360deg)} }
+.spin{animation:spin 1s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important} }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; color: #E6EDF5; font-family: 'Manrope', system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: radial-gradient(900px 500px at 20% 0%, rgba(30,91,184,.14), transparent 60%), #08111A; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+
+  <main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 18px; border-bottom: 1px solid #1B2C38">
+      <div style="display: flex; align-items: center; gap: 8px; margin-right: auto">
+        <a class="ghost" href="Settings.dc.html" aria-label="Account settings" style="width: 36px; height: 36px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+        <div style="text-align: right; line-height: 1.2"><div style="font-weight: 600; font-size: 15px; color: #FFFFFF">Austin G.</div><div style="font-size: 12px; color: #94A3B8">Admin</div></div>
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #2C4A5A, #1A2E3A); border: 2px solid #2B4252; color: #CDE7F0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-left: 4px">AG</span>
+        <a class="ghost" href="PurchaseOrders.dc.html" aria-label="Notifications" style="position: relative; width: 40px; height: 40px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center; margin-left: 6px"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span style="position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span></a>
+        <button class="ghost" type="button" aria-label="Messages" onClick="{{chat}}" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></button>
+      </div>
+      <label style="flex: 0 1 380px; min-width: 220px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 14px; border: 1px solid #1F3340; border-radius: 9px; background: rgba(15,27,36,.8); color: #94A3B8">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search products</span>
+        <input type="search" placeholder="Search Beacon products..." value="{{q}}" onChange="{{onSearch}}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #E6EDF5; font-size: 14px; text-align: right">
+        <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+      </label>
+    </div>
+
+    <div style="padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <button class="btn-p" type="button" onClick="{{refresh}}" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid #3B78D8; border-radius: 7px; background: #1E5BB8; color: #FFFFFF; font-weight: 700; font-size: 14px">
+          <svg class="ic {{spinClass}}" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"></path></svg>{{refreshLabel}}
+        </button>
+        <h1 style="margin: 0 0 0 auto; font-size: 24px; font-weight: 700; color: #FFFFFF; display: flex; align-items: center; gap: 10px">Beacon <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #1E5BB8; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"></path></svg></span></h1>
+      </div>
+
+      <!-- account -->
+      <section style="border: 1px solid #1E3A5A; border-radius: 6px; background: linear-gradient(170deg, #112A44 0%, #0E1E30 55%, #0D1823 100%); padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #A3B1C4">Pricing branch
+          <select value="{{branch}}" onChange="{{onBranch}}" style="height: 40px; padding: 0 10px; border-radius: 7px; border: 1px solid #27466A; background: #0A141C; color: #E6EDF5; font-size: 14px">
+            <option value="Fort Worth">Fort Worth, TX</option><option value="Arlington">Arlington, TX</option><option value="Dallas">Dallas, TX</option>
+          </select>
+        </label>
+        <div style="flex: 1 1 300px; text-align: right">
+          <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #93C5FD"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3B9BFF"></span>Live connection</div>
+          <div style="font-size: 18px; font-weight: 800; color: #FFFFFF; margin-top: 2px">Account [Your account #] · {{branch}} branch</div>
+          <div class="num" style="font-size: 13px; color: #A3B1C4">Prices updated {{updated}} · {{openOrders}} open orders</div>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+        <!-- pricing -->
+        <section style="flex: 2 1 520px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); overflow-x: auto">
+          <h2 style="margin: 0; padding: 14px 16px 6px; text-align: right; font-size: 15px; font-weight: 700; color: #FFFFFF">Live branch pricing</h2>
+          <table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px">
+            <thead>
+              <tr style="color: #94A3B8; font-size: 12px; text-align: right">
+                <th style="padding: 9px 14px; font-weight: 600; text-align: left">Add</th>
+                <th style="padding: 9px 14px; font-weight: 600">7-day change</th>
+                <th style="padding: 9px 14px; font-weight: 600">Your price</th>
+                <th style="padding: 9px 14px; font-weight: 600">Unit</th>
+                <th style="padding: 9px 14px; font-weight: 600">Product</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{products}}" as="p" hint-placeholder-count="8">
+                <tr class="row-h" style="border-top: 1px solid #16252F; text-align: right">
+                  <td style="padding: 8px 14px; text-align: left">
+                    <div style="display: inline-flex; align-items: center; gap: 6px">
+                      <input type="number" min="1" aria-label="{{p.qtyLabel}}" value="{{p.qty}}" onChange="{{p.onQty}}" style="width: 64px; height: 34px; padding: 0 8px; border-radius: 6px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 13px; text-align: right">
+                      <button class="btn-p" type="button" onClick="{{p.add}}" aria-label="{{p.addLabel}}" style="width: 34px; height: 34px; border: 0; border-radius: 6px; background: #1E5BB8; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                    </div>
+                  </td>
+                  <td class="num" style="{{p.chgStyle}}">{{p.chg}}</td>
+                  <td class="num" style="padding: 8px 14px; color: #FFFFFF; font-weight: 700">{{p.priceFmt}}</td>
+                  <td style="padding: 8px 14px; color: #CBD5E1">{{p.unit}}</td>
+                  <td style="padding: 8px 14px">{{p.name}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <sc-if value="{{noProducts}}" hint-placeholder-val="{{ false }}"><div style="padding: 20px; text-align: center; color: #94A3B8">No products match.</div></sc-if>
+        </section>
+
+        <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <!-- cart -->
+          <section style="border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+            <h2 style="margin: 0; text-align: right; font-size: 15px; font-weight: 700; color: #FFFFFF">Order cart</h2>
+            <sc-for list="{{cart}}" as="c" hint-placeholder-count="2">
+              <div class="pop" style="display: flex; align-items: center; gap: 10px; font-size: 13px">
+                <button class="ghost" type="button" onClick="{{c.remove}}" aria-label="{{c.removeLabel}}" style="width: 30px; height: 30px; border: 0; border-radius: 6px; background: transparent; color: #94A3B8; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+                <span class="num" style="color: #CBD5E1">{{c.totalFmt}}</span>
+                <span style="flex: 1; text-align: right">{{c.qty}} × {{c.name}}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #8696AA; text-align: right">Add products from the price list.</div></sc-if>
+            <label style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: #CBD5E1">
+              <select value="{{job}}" onChange="{{onJob}}" style="height: 36px; padding: 0 8px; border-radius: 7px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 13px">
+                <option value="124 Elm St">124 Elm St</option><option value="44 Spruce Ln">44 Spruce Ln</option><option value="17 Birch Ct">17 Birch Ct</option><option value="9 Cedar Way">9 Cedar Way</option><option value="312 Pine St">312 Pine St</option>
+              </select>
+              <span>Deliver to job</span>
+            </label>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 1px solid #1B2C38"><span class="num" style="font-size: 20px; font-weight: 800; color: #FFFFFF">{{cartTotal}}</span><span style="font-weight: 700">Total</span></div>
+            <button class="btn-p" type="button" onClick="{{placeOrder}}" style="height: 42px; border: 0; border-radius: 8px; background: #1E5BB8; color: #FFFFFF; font-weight: 700; font-size: 14px">Create purchase order</button>
+          </section>
+
+          <!-- deliveries -->
+          <section style="border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); padding: 14px 16px">
+            <h2 style="margin: 0 0 6px; text-align: right; font-size: 15px; font-weight: 700; color: #FFFFFF">Deliveries</h2>
+            <sc-for list="{{orders}}" as="o" hint-placeholder-count="3">
+              <div class="pop" style="padding: 10px 0; border-top: 1px solid #16252F">
+                <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px">
+                  <span style="{{o.statusStyle}}">{{o.status}}</span>
+                  <span style="text-align: right"><a href="PurchaseOrders.dc.html" class="num" style="font-weight: 700">PO #{{o.num}}</a> · {{o.job}}</span>
+                </div>
+                <div style="display: flex; gap: 3px; margin-top: 8px">
+                  <sc-for list="{{o.steps}}" as="st" hint-placeholder-count="4"><span style="{{st}}"></span></sc-for>
+                </div>
+                <div style="font-size: 12px; color: #8696AA; text-align: right; margin-top: 4px">{{o.eta}}</div>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <nav aria-label="Main" style="flex: 1 1 230px; max-width: 100%; border-left: 1px solid #1B2C38; background: rgba(9,18,25,.92); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 8px 18px; color: #FFFFFF">
+      <span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em">RoofLedger</span>
+      <svg class="ic" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" style="color: #2DD4A4; stroke-width: 2.2"><path d="M2 14 15 3l8 7"></path><path d="M6 11v16h7"></path><path d="M17 27V19M22 27V14M27 27V9M32 27V5"></path><path d="M25 8l7-5"></path></svg>
+    </a>
+    <a class="nav-i" href="Main.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Dashboard<svg class="icf" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"></path></svg></a>
+    <a class="nav-i" href="Jobs.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Jobs<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"></path></svg></a>
+    <a class="nav-i" href="Estimating.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Estimating</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l5-4 5 4v10zM14 20V4h6v16zM8 20v-4h2v4"></path></svg></a>
+    <a class="nav-i" href="Financials.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Financials</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M15 9.5c0-1.2-1.3-2-3-2s-3 .8-3 2 1.3 1.7 3 2 3 .9 3 2.2-1.3 2-3 2-3-.8-3-2M12 6v1.5M12 16.5V18"></path></svg></a>
+    <a class="nav-i" href="Invoices.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Invoices<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg></a>
+    <a class="nav-i" href="PurchaseOrders.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Purchase Orders<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H7M10 20h.01M17 20h.01"></path></svg></a>
+    <div style="height: 1px; background: #1B2C38; margin: 10px 6px"></div>
+    <div style="text-align: center; font-size: 14px; color: #8696AA; padding: 2px 0 6px">Integrations</div>
+    <a class="nav-i" href="QuickBooks.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">QuickBooks<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #2CA01C; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">qb</span></a>
+    <a class="nav-i" href="Beacon.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #FFFFFF; font-size: 15px; background: linear-gradient(90deg, #1A2A36, #22333F); box-shadow: inset 0 0 0 1px #2A3D4B">Beacon<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #1E5BB8; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"></path></svg></span></a>
+    <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid #1B2C38">
+      <a class="nav-i" href="Settings.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 44px; padding: 0 14px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Settings<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg></a>
+    </div>
+  </nav>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 10px; border: 1px solid #1F4D3E; background: #0F1F1A; color: #D1FAE5; font-size: 14px; font-weight: 600">
+      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M5 12l5 5L20 7"></path></svg>{{toast}}
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  baseProducts() {
+    return [
+      { name: 'Architectural shingles', unit: 'bundle', price: 42.5, chg: 1.8 },
+      { name: 'Starter strip', unit: 'bundle', price: 58, chg: 0 },
+      { name: 'Ridge cap', unit: 'bundle', price: 61, chg: -0.6 },
+      { name: 'Synthetic underlayment', unit: '10-sq roll', price: 95, chg: 2.4 },
+      { name: 'Ice & water shield', unit: '2-sq roll', price: 118, chg: 0.9 },
+      { name: 'Drip edge', unit: '10 ft', price: 9.5, chg: 0 },
+      { name: 'Coil nails 1-1/4"', unit: 'box', price: 48, chg: -1.2 },
+      { name: 'Pipe boot 3"', unit: 'each', price: 14, chg: 0 },
+      { name: 'Ridge vent', unit: '4 ft', price: 16, chg: 0.5 }
+    ];
+  }
+  branchFactor(b) { return b === 'Dallas' ? 1.03 : b === 'Arlington' ? 1.015 : 1; }
+  s() {
+    const st = this.state || {};
+    return {
+      products: st.products || this.baseProducts(), qty: st.qty || {}, cart: st.cart || [],
+      branch: st.branch || 'Fort Worth', job: st.job || '124 Elm St', updated: st.updated || 'today at 8:00 AM',
+      refreshing: !!st.refreshing, nextPo: st.nextPo || 92845,
+      orders: st.orders || [
+        { num: 92841, job: '124 Elm St', stage: 1, eta: 'Awaiting your approval' },
+        { num: 92838, job: '882 Oak Dr', stage: 3, eta: 'Delivered Oct 9 · signed by crew lead' }
+      ],
+      q: st.q || '', toast: st.toast || ''
+    };
+  }
+  money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  flash(patch, msg) {
+    patch.toast = msg;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+    this.setState(patch);
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._r); }
+
+  renderVals() {
+    const s = this.s();
+    const f = this.branchFactor(s.branch);
+    const q = s.q.trim().toLowerCase();
+    const priceOf = (p) => Math.round(p.price * f * 100) / 100;
+
+    const products = s.products.map((p, pi) => ({ p: p, pi: pi })).filter((x) => !q || x.p.name.toLowerCase().indexOf(q) >= 0).map((x) => {
+      const p = x.p, qty = s.qty[x.pi] || '1';
+      return {
+        name: p.name, unit: p.unit, priceFmt: this.money(priceOf(p)), qty: qty,
+        qtyLabel: p.name + ' quantity', addLabel: 'Add ' + p.name + ' to cart',
+        chg: p.chg === 0 ? '—' : (p.chg > 0 ? '▲ ' : '▼ ') + Math.abs(p.chg).toFixed(1) + '%',
+        chgStyle: 'padding: 8px 14px; font-weight: 600; color: ' + (p.chg > 0 ? '#FDBA74' : p.chg < 0 ? '#6EE7B7' : '#8696AA'),
+        onQty: (e) => { const nq = Object.assign({}, s.qty); nq[x.pi] = e.target.value; this.setState({ qty: nq }); },
+        add: () => {
+          const n = Math.max(parseInt(qty, 10) || 1, 1);
+          const cart = s.cart.slice();
+          const ex = cart.findIndex((c) => c.pi === x.pi);
+          if (ex >= 0) cart[ex] = Object.assign({}, cart[ex], { qty: cart[ex].qty + n }); else cart.push({ pi: x.pi, qty: n });
+          this.flash({ cart: cart }, n + ' × ' + p.name + ' added');
+        }
+      };
+    });
+
+    const cartTotal = s.cart.reduce((a, c) => a + c.qty * priceOf(s.products[c.pi]), 0);
+    const cart = s.cart.map((c, ci) => ({
+      name: s.products[c.pi].name, qty: c.qty, totalFmt: this.money(c.qty * priceOf(s.products[c.pi])),
+      removeLabel: 'Remove ' + s.products[c.pi].name,
+      remove: () => this.setState({ cart: s.cart.filter((_, i) => i !== ci) })
+    }));
+
+    const STAGES = ['Submitted', 'Approved', 'Out for delivery', 'Delivered'];
+    const orders = s.orders.map((o) => ({
+      num: o.num, job: o.job, eta: o.eta, status: STAGES[o.stage],
+      statusStyle: 'font-weight: 700; color: ' + (o.stage === 3 ? '#6EE7B7' : o.stage === 0 ? '#F5CF4A' : '#93C5FD'),
+      steps: STAGES.map((_, i) => 'flex: 1; height: 5px; border-radius: 5px; background: ' + (i <= o.stage ? '#3B9BFF' : 'rgba(148,163,184,.18)'))
+    }));
+
+    return {
+      q: s.q, onSearch: (e) => this.setState({ q: e.target.value }),
+      chat: () => this.flash({}, 'No new messages'),
+      branch: s.branch, updated: s.updated, openOrders: String(s.orders.filter((o) => o.stage < 3).length),
+      onBranch: (e) => this.flash({ branch: e.target.value, updated: 'just now' }, 'Showing ' + e.target.value + ' branch pricing'),
+      refreshLabel: s.refreshing ? 'Refreshing…' : 'Refresh pricing', spinClass: s.refreshing ? 'spin' : '',
+      refresh: () => {
+        if (s.refreshing) return;
+        this.setState({ refreshing: true });
+        clearTimeout(this._r);
+        this._r = setTimeout(() => {
+          const cur = this.s();
+          const next = cur.products.map((p) => {
+            const d = Math.round((Math.random() * 3 - 1.2) * 10) / 10;
+            return Object.assign({}, p, { price: Math.round(p.price * (1 + d / 100) * 100) / 100, chg: d });
+          });
+          this.flash({ refreshing: false, products: next, updated: 'just now' }, 'Pricing refreshed from Beacon');
+        }, 900);
+      },
+      products: products, noProducts: products.length === 0,
+      cart: cart, cartEmpty: cart.length === 0, cartTotal: this.money(cartTotal),
+      job: s.job, onJob: (e) => this.setState({ job: e.target.value }),
+      placeOrder: () => {
+        if (!s.cart.length) { this.flash({}, 'Your cart is empty'); return; }
+        const num = s.nextPo;
+        this.flash({ cart: [], nextPo: num + 1, orders: [{ num: num, job: s.job, stage: 0, eta: 'Submitted just now · ' + this.money(cartTotal) }].concat(s.orders) }, 'PO #' + num + ' created for ' + s.job + ' · ' + this.money(cartTotal));
+      },
+      orders: orders,
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

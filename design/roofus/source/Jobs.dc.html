@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoofLedger — Jobs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#08111A}
+*{box-sizing:border-box}
+a{color:#60A5FA;text-decoration:none}a:hover{color:#93C5FD}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icf{fill:currentColor;stroke:none;flex:none}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.btn-p{transition:filter .15s ease,transform .1s ease}.btn-p:hover{filter:brightness(1.1)}.btn-p:active{transform:scale(.97)}
+.ghost{transition:background .15s ease,color .15s ease}.ghost:hover{background:rgba(148,163,184,.1);color:#FFFFFF}
+.nav-i{transition:background .15s ease,color .15s ease}.nav-i:hover{background:rgba(148,163,184,.08);color:#FFFFFF}
+.row-h{transition:background .15s ease;cursor:pointer}.row-h:hover{background:rgba(148,163,184,.05)}
+.bar{transition:width .5s ease}
+.pop{animation:pop .25s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important} }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; color: #E6EDF5; font-family: 'Manrope', system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: radial-gradient(900px 500px at 20% 0%, rgba(16,185,129,.10), transparent 60%), #08111A; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+
+  <main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column">
+    <!-- top bar -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 18px; border-bottom: 1px solid #1B2C38">
+      <div style="display: flex; align-items: center; gap: 8px; margin-right: auto">
+        <a class="ghost" href="Settings.dc.html" aria-label="Account settings" style="width: 36px; height: 36px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+        <div style="text-align: right; line-height: 1.2"><div style="font-weight: 600; font-size: 15px; color: #FFFFFF">Austin G.</div><div style="font-size: 12px; color: #94A3B8">Admin</div></div>
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #2C4A5A, #1A2E3A); border: 2px solid #2B4252; color: #CDE7F0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-left: 4px">AG</span>
+        <a class="ghost" href="PurchaseOrders.dc.html" aria-label="Notifications" style="position: relative; width: 40px; height: 40px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center; margin-left: 6px"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span style="position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span></a>
+        <button class="ghost" type="button" aria-label="Messages" onClick="{{chat}}" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></button>
+      </div>
+      <label style="flex: 0 1 380px; min-width: 220px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 14px; border: 1px solid #1F3340; border-radius: 9px; background: rgba(15,27,36,.8); color: #94A3B8">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search jobs</span>
+        <input type="search" placeholder="Search jobs, clients, or crews..." value="{{q}}" onChange="{{onSearch}}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #E6EDF5; font-size: 14px; text-align: right">
+        <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+      </label>
+    </div>
+
+    <div style="padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <button class="btn-p" type="button" onClick="{{openNew}}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid #2BC48A; border-radius: 7px; background: #15A872; color: #FFFFFF; font-weight: 600; font-size: 14px"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New Job</button>
+        <a class="btn-p" href="Estimating.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid #3B8EE8; border-radius: 7px; background: #1E7BE0; color: #FFFFFF; font-weight: 600; font-size: 14px">From estimate</a>
+        <h1 style="margin: 0 0 0 auto; font-size: 24px; font-weight: 700; color: #FFFFFF">Jobs</h1>
+      </div>
+
+      <!-- summary -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+        <sc-for list="{{summary}}" as="k" hint-placeholder-count="4">
+          <div style="padding: 12px 16px; border: 1px solid #1F3A3A; border-radius: 6px; background: linear-gradient(170deg, #12322E 0%, #0E2226 55%, #0D1B23 100%); text-align: right">
+            <div style="font-size: 13px; color: #CBD5E1">{{k.label}}</div>
+            <div class="num" style="font-size: 24px; font-weight: 700; color: #FFFFFF">{{k.value}}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- tabs -->
+      <div role="tablist" aria-label="Job filter" style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+          <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}} <span class="num" style="opacity: .7">{{t.count}}</span></button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+        <!-- table -->
+        <section style="flex: 2 1 560px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); overflow-x: auto">
+          <table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px">
+            <thead>
+              <tr style="color: #94A3B8; font-size: 12px; text-align: right">
+                <th style="padding: 11px 14px; font-weight: 600; text-align: left">Status</th>
+                <th style="padding: 11px 14px; font-weight: 600">Margin</th>
+                <th style="padding: 11px 14px; font-weight: 600">Actual</th>
+                <th style="padding: 11px 14px; font-weight: 600">Contract</th>
+                <th style="padding: 11px 14px; font-weight: 600">Stage</th>
+                <th style="padding: 11px 14px; font-weight: 600">Job</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+                <tr class="row-h" onClick="{{r.pick}}" style="{{r.rowStyle}}">
+                  <td style="padding: 11px 14px"><span style="{{r.statusStyle}}">{{r.status}}</span></td>
+                  <td class="num" style="padding: 11px 14px; text-align: right; color: #34D399">{{r.margin}}</td>
+                  <td class="num" style="padding: 11px 14px; text-align: right">{{r.actFmt}}</td>
+                  <td class="num" style="padding: 11px 14px; text-align: right">{{r.priceFmt}}</td>
+                  <td style="padding: 11px 14px; text-align: right; color: #CBD5E1">{{r.stage}}</td>
+                  <td style="padding: 11px 14px; text-align: right">
+                    <button type="button" onClick="{{r.pick}}" style="border: 0; padding: 0; background: none; color: #FFFFFF; font-weight: 700; font-size: 14px; text-align: right">{{r.addr}}</button>
+                    <div style="font-size: 12px; color: #94A3B8">{{r.client}} · {{r.crew}}</div>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 28px; text-align: center; color: #94A3B8">No jobs match this filter.</div>
+          </sc-if>
+        </section>
+
+        <!-- detail -->
+        <section aria-label="Job detail" style="flex: 1 1 320px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <div style="text-align: right">
+            <div style="font-size: 12px; color: #94A3B8">{{d.client}} · {{d.crew}}</div>
+            <h2 style="margin: 2px 0 0; font-size: 20px; font-weight: 800; color: #FFFFFF">{{d.addr}}</h2>
+          </div>
+
+          <!-- stage stepper -->
+          <div>
+            <div style="display: flex; align-items: center; gap: 4px">
+              <sc-for list="{{d.steps}}" as="st" hint-placeholder-count="7">
+                <span title="{{st.label}}" style="{{st.style}}"></span>
+              </sc-for>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px">
+              <sc-if value="{{d.canAdvance}}" hint-placeholder-val="{{ true }}">
+                <button class="btn-p" type="button" onClick="{{advance}}" style="height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: #15A872; color: #FFFFFF; font-weight: 700; font-size: 12px">Move to {{d.nextStage}}</button>
+              </sc-if>
+              <span style="margin-left: auto; font-size: 13px; color: #CBD5E1">Stage: <span style="color: #FFFFFF; font-weight: 700">{{d.stage}}</span></span>
+            </div>
+          </div>
+
+          <!-- cost breakdown -->
+          <div style="border-top: 1px solid #1B2C38; padding-top: 12px">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #94A3B8; margin-bottom: 6px"><span>Est. → Actual</span><span>Cost breakdown</span></div>
+            <sc-for list="{{d.costs}}" as="c" hint-placeholder-count="4">
+              <div style="padding: 6px 0">
+                <div style="display: flex; justify-content: space-between; font-size: 13px"><span class="num" style="{{c.valStyle}}">{{c.estFmt}} → {{c.actFmt}}</span><span style="color: #E6EDF5">{{c.label}}</span></div>
+                <div style="height: 6px; border-radius: 6px; background: rgba(148,163,184,.15); overflow: hidden; margin-top: 4px; display: flex; justify-content: flex-end"><span class="bar" style="{{c.barStyle}}"></span></div>
+              </div>
+            </sc-for>
+            <div style="display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1B2C38; font-size: 14px">
+              <span class="num" style="font-weight: 700; color: #34D399">{{d.margin}} margin</span>
+              <span class="num" style="color: #FFFFFF; font-weight: 700">{{d.actFmt}} of {{d.estFmt}}</span>
+            </div>
+          </div>
+
+          <!-- log cost -->
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end">
+            <label style="flex: 1 1 110px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #94A3B8">Category
+              <select value="{{costCat}}" onChange="{{onCostCat}}" style="height: 38px; padding: 0 8px; border-radius: 7px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 13px">
+                <option value="0">Materials</option><option value="1">Labor</option><option value="2">Equipment</option><option value="3">Overhead</option>
+              </select>
+            </label>
+            <label style="flex: 1 1 100px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #94A3B8">Amount ($)
+              <input type="number" min="0" value="{{costAmt}}" onChange="{{onCostAmt}}" placeholder="0" style="height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 13px">
+            </label>
+            <button class="btn-p" type="button" onClick="{{logCost}}" style="height: 38px; padding: 0 12px; border: 0; border-radius: 7px; background: #1E7BE0; color: #FFFFFF; font-weight: 700; font-size: 13px">Log cost</button>
+          </div>
+
+          <!-- invoices -->
+          <div style="border-top: 1px solid #1B2C38; padding-top: 12px">
+            <div style="font-size: 12px; color: #94A3B8; text-align: right; margin-bottom: 6px">Invoices on this job</div>
+            <sc-for list="{{d.invoices}}" as="i" hint-placeholder-count="1">
+              <div style="display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0"><span style="{{i.style}}">{{i.status}}</span><span><span class="num">{{i.amtFmt}}</span> · <span style="color: #60A5FA">#{{i.id}}</span></span></div>
+            </sc-for>
+            <sc-if value="{{d.noInvoices}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #94A3B8; text-align: right">None yet</div></sc-if>
+            <div style="display: flex; justify-content: flex-end; gap: 14px; margin-top: 10px; font-size: 13px; font-weight: 600">
+              <a href="PurchaseOrders.dc.html">Order materials →</a>
+              <a href="Invoices.dc.html">Bill this job →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <nav aria-label="Main" style="flex: 1 1 230px; max-width: 100%; border-left: 1px solid #1B2C38; background: rgba(9,18,25,.92); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 8px 18px; color: #FFFFFF">
+      <span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em">RoofLedger</span>
+      <svg class="ic" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" style="color: #2DD4A4; stroke-width: 2.2"><path d="M2 14 15 3l8 7"></path><path d="M6 11v16h7"></path><path d="M17 27V19M22 27V14M27 27V9M32 27V5"></path><path d="M25 8l7-5"></path></svg>
+    </a>
+    <a class="nav-i" href="Main.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Dashboard<svg class="icf" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"></path></svg></a>
+    <a class="nav-i" href="Jobs.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #FFFFFF; background: linear-gradient(90deg, #1A2A36, #22333F); box-shadow: inset 0 0 0 1px #2A3D4B">Jobs<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"></path></svg></a>
+    <a class="nav-i" href="Estimating.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Estimating</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l5-4 5 4v10zM14 20V4h6v16zM8 20v-4h2v4"></path></svg></a>
+    <a class="nav-i" href="Financials.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Financials</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M15 9.5c0-1.2-1.3-2-3-2s-3 .8-3 2 1.3 1.7 3 2 3 .9 3 2.2-1.3 2-3 2-3-.8-3-2M12 6v1.5M12 16.5V18"></path></svg></a>
+    <a class="nav-i" href="Invoices.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Invoices<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg></a>
+    <a class="nav-i" href="PurchaseOrders.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Purchase Orders<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H7M10 20h.01M17 20h.01"></path></svg></a>
+    <div style="height: 1px; background: #1B2C38; margin: 10px 6px"></div>
+    <div style="text-align: center; font-size: 14px; color: #8696AA; padding: 2px 0 6px">Integrations</div>
+    <a class="nav-i" href="QuickBooks.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">QuickBooks<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #2CA01C; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">qb</span></a>
+    <a class="nav-i" href="Beacon.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Beacon<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #1E5BB8; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"></path></svg></span></a>
+    <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid #1B2C38">
+      <a class="nav-i" href="Settings.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 44px; padding: 0 14px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Settings<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg></a>
+    </div>
+  </nav>
+
+  <!-- NEW JOB MODAL -->
+  <sc-if value="{{modal}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{closeModal}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(4,9,14,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px">
+      <div class="pop" role="dialog" aria-modal="true" aria-label="New job" onClick="{{stop}}" style="width: 100%; max-width: 460px; border: 1px solid #1F3340; border-radius: 12px; background: #0E1A24; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #FFFFFF">New job</h2>
+          <button class="ghost" type="button" aria-label="Close" onClick="{{closeModal}}" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Property address
+          <input type="text" value="{{fAddr}}" onChange="{{onAddr}}" placeholder="e.g. 210 Lakeview Dr" style="height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Client
+          <input type="text" value="{{fClient}}" onChange="{{onClient}}" placeholder="Client name" style="height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+        </label>
+        <div style="display: flex; gap: 10px">
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Contract ($)
+            <input type="number" min="0" value="{{fPrice}}" onChange="{{onPrice}}" placeholder="0" style="height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+          </label>
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Est. cost ($)
+            <input type="number" min="0" value="{{fEst}}" onChange="{{onEst}}" placeholder="0" style="height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+          </label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Crew
+          <select value="{{fCrew}}" onChange="{{onCrew}}" style="height: 42px; padding: 0 10px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+            <option value="Crew A">Crew A</option><option value="Crew B">Crew B</option><option value="Crew C">Crew C</option>
+          </select>
+        </label>
+        <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #FCA5A5">{{err}}</div></sc-if>
+        <button class="btn-p" type="button" onClick="{{createJob}}" style="height: 44px; border: 0; border-radius: 8px; background: #15A872; color: #FFFFFF; font-weight: 700; font-size: 14px">Create job</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 10px; border: 1px solid #1F4D3E; background: #0F1F1A; color: #D1FAE5; font-size: 14px; font-weight: 600">
+      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M5 12l5 5L20 7"></path></svg>{{toast}}
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  stages() { return ['Lead', 'Estimating', 'Scheduled', 'Tear-off', 'Install', 'Punch list', 'Closed out']; }
+  split(total) { const r = [0.56, 0.32, 0.05, 0.07]; return r.map((x) => Math.round(total * x)); }
+  baseJobs() {
+    const mk = (addr, client, crew, stage, price, est, act, actSkew) => {
+      const a = this.split(act);
+      if (actSkew) { a[0] += actSkew; a[1] -= actSkew; }
+      return { addr: addr, client: client, crew: crew, stage: stage, price: price, est: est, acts: a };
+    };
+    return [
+      mk('124 Elm St', 'Hendricks', 'Crew A', 'Install', 31200, 18400, 17950, 0),
+      mk('882 Oak Dr', 'Patel', 'Crew B', 'Closed out', 15600, 9200, 8980, 0),
+      mk('44 Spruce Ln', 'Nguyen', 'Crew A', 'Punch list', 34800, 21500, 20100, 0),
+      mk('17 Birch Ct', 'Alvarez', 'Crew C', 'Install', 26400, 14800, 16900, 1100),
+      mk('9 Cedar Way', 'Brooks', 'Crew B', 'Tear-off', 22100, 13000, 12300, 0),
+      mk('412 Maple Rd', 'Okafor', 'Crew C', 'Closed out', 24600, 14100, 13650, 0),
+      mk('312 Pine St', 'Lindqvist', 'Crew A', 'Scheduled', 18750, 11200, 0, 0)
+    ];
+  }
+  invoices() {
+    return [
+      { id: 1094, addr: '44 Spruce Ln', amt: 19350, status: 'Open' },
+      { id: 1093, addr: '124 Elm St', amt: 18400, status: 'Open' },
+      { id: 1092, addr: '412 Maple Rd', amt: 24600, status: 'Paid' },
+      { id: 1089, addr: '17 Birch Ct', amt: 19840, status: 'Open' },
+      { id: 1088, addr: '882 Oak Dr', amt: 9200, status: 'Open' },
+      { id: 1084, addr: '9 Cedar Way', amt: 12390, status: 'Overdue' },
+      { id: 1079, addr: '312 Pine St', amt: 5140, status: 'Overdue' }
+    ];
+  }
+  s() {
+    const st = this.state || {};
+    return {
+      jobs: st.jobs || this.baseJobs(),
+      sel: st.sel === undefined ? 0 : st.sel,
+      tab: st.tab || 'all',
+      q: st.q || '',
+      costCat: st.costCat || '0', costAmt: st.costAmt || '',
+      modal: !!st.modal,
+      fAddr: st.fAddr || '', fClient: st.fClient || '', fPrice: st.fPrice || '', fEst: st.fEst || '', fCrew: st.fCrew || 'Crew A',
+      err: st.err || '', toast: st.toast || ''
+    };
+  }
+  fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  flash(patch, msg) {
+    patch.toast = msg;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+    this.setState(patch);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  renderVals() {
+    const s = this.s();
+    const fmt = (n) => this.fmt(n);
+    const STAGES = this.stages();
+    const actOf = (j) => j.acts.reduce((a, b) => a + b, 0);
+    const isOver = (j) => actOf(j) > j.est && j.est > 0;
+    const isClosed = (j) => j.stage === 'Closed out';
+
+    const q = s.q.trim().toLowerCase();
+    const filtered = s.jobs.map((j, idx) => ({ j: j, idx: idx })).filter((x) => {
+      const j = x.j;
+      if (s.tab === 'active' && isClosed(j)) return false;
+      if (s.tab === 'over' && !isOver(j)) return false;
+      if (s.tab === 'closed' && !isClosed(j)) return false;
+      if (q && (j.addr + ' ' + j.client + ' ' + j.crew + ' ' + j.stage).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+
+    const pill = (t) => 'display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; ' + t;
+    const rows = filtered.map((x) => {
+      const j = x.j, act = actOf(j), over = isOver(j);
+      const status = isClosed(j) ? 'Closed' : over ? 'Over budget' : act === 0 ? 'Not started' : 'Healthy';
+      const tone = isClosed(j) ? 'background: rgba(148,163,184,.14); color: #CBD5E1' : over ? 'background: rgba(248,113,113,.15); color: #FCA5A5' : act === 0 ? 'background: rgba(96,165,250,.14); color: #93C5FD' : 'background: rgba(16,185,129,.14); color: #6EE7B7';
+      return {
+        addr: j.addr, client: j.client || '—', crew: j.crew, stage: j.stage,
+        priceFmt: j.price ? fmt(j.price) : '—', actFmt: act ? fmt(act) : '—',
+        margin: act && j.price ? (((j.price - act) / j.price) * 100).toFixed(1) + '%' : '—',
+        status: status, statusStyle: pill(tone),
+        rowStyle: 'border-top: 1px solid #1B2C38; ' + (x.idx === s.sel ? 'background: rgba(96,165,250,.07); box-shadow: inset -3px 0 0 #22C55E' : ''),
+        pick: () => this.setState({ sel: x.idx })
+      };
+    });
+
+    const counts = {
+      all: s.jobs.length,
+      active: s.jobs.filter((j) => !isClosed(j)).length,
+      over: s.jobs.filter(isOver).length,
+      closed: s.jobs.filter(isClosed).length
+    };
+    const tabs = [['all', 'All'], ['active', 'In progress'], ['over', 'Over budget'], ['closed', 'Closed']].map((t) => ({
+      label: t[1], count: String(counts[t[0]]), on: s.tab === t[0],
+      style: 'height: 36px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600; ' + (s.tab === t[0] ? 'border: 1px solid #2A3D4B; background: #1A2A36; color: #FFFFFF' : 'border: 1px solid #1F3340; background: transparent; color: #A3B1C4'),
+      pick: () => this.setState({ tab: t[0] })
+    }));
+
+    const open = s.jobs.filter((j) => !isClosed(j));
+    const backlog = open.reduce((a, j) => a + j.price, 0);
+    const costed = s.jobs.filter((j) => actOf(j) > 0 && j.price);
+    const avg = costed.reduce((a, j) => a + (j.price - actOf(j)) / j.price, 0) / Math.max(costed.length, 1);
+    const summary = [
+      { label: 'Open jobs', value: String(open.length) },
+      { label: 'Contract backlog', value: fmt(backlog) },
+      { label: 'Average margin', value: (avg * 100).toFixed(1) + '%' },
+      { label: 'Over budget', value: String(counts.over) }
+    ];
+
+    // Detail
+    const j = s.jobs[s.sel] || s.jobs[0];
+    const act = actOf(j);
+    const si = Math.max(STAGES.indexOf(j.stage), 0);
+    const estParts = this.split(j.est);
+    const LABELS = ['Materials', 'Labor', 'Equipment', 'Overhead'];
+    const costs = LABELS.map((label, i) => {
+      const e = estParts[i], a = j.acts[i];
+      const over = a > e && e > 0;
+      const pct = e ? Math.min((a / e) * 100, 100) : (a ? 100 : 0);
+      return {
+        label: label, estFmt: fmt(e), actFmt: fmt(a),
+        valStyle: 'color: ' + (over ? '#FCA5A5' : '#CBD5E1'),
+        barStyle: 'display: block; height: 100%; border-radius: 6px; background: ' + (over ? '#F05252' : '#22C55E') + '; width: ' + pct.toFixed(1) + '%'
+      };
+    });
+    const invs = this.invoices().filter((i) => i.addr === j.addr).map((i) => ({
+      id: i.id, amtFmt: fmt(i.amt), status: i.status,
+      style: 'font-weight: 700; color: ' + (i.status === 'Paid' ? '#34D399' : i.status === 'Overdue' ? '#FB923C' : '#93C5FD')
+    }));
+    const d = {
+      addr: j.addr, client: j.client || 'No client', crew: j.crew, stage: j.stage,
+      steps: STAGES.map((label, i) => ({ label: label, style: 'flex: 1; height: 6px; border-radius: 6px; background: ' + (i < si ? '#16A35A' : i === si ? '#2BD27A' : 'rgba(148,163,184,.18)') + (i === si ? '; box-shadow: 0 0 0 2px rgba(43,210,122,.25)' : '') })),
+      canAdvance: si < STAGES.length - 1,
+      nextStage: STAGES[Math.min(si + 1, STAGES.length - 1)],
+      costs: costs,
+      actFmt: fmt(act), estFmt: fmt(j.est),
+      margin: act && j.price ? (((j.price - act) / j.price) * 100).toFixed(1) + '%' : '—',
+      invoices: invs, noInvoices: invs.length === 0
+    };
+
+    const updateJob = (patch) => s.jobs.map((x, xi) => (xi === s.sel ? Object.assign({}, x, patch) : x));
+
+    return {
+      q: s.q, onSearch: (e) => this.setState({ q: e.target.value }),
+      chat: () => this.flash({}, 'No new messages'),
+      summary: summary, tabs: tabs, rows: rows, noRows: rows.length === 0, d: d,
+      advance: () => {
+        const next = STAGES[Math.min(si + 1, STAGES.length - 1)];
+        this.flash({ jobs: updateJob({ stage: next }) }, j.addr + ' moved to ' + next);
+      },
+      costCat: s.costCat, costAmt: s.costAmt,
+      onCostCat: (e) => this.setState({ costCat: e.target.value }),
+      onCostAmt: (e) => this.setState({ costAmt: e.target.value }),
+      logCost: () => {
+        const amt = Number(s.costAmt);
+        if (!(amt > 0)) { this.flash({}, 'Enter a cost amount first'); return; }
+        const acts = j.acts.slice();
+        acts[Number(s.costCat)] += amt;
+        this.flash({ jobs: updateJob({ acts: acts }), costAmt: '' }, fmt(amt) + ' ' + LABELS[Number(s.costCat)].toLowerCase() + ' logged to ' + j.addr);
+      },
+      modal: s.modal,
+      openNew: () => this.setState({ modal: true, err: '', fAddr: '', fClient: '', fPrice: '', fEst: '', fCrew: 'Crew A' }),
+      closeModal: () => this.setState({ modal: false }),
+      stop: (e) => e.stopPropagation(),
+      fAddr: s.fAddr, fClient: s.fClient, fPrice: s.fPrice, fEst: s.fEst, fCrew: s.fCrew,
+      onAddr: (e) => this.setState({ fAddr: e.target.value }),
+      onClient: (e) => this.setState({ fClient: e.target.value }),
+      onPrice: (e) => this.setState({ fPrice: e.target.value }),
+      onEst: (e) => this.setState({ fEst: e.target.value }),
+      onCrew: (e) => this.setState({ fCrew: e.target.value }),
+      createJob: () => {
+        if (!s.fAddr.trim()) { this.setState({ err: 'Add the property address.' }); return; }
+        const job = { addr: s.fAddr.trim(), client: s.fClient.trim(), crew: s.fCrew, stage: 'Lead', price: Number(s.fPrice) || 0, est: Number(s.fEst) || 0, acts: [0, 0, 0, 0] };
+        this.flash({ jobs: s.jobs.concat([job]), sel: s.jobs.length, modal: false, err: '', tab: 'all' }, job.addr + ' created as a lead');
+      },
+      err: s.err,
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

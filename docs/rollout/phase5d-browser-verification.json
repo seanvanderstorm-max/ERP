@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-10-20T21:17:50.061Z",
+  "checks": [
+    "unconfigured deposits block policy review and preparer cannot self-accept",
+    "different controller independently accepts explicit customer sales-tax AR revenue and recognition policy",
+    "actual converted contract caps and separately approved progress are declared with exact USD private evidence",
+    "lost committed invoice save replays once; independently accepted partial invoice balances exact AR revenue tax with private export",
+    "invoice and immutable private billing history fit mobile",
+    "linked credit reverses original source amounts without applying cash or releasing billed progress capacity",
+    "pending invoice corrections retain claims and block export until restored or independently reviewed",
+    "billing CSRF and signed-out reads are denied without page errors"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

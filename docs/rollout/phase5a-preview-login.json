@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-10-19T18:46:41.402Z",
+  "adminLoginPassed": true,
+  "financialFoundationAvailable": true,
+  "financialRecords": 0,
+  "noFinancialFixturesInserted": true,
+  "liveSupplierSending": false,
+  "mobileOverflow": false,
+  "healthPhase": "P5A",
+  "readyStatus": 200,
+  "priorWorkspacesRetained": true,
+  "logoutPassed": true,
+  "accountingScreensRetained": true,
+  "previewBusinessFixturesInserted": 0,
+  "pageErrors": []
+}

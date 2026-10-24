@@ -1,0 +1,123 @@
+{
+  "verifiedAt": "2026-10-21T19:32:28.299Z",
+  "scope": "Phase5G controlled cash shadow posting and reversals",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 29,
+    "failed": 0,
+    "log": "artifacts/phase5g-app-tests.log"
+  },
+  "apiRegression": {
+    "status": "passed",
+    "passed": 346,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMilliseconds": 1362716.4604,
+    "log": "services/roof-api/.local/phase5g-api-tests.log"
+  },
+  "focused": {
+    "cases": 11,
+    "initialPassed": 10,
+    "initialExpectationMismatch": 1,
+    "correctedAccessScenarioPassed": true,
+    "log": "artifacts/phase5g-focused.log",
+    "recheckLog": "artifacts/phase5g-access-recheck.log",
+    "passed": 11,
+    "failed": 0,
+    "confirmedByFullRegression": true
+  },
+  "browser": {
+    "workflowChecks": 8,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostPostResponseRetry": true,
+    "independentReview": true,
+    "privateAuditDownload": true,
+    "partialReceiptApplication": true,
+    "zeroNetCreditTransfer": true,
+    "linkedReversal": true,
+    "csrfLogoutDenied": true
+  },
+  "historyRendering": {
+    "retainedVersions": 250,
+    "rowsPerVersion": 100,
+    "passed": true,
+    "log": "artifacts/phase5g-history-browser.log"
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true
+  },
+  "recovery": {
+    "cashShadowMatch": true,
+    "records": 4,
+    "versions": 13,
+    "journals": 2,
+    "pendingReversalRetained": true,
+    "originalPostReplay": true,
+    "coherentSnapshot": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "businessRecordsInserted": 0,
+    "cashShadowRecords": 0,
+    "cashShadowJournals": 0
+  },
+  "publicBuild": {
+    "filesScanned": 57,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "initialImportantFindings": 1,
+    "fixed": 1,
+    "remainingImportantFindings": 0,
+    "finalRecheck": "Source selector fixed; acceptance contract and implementation rechecked with no remaining important issues"
+  },
+  "migrations": [
+    "032_cash_shadow.sql"
+  ],
+  "runtimeScopedTables": 100,
+  "bookAuthority": "quickbooks",
+  "purpose": "synthetic_cash",
+  "productionPostingEnabled": false,
+  "collectionVerified": false,
+  "bankClearanceVerified": false,
+  "bankCalls": 0,
+  "quickbooksEffects": 0,
+  "externalMessages": 0,
+  "nextSlice": "P5H customer balance reconciliation and statement preparation",
+  "websiteDeployment": {
+    "requestedDomain": "https://erp.seanharris.net",
+    "siteId": "05f3598f-1073-445e-95db-b833721d84b6",
+    "authorizedByUser": true,
+    "assetsOnlyConfirmed": true,
+    "status": "published_and_browser_verified",
+    "hostedApi": false,
+    "landing": "/demo",
+    "sourceAnalysisStatus": "partial",
+    "sourceAnalysisLog": "artifacts/phase5g-rea.log",
+    "deployedAt": "2026-10-21T19:36:54.781Z",
+    "deployId": "6ad9142ae78035decc16d1a0",
+    "deployUrl": "https://6ad9142ae78035decc16d1a0--roof-seanharris.netlify.app",
+    "url": "https://erp.seanharris.net",
+    "rootRedirectStatus": 302,
+    "httpsVerified": true,
+    "mobileOverflow": false,
+    "publicPageErrors": 0,
+    "domainAliases": [
+      "roof.seanharris.net"
+    ],
+    "backendHosted": false,
+    "verification": "phase5g-netlify-browser.json",
+    "netlifyConfigCorrection": "Forced root redirect to override index.html; corrected by a new verified deploy"
+  },
+  "totalUniqueTests": 375
+}

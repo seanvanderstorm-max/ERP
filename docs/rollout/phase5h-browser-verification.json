@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-10-23T23:41:34.590Z",
+  "acceptedStatementId": "967365cd-8045-48a5-b868-2573437e0e39",
+  "checks": [
+    "live customer balances show exact synthetic AR movement with unknown openings",
+    "frozen reconciliation basis with self-acceptance denial",
+    "independent exact-hash acceptance",
+    "private statement export carries disclosures and exact balances",
+    "lost committed submit replays once without a duplicate record",
+    "changed ledgers block acceptance of a stale frozen basis",
+    "mobile immutable history has no overflow or page errors",
+    "CSRF and signed-out read boundaries"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

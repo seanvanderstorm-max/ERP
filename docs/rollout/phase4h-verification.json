@@ -1,0 +1,108 @@
+{
+  "verifiedAt": "2026-10-19T00:27:26.330Z",
+  "scope": "Phase 4H controlled job-cost intake and variance review",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0,
+    "log": "artifacts/phase4h-root-tests.log"
+  },
+  "apiRegression": {
+    "passed": 243,
+    "failed": 0,
+    "log": "services/roof-api/.local/phase4h-api-tests.log"
+  },
+  "focusedJobCosts": {
+    "passed": 20,
+    "failed": 0,
+    "includes": [
+      "Exact tax/freight/discount/dispute components and partial quantity capacity",
+      "Credit sign and source identity/correction protection",
+      "Effective pending allocation reservations and real concurrent acceptance",
+      "Current grants, branch scope, hashes, independent review and exception authority",
+      "Duplicate intake prevention, labor/future-date gates and clean private proof",
+      "No-op preparer preservation and atomic immutable write failure",
+      "Dated cumulative budget timeline and historical cancellation evidence",
+      "As-of source exclusion and explicit source refresh",
+      "Coherent restore with pending accepted variance correction, replay and independent replacement",
+      "Unmatched cost lines cannot reduce unrelated commitments",
+      "Purchase-line overrun cannot erase another line balance; tax/order charges remain separate",
+      "Corrupt cost history fails closed"
+    ]
+  },
+  "totalTests": 271,
+  "browser": {
+    "workflowChecks": 9,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "escapedPrivateDescriptions": true,
+    "moneyRowRemovalSynchronized": true,
+    "blankSourceSelectionGuarded": true,
+    "independentReview": true,
+    "fourCostForms": true,
+    "originalBudgetFrozen": true,
+    "pendingCorrectionDiscard": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "uiModules": 1620,
+    "apiPassed": true,
+    "uiPassed": true
+  },
+  "recovery": {
+    "costMatch": true,
+    "costRecords": 4,
+    "costVersions": 14,
+    "coherentSnapshot": true,
+    "pendingAcceptedEvidenceRetained": true,
+    "originalCommandReplay": true,
+    "independentRestoredCorrectionAccepted": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "a582008d9db725a23dd7e6ec6d7ae581628b5ecbcb05678d111df35777e2bf36",
+    "businessRecordsInserted": 0,
+    "jobCostRecords": 0,
+    "supplierAdapterConfigured": false,
+    "spendingLimitsConfigured": false
+  },
+  "publicBuild": {
+    "filesScanned": 48,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "allReportedFindingsResolved": true,
+    "finalRecheck": "No further concrete correctness or security findings; read-only independent review"
+  },
+  "runtimeScopedTables": 73,
+  "postedAccountingConnected": false,
+  "postedAccountingTotal": null,
+  "combinedExposureInferred": false,
+  "profitInferred": false,
+  "apEffects": 0,
+  "glEffects": 0,
+  "inventoryEffects": 0,
+  "payrollEffects": 0,
+  "paymentEffects": 0,
+  "quickbooksEffects": 0,
+  "canonicalJobStateEffects": 0,
+  "externalMessages": 0,
+  "liveSupplierCalls": 0,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "remaining": [
+    "Cost reconciliation and accounting handoff preparation",
+    "Accepted AP/GL/inventory/payroll/period/posting contracts",
+    "Production identity/scanner/company policies and full pilot acceptance",
+    "QuickBooks edition/access and deferred provider qualification"
+  ],
+  "nextSlice": "P4I cost reconciliation and accounting handoff preparation"
+}

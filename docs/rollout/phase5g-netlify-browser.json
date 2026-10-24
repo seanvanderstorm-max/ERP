@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-10-21T19:36:24.558Z",
+  "origin": "https://erp.seanharris.net",
+  "rootRedirectStatus": 302,
+  "landing": "/demo",
+  "demoStatus": 200,
+  "accountingScreensAvailable": true,
+  "mobileOverflow": false,
+  "pageErrors": [],
+  "sourceAnalysisStatus": "partial",
+  "hostedProtectedApi": false
+}

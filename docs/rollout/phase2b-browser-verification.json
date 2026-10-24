@@ -1,0 +1,28 @@
+{
+  "checks": [
+    "protected inspection workspace loads an empty scoped list",
+    "DST gaps are rejected and repeated local times require an explicit occurrence",
+    "lost-response scheduling safely replays and preserves the chosen instant and lead lineage",
+    "inspection search and status filters use saved records",
+    "checklist configuration changes future inspections without rewriting captured evidence",
+    "incomplete inspection cannot be marked complete",
+    "structured findings separate customer statements and field-verified measurements",
+    "inspection-owned evidence uploads privately, stays quarantined and enforces cookie CSRF",
+    "stale field edits cannot overwrite another saved revision",
+    "completion freezes findings, captured checklist and file-version/scan metadata",
+    "explicit reopening retains the completed evidence snapshot",
+    "application restart preserves the session, inspection findings and private evidence",
+    "cancellation requires a retained reason and closes editing",
+    "mobile inspection list fits the viewport",
+    "shared private-file interface preserves existing archived-job viewing and retirement behavior",
+    "revoked grants remove inspection creation and configuration controls",
+    "branch reassignment removes prior inspections and blocks direct retrieval",
+    "session expiry clears private inspection views without browser persistence",
+    "existing accounting demo and Financials navigation remain available",
+    "inspection workflow does not alter the originating lead"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "verifiedAt": "2026-10-17T15:21:52.298Z"
+}

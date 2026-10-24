@@ -1,0 +1,9 @@
+# Phase 5C implementation contract
+
+Deliver a separate USD synthetic shadow ledger. QuickBooks remains authoritative. Explicit independently accepted posting policy, accepted current bill/credit preparation, exact source hashes, current chart/open period and private proof are required. Posting follows a separate authorized action after independent review. No live provider writes, payments, tax filing, opening balance inference or book cutover.
+
+Use compact immutable version/hash references rather than nested source snapshots. Append-only balanced journals retain account/component/source/job/branch/allocation dimensions. Stable command receipts and unique source/version and reversal/replacement relationships prevent duplicate posting across keys/connections. Posted requests and lines cannot be edited. Corrections require independently reviewed linked reversal then a separately reviewed replacement using a new accepted payable version. Reversal uses an explicitly selected current open period; source history remains immutable.
+
+Policy and requests are versioned, exact-hash reviewed and protected by live entity-wide authority and forced RLS. The runtime additionally requires an explicit synthetic-only posting flag and a marked loopback synthetic database. Trial balance, account activity and AP control tie-out derive from actual shadow lines, with missing openings and unposted preparations visible. They are not real-company financial statements.
+
+Verify real PostgreSQL concurrency, rollback, source/private-proof freshness, authority/replay, exact arithmetic, linked correction, compact payloads, immutable restore/replay and browser approval/post/report flows. Preserve existing preview records/private bytes, all prior workspaces and /demo accounting. No fixtures in preview. Production remains unreleased.

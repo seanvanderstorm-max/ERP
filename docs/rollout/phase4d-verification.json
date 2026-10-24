@@ -1,0 +1,98 @@
+{
+  "verifiedAt": "2026-10-18T22:03:36.219Z",
+  "scope": "Phase 4D delivery discrepancy resolution and supplier returns",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiRegression": {
+    "log": "services/roof-api/.local/phase4d-api-tests.log",
+    "passed": 172,
+    "failed": 0
+  },
+  "focusedDeliveryResolution": {
+    "passed": 19,
+    "failed": 0,
+    "includes": [
+      "Independent exact-hash review and current scoped membership",
+      "Requested return versus actual authorization/dispatch/supplier receipt",
+      "Partial resolution and pending effective corrections",
+      "Private dated clean evidence and source reconciliation",
+      "Previously credited replacement rejection and exact replacement pins",
+      "Actual concurrent replacement allocation on separate PostgreSQL connections",
+      "Physical receipt correction respects effective replacement resolutions",
+      "Original and reconciled date consistency",
+      "Atomic history rollback and corruption detection",
+      "Coherent pending-correction and incomplete-draft dump/restore"
+    ]
+  },
+  "totalTests": 200,
+  "browser": {
+    "workflowChecks": 8,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "correctedSourceRemovedDiscrepancyReconciliation": true,
+    "physicalAllocationUnchanged": true,
+    "reopenDiscardRetainsEffectiveFacts": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "uiModules": 1616,
+    "apiPassed": true,
+    "uiPassed": true
+  },
+  "recovery": {
+    "deliveryCasesMatch": true,
+    "deliveryCases": 1,
+    "deliveryCaseVersions": 5,
+    "coherentSnapshot": true,
+    "pendingCorrectionOriginalFactsRetained": true,
+    "originalCommandReplay": true,
+    "incompleteReplacementDraftDumpRestorePassed": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "7d56d4b496846100ca45daaaf47d97b27cd687e9863a39b3536fff3e058c9f57",
+    "businessRecordsInserted": 0,
+    "acceptedReceiptDiscrepancies": 0,
+    "createBlockedWithoutAcceptedDiscrepancy": true,
+    "supplierAdapterConfigured": false,
+    "spendingLimitsConfigured": false
+  },
+  "publicBuild": {
+    "filesScanned": 44,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "findings": 8,
+    "resolved": 8,
+    "remaining": 0,
+    "scope": "Read-only original source, replacement allocation/version, chronology, UI reconciliation and incomplete-draft recovery review; fixes rechecked"
+  },
+  "runtimeScopedTables": 61,
+  "liveSupplierCalls": 0,
+  "liveSupplierReturns": 0,
+  "liveOrdersIssued": 0,
+  "inventoryEffects": 0,
+  "jobActualCostEffects": 0,
+  "financialEffects": 0,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "remaining": [
+    "Production readiness and crew scheduling",
+    "Actual stock/warehouse return movements and costing",
+    "Live supplier/authority and financial credit/AP/GL/QuickBooks contracts",
+    "Existing identity/scanner and full pilot acceptance"
+  ],
+  "nextSlice": "P4E production readiness and crew scheduling"
+}

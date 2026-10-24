@@ -1,0 +1,97 @@
+{
+  "verifiedAt": "2026-10-20T21:38:33.637Z",
+  "scope": "Phase 5D customer billing and receivables preparation",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 29,
+    "failed": 0,
+    "log": "artifacts/phase5d-app-tests.log"
+  },
+  "apiRegression": {
+    "passed": 311,
+    "failed": 0,
+    "log": "services/roof-api/.local/phase5d-api-tests.log",
+    "elapsedMilliseconds": 1180699.5817
+  },
+  "focusedBilling": {
+    "passed": 10,
+    "failed": 0,
+    "log": "services/roof-api/.local/phase5d-focused.log"
+  },
+  "browser": {
+    "workflowChecks": 8,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "privatePreparedDownload": true,
+    "linkedCredit": true,
+    "pendingCorrection": true,
+    "csrfLogoutDenied": true
+  },
+  "historyRendering": {
+    "retainedVersions": 250,
+    "rowsPerVersion": 100,
+    "passed": true,
+    "log": "artifacts/phase5d-history-browser.log"
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true,
+    "uiModules": 1626
+  },
+  "recovery": {
+    "billingMatch": true,
+    "billingRecords": 3,
+    "billingVersions": 10,
+    "coherentSnapshot": true,
+    "manifestsMatch": true,
+    "originalCommandReplay": true,
+    "pendingCorrectionRetained": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "cc05deaef57e939f61652c3be052d9b8bd3c772bb4c8b8b260d583b9112f6dcf",
+    "businessRecordsInserted": 0,
+    "billingRecords": 0,
+    "shadowJournals": 0
+  },
+  "publicBuild": {
+    "filesScanned": 54,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "allReportedFindingsResolved": true,
+    "finalRecheck": "Tax-only credit and scoped active branch lock fixes rechecked; no remaining important source/UI/manifest findings; read-only independent review"
+  },
+  "migrations": [
+    "028_billing.sql",
+    "029_billing_branch_lock.sql"
+  ],
+  "runtimeScopedTables": 89,
+  "bookAuthority": "quickbooks",
+  "customerBillingPurpose": "preparation_only",
+  "invoiceDeliveryEnabled": false,
+  "customerShadowPostingEnabled": false,
+  "productionPostingEnabled": false,
+  "openingBalancesEstablished": false,
+  "creditApplicationEnabled": false,
+  "cashReceiptEnabled": false,
+  "quickbooksEffects": 0,
+  "externalMessages": 0,
+  "remaining": [
+    "Actual company/controller accounting and commercial policy acceptance",
+    "Deposits, retention, unsupported recognition and commercial change contracts",
+    "Separate AR shadow posting and reconciliation contract",
+    "Production identity/scanner, QuickBooks edition/access, pilot acceptance"
+  ],
+  "nextSlice": "P5E controlled customer AR shadow posting and reconciliation",
+  "totalTests": 340
+}

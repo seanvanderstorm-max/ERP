@@ -1,0 +1,120 @@
+{
+  "verifiedAt": "2026-10-21T15:04:07.260Z",
+  "scope": "Phase 5E controlled customer AR shadow posting and reconciliation",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 29,
+    "failed": 0,
+    "log": "artifacts/phase5e-app-tests.log"
+  },
+  "apiRegression": {
+    "verifiedCases": 321,
+    "unresolvedFailures": 0,
+    "fullRun": {
+      "tests": 321,
+      "passed": 320,
+      "failed": 1,
+      "log": "services/roof-api/.local/phase5e-api-tests.log",
+      "elapsedMilliseconds": 1703416.8487
+    },
+    "resolvedFailure": {
+      "test": "genuine blocker-only report remains capturable and accepted without pretending work or site completion",
+      "cause": "Yesterday equalled fixed planned date2026-10-20 on2026-10-21, so outside_planned_day expectation had invalid scenario input",
+      "change": "Test explicitly selects a historical field date two days before both now and earliest planned interval; production behavior unchanged",
+      "file": "services/roof-api/tests/field.test.ts"
+    },
+    "targetedRecheck": {
+      "passed": 29,
+      "failed": 0,
+      "fieldTests": 19,
+      "arTests": 10,
+      "log": "artifacts/phase5e-recheck.log",
+      "elapsedMilliseconds": 54606.5157
+    }
+  },
+  "focusedAr": {
+    "passed": 10,
+    "failed": 0,
+    "log": "artifacts/phase5e-focused.log"
+  },
+  "browser": {
+    "workflowChecks": 9,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "separatePosting": true,
+    "privateAuditDownload": true,
+    "linkedCredit": true,
+    "linkedReversal": true,
+    "csrfLogoutDenied": true
+  },
+  "historyRendering": {
+    "retainedVersions": 250,
+    "rowsPerVersion": 100,
+    "passed": true,
+    "log": "artifacts/phase5e-history-browser.log"
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true,
+    "uiModules": 1627
+  },
+  "recovery": {
+    "arShadowMatch": true,
+    "arShadowRecords": 2,
+    "arShadowVersions": 7,
+    "arShadowJournals": 1,
+    "coherentSnapshot": true,
+    "originalPostingReplay": true,
+    "noDuplicateJournal": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "cb81720e027f1aaa0c10990a0c1de4cf369388e484e5f422620d77d4921b7313",
+    "businessRecordsInserted": 0,
+    "arRecords": 0,
+    "arJournals": 0
+  },
+  "publicBuild": {
+    "filesScanned": 55,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "allReportedFindingsResolved": true,
+    "finalRecheck": "No important source/UI/recovery issues; final historical validation delta rechecked read-only",
+    "testDateCorrectionRechecked": true
+  },
+  "migrations": [
+    "030_ar_shadow.sql"
+  ],
+  "runtimeScopedTables": 93,
+  "bookAuthority": "quickbooks",
+  "ledgerPurpose": "synthetic_customer_ar",
+  "syntheticArRuntimeExplicitlyConfigured": true,
+  "invoiceDeliveryEnabled": false,
+  "productionPostingEnabled": false,
+  "openingBalancesEstablished": false,
+  "financialStatementsReconciled": false,
+  "creditApplicationEnabled": false,
+  "cashReceiptEnabled": false,
+  "billingPreparationMutatedByPosting": false,
+  "apShadowJournalsMutated": false,
+  "quickbooksEffects": 0,
+  "externalMessages": 0,
+  "remaining": [
+    "Actual company/controller policy acceptance",
+    "Opening balances, reconciled statements and production cutover contract",
+    "Separate cash receipt and application contract",
+    "Production identity/scanner, provider access and pilot acceptance"
+  ],
+  "nextSlice": "P5F controlled cash receipt and application preparation",
+  "totalVerifiedTests": 350
+}

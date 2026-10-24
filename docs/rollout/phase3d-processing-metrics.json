@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-10-18T15:33:17.122Z",
+  "tasks": 6,
+  "concurrency": 2,
+  "elapsedMs": 367,
+  "queueMs": [
+    158,
+    228,
+    240,
+    146,
+    279,
+    291
+  ],
+  "calculationMs": [
+    35,
+    37,
+    37,
+    37,
+    36,
+    38
+  ],
+  "externalEffects": 0,
+  "scope": "Local synthetic takeoff-v2 arithmetic, actual worker threads; no external extraction",
+  "turnaroundGuarantee": false
+}

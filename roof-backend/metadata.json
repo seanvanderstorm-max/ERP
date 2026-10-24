@@ -1,0 +1,2159 @@
+{
+  "modules": [
+    {
+      "id": "files",
+      "name": "File and model lifecycle",
+      "purpose": "Manage CAD databases, models, saved quotations, reusable figures and exchange files.",
+      "capabilities": [
+        {
+          "id": "files-01",
+          "name": "Start, open, save and duplicate jobs",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "files-02",
+          "name": "Browse model thumbnails and quotation references",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "files-03",
+          "name": "Combine models and reuse subfigures",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "files-04",
+          "name": "Search model databases",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "files-05",
+          "name": "Persist layout and default values",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "files-06",
+          "name": "Import XML, RXF, GRIM and DXF",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "files-07",
+          "name": "Export geometry through XML, RXF and DXF",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "files-08",
+          "name": "Documented GRIM export route",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "files-09",
+          "name": "Recover interrupted work and exit",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "name": "Materials, labour and business setup",
+      "purpose": "Define reusable pricing, product and installation rules before estimating jobs.",
+      "capabilities": [
+        {
+          "id": "setup-01",
+          "name": "Company identity and business contacts",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-02",
+          "name": "Fixed and variable installation pay schedules",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-03",
+          "name": "Storey and pitch intervals; tile waste",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-04",
+          "name": "Quote grouping and system preferences",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-05",
+          "name": "Dimension, drawing and report defaults",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-06",
+          "name": "Keyboard command macros",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-07",
+          "name": "Tiles, shingles, shakes and Tiles+ databases",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-08",
+          "name": "Metal profiles, stock lengths and accessories",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-09",
+          "name": "Flashing profiles, stock and fabrication costs",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-10",
+          "name": "Fasteners, insulation and membrane definitions",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-11",
+          "name": "Material colour lists",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-12",
+          "name": "Parametric custom profiles and flat sheets",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-13",
+          "name": "Assemblies, commercial groups and rules",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-14",
+          "name": "Fixtures, drainage and miscellaneous products",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "setup-15",
+          "name": "Named areas, people import/export and curving charges",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "name": "Job information",
+      "purpose": "Bind a model and quotation to the project, participants, dates and job-specific classifications.",
+      "capabilities": [
+        {
+          "id": "job-01",
+          "name": "Customer, builder, installer and salesperson assignment",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "job-02",
+          "name": "Job, quotation and order identifiers",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "job-03",
+          "name": "Site address and map reference",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "job-04",
+          "name": "Installation and delivery dates",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "job-05",
+          "name": "Wind, roof and job classifications",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "job-06",
+          "name": "Payment terms and project notes",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "cad",
+      "name": "General CAD drafting and editing",
+      "purpose": "Provide the underlying geometric editor and drafting controls used by roof workflows.",
+      "capabilities": [
+        {
+          "id": "cad-01",
+          "name": "Constrained and free line drawing",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-02",
+          "name": "Circles and arcs",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-03",
+          "name": "Text and dimension annotation",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-04",
+          "name": "Construction plane placement and orientation",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-05",
+          "name": "Cartesian/radial grids and snapping",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-06",
+          "name": "Entity move, stretch, copy and deletion",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-07",
+          "name": "Rotation, mirroring, projection, scaling and offset",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-08",
+          "name": "Entity trimming and division",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-09",
+          "name": "Geometry and annotation property changes",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-10",
+          "name": "Inline operations and entity defaults",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cad-11",
+          "name": "Colours, visibility, directories and autosave",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "construct",
+      "name": "Roof construction",
+      "purpose": "Create roof geometry from measured outlines, traced imagery or purpose-specific shape generators.",
+      "capabilities": [
+        {
+          "id": "construct-01",
+          "name": "Track perimeter directions and lengths",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-02",
+          "name": "Digitise calibrated plans or aerial imagery",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-03",
+          "name": "Paste, open, scale and rotate underlays",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-04",
+          "name": "Set slope, eave height and overhangs",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-05",
+          "name": "Generate hipped or single-slope roofs",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-06",
+          "name": "Porches and verandahs",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-07",
+          "name": "Smart roof lines and plane generation",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-08",
+          "name": "Gabled, multiple-hip, curved and section roofs",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-09",
+          "name": "Two-dimensional roof construction",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-10",
+          "name": "Pitch calculations and image measurement",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-11",
+          "name": "Recover outlines and reuse templates",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "construct-12",
+          "name": "Arrays and grouped geometry editing",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "modify",
+      "name": "Roof modification",
+      "purpose": "Transform an existing roof and add architectural details while editing connected planes and edges.",
+      "capabilities": [
+        {
+          "id": "modify-01",
+          "name": "Convert hip and gable ends",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-02",
+          "name": "Adjust pitch, eaves and overhangs",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-03",
+          "name": "Split, Dutch, flying and ship-style gables",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-04",
+          "name": "Gable, hip, barrel and single-slope dormers",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-05",
+          "name": "Atriums, bay windows and crickets",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-06",
+          "name": "Extend or project gables; slice hips",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-07",
+          "name": "Align, merge, intersect and link planes",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-08",
+          "name": "Attach planes and merge edges",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-09",
+          "name": "Cut lines, planes and roof openings",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-10",
+          "name": "Insert planes or remove holes",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "modify-11",
+          "name": "Lay-back and highlight operations",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "name": "Wall geometry and cladding",
+      "purpose": "Model walls independently or with a roof, then quantify cladding, openings and trim.",
+      "capabilities": [
+        {
+          "id": "walls-01",
+          "name": "Trace or measure wall perimeters",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-02",
+          "name": "Draw individual walls and edges",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-03",
+          "name": "Project walls upward or downward",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-04",
+          "name": "Create and merge gable wall sections",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-05",
+          "name": "Set orientation and internal/external corners",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-06",
+          "name": "Place, align and repeat openings",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-07",
+          "name": "Define door/window and irregular openings",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-08",
+          "name": "Assign materials and wall allowances",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-09",
+          "name": "Generate, edit and identify panels",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-10",
+          "name": "Produce wall panel cutting schedules",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-11",
+          "name": "Generate wall flashings and battens",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "walls-12",
+          "name": "Control visibility and tally quantities",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "cover",
+      "name": "Roof covering and accessories",
+      "purpose": "Apply products to roof areas and edges and establish installation groupings.",
+      "capabilities": [
+        {
+          "id": "cover-01",
+          "name": "Select tile, shingle and shake covering",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-02",
+          "name": "Tile course layout",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-03",
+          "name": "Assign metal profiles by roof, plane or panel",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-04",
+          "name": "Set finishes and colours",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-05",
+          "name": "Choose and quantify standard/custom flashings",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-06",
+          "name": "Set laps, clearances and fabrication allowances",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-07",
+          "name": "Assign battens and purlins",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-08",
+          "name": "Membrane, insulation and underlay systems",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-09",
+          "name": "Place and tally downpipes",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-10",
+          "name": "Specify fall-protection edges",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-11",
+          "name": "Insert fixtures and fixture arrays",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-12",
+          "name": "Apply assemblies and assembly groups",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-13",
+          "name": "Define roof zones",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "cover-14",
+          "name": "Organize installation and delivery stages",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "estimate",
+      "name": "Metal panel estimation",
+      "purpose": "Derive purchasable panel lengths using the chosen layout method and installation allowances.",
+      "capabilities": [
+        {
+          "id": "estimate-01",
+          "name": "Configure edge offsets and panel allowances",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-02",
+          "name": "Automatic rectangular blocking",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-03",
+          "name": "Block cutting and block editing",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-04",
+          "name": "Offcut reuse and layout adjustment",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-05",
+          "name": "Individual panel generation",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-06",
+          "name": "Panel sequence and section grouping",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-07",
+          "name": "Split and modify panel layouts",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-08",
+          "name": "Linear nesting and cutting-list tallies",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-09",
+          "name": "Roof-light and skylight accommodation",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-10",
+          "name": "Tapered and cranked/crimped panels",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "estimate-11",
+          "name": "Rollformer cutting-list export",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "name": "Quotation and production reporting",
+      "purpose": "Combine quantities, prices and labour into saved quotations and production documents.",
+      "capabilities": [
+        {
+          "id": "report-01",
+          "name": "Material-only and installed-price quotations",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-02",
+          "name": "Net-rate and fascia/gutter estimates",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-03",
+          "name": "Item, supplier, finish and discount adjustments",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-04",
+          "name": "Labour rates, markup and waste adjustments",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-05",
+          "name": "Quote totals, saved variants and register",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-06",
+          "name": "Roof/wall drawings and section reports",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-07",
+          "name": "CAD, Word and Excel report templates",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-08",
+          "name": "Supplier order and installation documents",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-09",
+          "name": "CSV accounting and GRIM exchange",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "report-10",
+          "name": "Report image and template configuration",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "name": "Solar planning and visualization",
+      "purpose": "Evaluate roof orientation, shade and insolation and prepare solar layouts and rendered views.",
+      "capabilities": [
+        {
+          "id": "solar-01",
+          "name": "Orient the model with north reference",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-02",
+          "name": "Calculate shadows by place and time",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-03",
+          "name": "Animate shadows and model views",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-04",
+          "name": "Generate insolation maps and legends",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-05",
+          "name": "Manage locations and radiation data tables",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-06",
+          "name": "Estimate photovoltaic yield by roof area",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-07",
+          "name": "Identify and group roof planes",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-08",
+          "name": "Position panel grids and exclusion zones",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-09",
+          "name": "Display radiation and layout reports",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "solar-10",
+          "name": "Manage textures, lighting and rendering",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "name": "View and display orientation",
+      "purpose": "Control model orientation, viewport arrangement and presentation without changing the underlying job.",
+      "capabilities": [
+        {
+          "id": "view-01",
+          "name": "Choose plan, elevation and isometric views",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "view-02",
+          "name": "Reset or spin orientation",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "view-03",
+          "name": "Use one, four or split viewports",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "view-04",
+          "name": "Set plotting scale",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "view-05",
+          "name": "Toggle shaded or hidden-line display",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "view-06",
+          "name": "Add roof and screen grids",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "name": "Viewport navigation",
+      "purpose": "Control magnification and visible extents of the active view.",
+      "capabilities": [
+        {
+          "id": "zoom-01",
+          "name": "Frame a rectangular view region",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "zoom-02",
+          "name": "Set a scale and centre",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "zoom-03",
+          "name": "Zoom incrementally or with the wheel",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "zoom-04",
+          "name": "Pan the view",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "zoom-05",
+          "name": "Fit model extents with configurable inclusion",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "zoom-06",
+          "name": "Restore previous magnification",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Checking, measurement and utilities",
+      "purpose": "Inspect roof attributes, annotate geometry, calculate quantities and prepare drawing output.",
+      "capabilities": [
+        {
+          "id": "tools-01",
+          "name": "Reveal planes, line roles and pitches",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-02",
+          "name": "Automatic and manual roof dimensions",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-03",
+          "name": "Area, coursing and line-length annotations",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-04",
+          "name": "Change line, plane, material and storey tags",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-05",
+          "name": "Check model geometry and entities",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-06",
+          "name": "Measure distances, lengths, areas and bearings",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-07",
+          "name": "Rain capture and mass calculations",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-08",
+          "name": "Pitch measurement and adjacent-slope calculations",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-09",
+          "name": "Display settings, screen image export and plotting",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-10",
+          "name": "Quantity tally and guided workflow wizards",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-11",
+          "name": "Report notes, templates and drawing options",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "tools-12",
+          "name": "Text edits and flat-pattern creation",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "checking",
+      "name": "Geometry assurance workflow",
+      "purpose": "Use visual and dimensional checks before trusting material quantities.",
+      "capabilities": [
+        {
+          "id": "checking-01",
+          "name": "Review the model in three dimensions",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "checking-02",
+          "name": "Confirm plane coverage and line classifications",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "checking-03",
+          "name": "Compare dimensions with source measurements",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "name": "Help and menu modes",
+      "purpose": "Expose guidance and adjust the amount of interface detail shown to operators.",
+      "capabilities": [
+        {
+          "id": "help-01",
+          "name": "Software and licence information",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "help-02",
+          "name": "Manuals and external learning resources",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "help-03",
+          "name": "Context help and instructor guidance",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "help-04",
+          "name": "Show or hide side menus",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "help-05",
+          "name": "Switch between simplified and complete menus",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "help-06",
+          "name": "Restricted operation when unregistered",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": "Editing history",
+      "purpose": "Reverse operations or reapply them; documented history resets when a job is saved.",
+      "capabilities": [
+        {
+          "id": "history-01",
+          "name": "Undo model operations",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "history-02",
+          "name": "Redo reversed operations",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "template_fields",
+      "name": "Template data binding",
+      "purpose": "Populate report templates with named data fields, geometry totals, costs and production tables.",
+      "capabilities": [
+        {
+          "id": "template_fields-01",
+          "name": "Company, project and participant fields",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "template_fields-02",
+          "name": "Roof/wall geometry and component totals",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "template_fields-03",
+          "name": "Materials, labour and quotation values",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "template_fields-04",
+          "name": "Panel, flashing and section tables",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "template_fields-05",
+          "name": "Graphics, report formatting and calculated output",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "template_fields-06",
+          "name": "Compatibility names for older templates",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data storage and customization",
+      "purpose": "Document the text databases and configuration files consumed by setup, estimating and reports.",
+      "capabilities": [
+        {
+          "id": "data-01",
+          "name": "Product and accessory CSV schemas",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "data-02",
+          "name": "Company, colour and named-area records",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "data-03",
+          "name": "Sheet, trim, tile and drainage definitions",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "data-04",
+          "name": "Quote grouping and alternate categories",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "data-05",
+          "name": "Job prompts and drawing/report names",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "data-06",
+          "name": "Labour labels and pricing tables",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        },
+        {
+          "id": "data-07",
+          "name": "Image and plotting defaults",
+          "implementationStatus": "not-fully-implemented",
+          "runtimeParityVerified": false
+        }
+      ]
+    }
+  ],
+  "schemas": [
+    {
+      "source": "Programs/Sheeting.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "Panel definition file for Roof Wizard",
+        "Manufacturer, Profile, Product code, Finish, Fastener code,Fasteners per m2, Coverage, BMT, Pricing method, Cost per unit, Dummy (unused), Min length, Max length,Colour,Substrate,System"
+      ],
+      "field_labels": null,
+      "data_line_count": 9,
+      "column_count_histogram": {
+        "1": 1,
+        "16": 8
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/TilesPlus.CSV",
+      "format": "commented-column-table",
+      "comments": [
+        "Tiles Plus File for Applicad Sorcerer / Roof Magician,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+        "Manufacturer,Name,Material,Profile,Colour,Code,BatSize,FastCode,Len,Wdt,MaxHead,MinHead,HangLen,LinCover,Cover,BatQty,TPP,NFasts,Cost,Ord,Pcs,R1,R2,R3,R4,Qty,Lap,I3,I4",
+        "Acc Desc,Code,Mat Cost,Lab Cost,Est Code,Size,Colour,Qty,Method,Is_Qty,PackSize,R1,R2,R3,R4,,,,,,,,,,,,,,",
+        "Manufacturer,Name,Material,Profile,0,Code,BatSize,FastCode,Len,Wdt,MaxHead,MinHead,HangLen,LinCover,Cover,BatQty,TPP,NFasts,Cost,Ord,Pcs,R1,R2,R3,R4,Qty,Lap,I3,I4",
+        "Acc Desc,Code,Mat Cost,Lab Cost,0,Size,Colour,Qty,Method,Is_Qty,PackSize,R1,R2,R3,R4,,,,,,,,,,,,,,"
+      ],
+      "field_labels": null,
+      "data_line_count": 19966,
+      "column_count_histogram": {
+        "29": 19966
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/Insul.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "Insulation data file",
+        "Manufacturer, Product Name, Description, Code (Char 50 \":\" Lge Size Sml Size), Other1, Other2, Lge Cost, Sml Cost"
+      ],
+      "field_labels": null,
+      "data_line_count": 2,
+      "column_count_histogram": {
+        "1": 1,
+        "8": 1
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/Insul_V6.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "Insulation data file ,,,,,,,,",
+        "Supplier, Product Name, Description, Large Code, Large Size,  Large Cost, Small Code, Small Size, Small Cost"
+      ],
+      "field_labels": null,
+      "data_line_count": 7,
+      "column_count_histogram": {
+        "9": 7
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/Fasten_V6.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "Fastener definition file for Roof Wizard",
+        "Manufacturer, Size, Description, Product Code, Product Finish, Fasteners per Box, Type, Cost, Unused"
+      ],
+      "field_labels": null,
+      "data_line_count": 5,
+      "column_count_histogram": {
+        "1": 1,
+        "9": 4
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/Flashing_V6.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "Flashing definition file for Roof Wizard",
+        "Manufacturer, Flashing type, Description, Product code, Finish, Fastener code,Fasteners per m, Maximum length, Costing method,  Cost per unit, Estimation method, Gauge"
+      ],
+      "field_labels": null,
+      "data_line_count": 12,
+      "column_count_histogram": {
+        "1": 1,
+        "12": 11
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/RoofFl2.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "Roof Flashing Records",
+        "Manufacturer,Code,Finish,Colour,Fastener Code,Gauge,Profile,Number of Fastener,Maximum Length,Cost Code,Type,Cost"
+      ],
+      "field_labels": null,
+      "data_line_count": 31,
+      "column_count_histogram": {
+        "1": 1,
+        "12": 30
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/WallFlash.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "Wall Flashing Records",
+        "Manufacturer,Code,Finish,Colour,Fastener Code,Gauge,Profile,Number of Fastener,Maximum Length,Cost Code,Type,Cost"
+      ],
+      "field_labels": null,
+      "data_line_count": 10,
+      "column_count_histogram": {
+        "1": 1,
+        "12": 9
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/Access2.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "Accessory data file for Sorcerer / Roof Wizard / Roof Magician",
+        "Flashing manufacturer, Flashing code (primary key) , Finish, Name, Code, fastener code for timber, fastener code for steel, Number of fasteners per item, Items per box, cost per item, Estimation mode, Number per unit length, Gauge"
+      ],
+      "field_labels": null,
+      "data_line_count": 14,
+      "column_count_histogram": {
+        "1": 1,
+        "13": 13
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/Std_Flashings.FL6",
+      "format": "commented-column-table",
+      "comments": [
+        "Roof Flashing Records",
+        "Manufacturer,Code,Finish,Colour,Fastener Code,Gauge,Profile,Number of Fastener,Maximum Length,Cost Code,Type,Cost"
+      ],
+      "field_labels": null,
+      "data_line_count": 31,
+      "column_count_histogram": {
+        "1": 1,
+        "12": 30
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/CustFlashRates.CSV",
+      "format": "commented-column-table",
+      "comments": [
+        "Manufacturing Rates for Custom Flashing Items",
+        "Name,Manufacturer,Description,Finish,Num. Girths,Num. Bends,Bend Extra,Sheet Len,Sheet Wdt,Sheet Cost,Est Sheets,Dbl Spare1,Dbl Spare2,Dbl Spare3,Dbl Spare4,Str Spare1,Str Spare2,Str Spare3,Str Spare4",
+        "Girth,0 Bends,1 Bends,2 Bends,3 Bends,4 Bends,5 Bends,6 Bends,7 Bends,8 Bends,9 Bends",
+        "Girth,0 Bends,1 Bends,2 Bends,3 Bends,4 Bends,5 Bends",
+        "Girth,0 Bends,1 Bends,2 Bends,3 Bends,4 Bends,5 Bends,6 Bends,7 Bends"
+      ],
+      "field_labels": null,
+      "data_line_count": 36,
+      "column_count_histogram": {
+        "1": 1,
+        "7": 10,
+        "9": 10,
+        "11": 12,
+        "19": 3
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/LineStylesV6.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "V6 CSV file for Lines Styles (Line Style Name, Col, Sty, Wgt*24)"
+      ],
+      "field_labels": null,
+      "data_line_count": 40,
+      "column_count_histogram": {
+        "4": 40
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/LinesStyles.csv",
+      "format": "commented-column-table",
+      "comments": [
+        "CSV file for Lines Styles"
+      ],
+      "field_labels": null,
+      "data_line_count": 2001,
+      "column_count_histogram": {
+        "1": 2001
+      },
+      "column_semantics_confidence": "unknown; no names invented"
+    },
+    {
+      "source": "Programs/Tiles.csv",
+      "format": "repeated-key-value-record",
+      "comments": [
+        "Tile Definition record number,1",
+        "Tile Definition record number,2",
+        "Tile Definition record number,3",
+        "Tile Definition record number,4",
+        "Tile Definition record number,5",
+        "Tile Definition record number,6",
+        "Tile Definition record number,7",
+        "Tile Definition record number,8",
+        "Tile Definition record number,9",
+        "Tile Definition record number,10",
+        "Tile Definition record number,11",
+        "Tile Definition record number,12"
+      ],
+      "field_labels": [
+        "Manufacturer",
+        "Profile",
+        "Name",
+        "Material",
+        "Roof Tile coverage area",
+        "Pieces per bundle",
+        "Max roof Tile coverage length",
+        "Min roof Tile coverage length",
+        "Roof Tile coverage width",
+        "Ridge and Hip Tile length",
+        "Rake ridge Tile length",
+        "Roof Tile cost",
+        "Ridge Tile cost",
+        "Hip Start cost",
+        "Apex cost",
+        "Rake ridge cost",
+        "END"
+      ],
+      "data_line_count": 193,
+      "column_count_histogram": {
+        "1": 1,
+        "2": 192
+      },
+      "column_semantics_confidence": "direct installed labels"
+    },
+    {
+      "source": "Programs/Shingles.csv",
+      "format": "repeated-key-value-record",
+      "comments": [
+        "Shingle Definition record number,1",
+        "Shingle Definition record number,2",
+        "Shingle Definition record number,3"
+      ],
+      "field_labels": [
+        "Manufacturer",
+        "Profile",
+        "Name",
+        "Material",
+        "Roof Shingle coverage area",
+        "Piece or bundle (0 or 1)",
+        "(Imperial only) per sq ft or per square (0 or 1)",
+        "Pieces per bundle",
+        "Max roof Shingle coverage length",
+        "Min roof Shingle coverage length",
+        "Roof Shingle coverage width",
+        "Ridge and Hip Shingle length",
+        "Rake ridge Shingle length",
+        "Roof Shingle cost",
+        "per piece or per bundle (0 or 1)",
+        "Ridge Shingle cost",
+        "Hip Start cost",
+        "Apex cost",
+        "Rake ridge cost",
+        "END"
+      ],
+      "data_line_count": 58,
+      "column_count_histogram": {
+        "1": 1,
+        "2": 57
+      },
+      "column_semantics_confidence": "direct installed labels"
+    },
+    {
+      "source": "Programs/Shakes.csv",
+      "format": "repeated-key-value-record",
+      "comments": [
+        "Shake Definition record number,1",
+        "Shake Definition record number,2"
+      ],
+      "field_labels": [
+        "Manufacturer",
+        "Profile",
+        "Name",
+        "Material",
+        "Roof Shake coverage area",
+        "Piece or bundle (0 or 1)",
+        "(Imperial only) per sq ft or per square (0 or 1)",
+        "Pieces per bundle",
+        "Max roof Shake coverage length",
+        "Min roof Shake coverage length",
+        "Roof Shake coverage width",
+        "Ridge and Hip Shake length",
+        "Rake ridge Shake length",
+        "Roof Shake cost",
+        "per piece or per bundle (0 or 1)",
+        "Ridge Shake cost",
+        "Hip Start cost",
+        "Apex cost",
+        "Rake ridge cost",
+        "END"
+      ],
+      "data_line_count": 39,
+      "column_count_histogram": {
+        "1": 1,
+        "2": 38
+      },
+      "column_semantics_confidence": "direct installed labels"
+    },
+    {
+      "source": "Programs/RoofDef.csv",
+      "format": "value-label",
+      "comments": [
+        "CSV file for roof default values"
+      ],
+      "field_labels": [
+        "Digitize constrain angle",
+        "Digitize constrain length",
+        "Roof storey",
+        "Roof pitch",
+        "Eave",
+        "Gable",
+        "eaveheight",
+        "rafterspace",
+        "radius",
+        "span",
+        "length of a section roof",
+        "Grid size",
+        "gable roof storey",
+        "pitch left",
+        "pitch right",
+        "spanleft",
+        "spanright",
+        "eave height left",
+        "bellcast pitch",
+        "bell width",
+        "underlap",
+        "distance 1",
+        "distance 2",
+        "storey of single panel",
+        "pitch of single panel",
+        "eave height of single panel",
+        "eave type of single panel",
+        "verandah storey,Verandah Values",
+        "type of verandah",
+        "width of first segment",
+        "fascia config",
+        "height id",
+        "actual height",
+        "start type",
+        "end type",
+        "pitch",
+        "tail",
+        "side of split gable",
+        "ridge offset",
+        "depth",
+        "ridge side",
+        "Gable offset",
+        "tuck under for a split gable",
+        "id,Dormer Values",
+        "type",
+        "dist",
+        "offset",
+        "width",
+        "projection",
+        "Eave ohang",
+        "Gable ohang",
+        "Gable for dutch gable",
+        "pitch of layback gable",
+        "dist of valley gable",
+        "pitch of valley gable",
+        "extension of valley gable",
+        "atrium extension",
+        "distance,Highlight Window",
+        "Side ohang",
+        "offside panel",
+        "drop eave offset",
+        "slice hip station",
+        "Auto dimenison height,Dimensions",
+        "pnt-pnt dimenison height",
+        "length dimenison height",
+        "0 - no display. 1 - show panels",
+        "roof material index for multi planes",
+        "roof material index for barrel roof",
+        "roof material index for gable roof",
+        "roof material index for single plane",
+        "roof material index for verandah",
+        "roof material index for section",
+        "roof material index for dormer",
+        "print status in magician",
+        "Radius of tower",
+        "segments of tower",
+        "sweep angle of tower / bay window",
+        "ridge extension for a tower",
+        "tally quantities quantiy type",
+        "lengths per row when writing panels to CSV",
+        "lengths per row when writing flashes to CSV",
+        "field panel width,Membrane Layout Values",
+        "field panel width",
+        "seam overlap",
+        "no of perimeter panels",
+        "perimeter fastener spacing",
+        "field fastener spacing",
+        "mode setting for dormer insertion",
+        "dimension line line height",
+        "pitch of 2D roof plane",
+        "pitch for 2D planes",
+        "base of downpipe",
+        "digmode",
+        "selmode",
+        "display walls mode",
+        "opening settings - Distance Along the Wall",
+        "opening settings - (Distance to Window Top) or (Height of Window Sill)",
+        "opening settings - Width of Window",
+        "opening settings - Height of Window",
+        "opening settings",
+        "opening settings - Open Type: 0 for Door, 1 for Window",
+        "opening settings - Distance along the wall",
+        "opening settings - Width of door",
+        "opening settings - Height of door",
+        "rotation angle for a multihip roof",
+        "Delete mode for cutout command",
+        "Default eavetype (fascia&gutter)",
+        "Order form text height",
+        "Quotation details table text height",
+        "Pay summary table text height",
+        "Material Cutting list table text height",
+        "Nett quantity table text height",
+        "Special Tile Defaults",
+        "Yes No setting for including special tiles or not. 0 = No. 1 = Yes",
+        "BayWindow faceLength",
+        "BayWindow skewLength",
+        "BayWindow angle",
+        "BayWindow distance",
+        "Whether to show zero qtys or not",
+        "to use tiles database or tiles+ database. 1 = tiles+",
+        "Whether to show zero qtys or not for labour",
+        "tile fastener values",
+        "course tolerance",
+        "width tolerance",
+        "coursing application to ridges, valleys etc - perimeter battens - Apply to ridges",
+        "coursing application to ridges, valleys etc - perimeter battens - Apply to hips",
+        "coursing application to ridges, valleys etc - perimeter battens - Apply to valleys",
+        "coursing application to ridges, valleys etc - perimeter battens - Apply to aprons",
+        "coursing application to ridges, valleys etc - perimeter battens - Apply to eaves",
+        "coursing application to ridges, valleys etc - perimeter battens - Apply to rakes and gables",
+        "coursing application to ridges, valleys etc",
+        "Cover Flashings Allowances - Single Allowance",
+        "Utilities Preferences - Currency Decimal Places",
+        "Modify Panels. Delete - Short Length Value",
+        "Gen-Roof. Number of jobs to store",
+        "GRIM Output - Whether to output a PLOT file also or not (1 = YES)",
+        "Cutlist Plotting Output - Whether to output Cutting List in 0 = (Feet/Inches); 1 = Inches",
+        "Determines whether Costing ShowQty=0 is set to on or off originally",
+        "Determines the Fall Protection Pitch Break default value",
+        "1 = Remove Sarking Roll Suffixes in GRIM Output",
+        "1 = Start with a GRIM Input File. 0 - Don't",
+        "Estimation method: 0 = Area. 1 = Coursing",
+        "Use File Locking (Yes/No) 0 = No. 1 = Yes",
+        "Default View Spin value",
+        "Costing - Should identical product code items be merged - defaults to Yes = 1; Whether to combine similar product codes. Bit 3 used to determine PDF capability Y/N. i.e.  +/- 4",
+        "Number of Roof Planes to Be Processed Together for Linear Nesting - Fielders; The last 4 default values for Special Tile Defaults",
+        "Whether we are inserting a flat plane or a gable for Valley Gable 1 = Flat; The last 4 default values for Special Tile Defaults",
+        "Whether Valley Gable inserted at pitch (0) or to Apex (1); The last 4 default values for Special Tile Defaults",
+        "Plan Distance for Hip Dormer; The last 4 default values for Special Tile Defaults",
+        "wizard on startup (0 = No. 1 = Yes)",
+        "Number of segments for circles/curves",
+        "make Material Prices Read-Only (0 = No. 1 = Yes)",
+        "make Labour Prices Read-Only (0 = No. 1 = Yes)",
+        "Use Stage Manager Y/N. 1 = Yes; 0 or other values = No",
+        "Use Multiple Languages 0 = No. 1 = Yes",
+        "Planes displayed or not 0 = No. 1 = Yes",
+        "Wall Planes displayed or not 0 = No. 1 = Yes",
+        "Wall Directions displayed or not 0 = No. 1 = Yes",
+        "Smartline pWdt",
+        "Smartline pHgt",
+        "Pitch for smartline",
+        "valley 1 option for smartline drain",
+        "valley 2 option for smartline drain",
+        "valley 3 option for smartline drain",
+        "valley 4 option for smartline drain",
+        "Rotation Inc.",
+        "Eave Offset for Plane Division",
+        "Ridge Offset for Plane Division",
+        "Hip Offset for Plane Division",
+        "Valley Offset for Plane Division",
+        "Gable Offset for Plane Division",
+        "Apron Offset for Plane Division",
+        "Other Offset for Plane Division",
+        "Whether to show zero qtys or not for labour QG-version",
+        "RXF File - snap",
+        "RXF File - tolerance",
+        "RXF File - pack",
+        "RXF File - clear",
+        "RXF File - all",
+        "RXF File - delFree",
+        "Width of Hip Dormer",
+        "Pitch of Hip Dormer",
+        "Pitch for Cricket - not Cricket Pitch",
+        "Baywindow outstep",
+        "special tiles Estimation Method for At Valleys",
+        "Default Dimension Height for Coursing Dimensions",
+        "Number of Copies when using Mirror Entities",
+        "Whether to make Table Text Bold (0 = No. 1 = Yes) YES by default",
+        "Number of Tiles to Add per Hip Intersection (0 to 1. Can take fraction). 1 by default",
+        "Whether we are using Costing-Plus. 0 = No. 1 = Yes",
+        "Default Gutter Overhang for Tiles+ Coursing",
+        "Default Ridge Offset for Tiles+ Coursing",
+        "Number of Tiles to Subract per Valley Intersection (0to 1. Can take fraction). 0 by default",
+        "Zones ON/OFF (0 = Off. 1 = On). ON by default",
+        "Default Scale1 for PreScaling an Image",
+        "Default Scale2 for PreScaling an Image",
+        "Default Page X for PreScaling an Image",
+        "Default Page Y for PreScaling an Image",
+        "Calculate Image Size by Scale Information",
+        "Draw Rectangle around Image",
+        "Whether to Show Word Documents Processing or not",
+        "Whether to Show Printer Dialog or not",
+        "Amount to Round Dimensions to",
+        "Whether to Change Dimensions to Line Colour",
+        "Dimension Line Lengths",
+        "Area Dimension Height",
+        "Area Dimension Rounding",
+        "Height of Pitch Dimension",
+        "Show Storey on Pitch Dimension",
+        "Pitch Dimension Precision",
+        "Show Slope Direction Arrow",
+        "Slope Direction Arrow Size",
+        "Whether to draw walls for a dormer",
+        "Distance of Line Dimension Off the Line",
+        "Excel - Number of Columns to Process",
+        "Excel - Number of Rows to Process",
+        "Leave Word/Excel Documents Open",
+        "Azimuth Dimension Precision",
+        "Grid X Spacing",
+        "Grid Y Spacing",
+        "X Ref. Line Every",
+        "Y Ref. Line Every",
+        "Grid Col",
+        "Grid Sty",
+        "Grid Wgt",
+        "Ref Col",
+        "Ref Sty",
+        "Ref Wgt",
+        "DownPipe Dot Size",
+        "GRIM Quote Output - Basic Job Info Only",
+        "GRIM Quote Output - Only Non-Zero Total Line Items",
+        "GRIM Quote Output - Output Girths and Bends",
+        "GRIM Quote Output - Round-Up Girth Stock Lengths",
+        "GRIM Quote Output - Create Unique Product Code",
+        "Create New Sheet for Square Cuts in Panels in Linear Nesting",
+        "Combine Lengths of Panels in Linear Nesting",
+        "Length to Extend Ridge for Ship Gable",
+        "Project Wall Lines To - 1 - All,0 - Locate",
+        "How to Project Wall Lines 1 - RL,0 - By Amount",
+        "Height to project walls to/by",
+        "Whether to Print Reports by Default",
+        "Sheet List Text Height",
+        "Grouping of Sheet List Lengths",
+        "Use Roof Area when no Panels Applied",
+        "Use Hatching or Filled Planes",
+        "Filled Plane Transparency Amount 0..100",
+        "Ask for Linetypes when digitising in 2D",
+        "Track Line Colour",
+        "Track Line Weight",
+        "Suppress Creation of GRIM Order Files",
+        "Default Roof Style",
+        "Commercial Mode?",
+        "Dormer Insertion Centre(0)/Edge(1)",
+        "Default File Extension for the Underlay Selection",
+        "Stores 0 for Full Menu,1 for Read-Only and 2 for Simple-Menu",
+        "Whether to Project Walls Up by Amount (0) or to a Roof(1)",
+        "The amount to Project Wall Lines Up by",
+        "Whether to Cut a Hole for Wall Openings",
+        "Whether to Output Labour with Accounting Information",
+        "Amount of Tiles to Add per Course Line",
+        "Use Simple Track Outline Dlg = 0 or Full = 1",
+        "Use Simple Dormer Dlg = 0 or Full = 1",
+        "Show AppliCad Instructor Yes = 0 or No = 1",
+        "Copy Databases Locally before Opening 0 = No,1 = Yes",
+        "Reverse User/Corporate Folder Search 0 = No,1 = Yes",
+        "Project Walls Down to Roof = 1,otherwise 0",
+        "Default Area for Cut-Out by Rectangular Area",
+        "Whether Rectangular Area is Pitched 1 = Yes,0 = No",
+        "Default Dimension Colour",
+        "Hide On-Screen Tooptip Hints",
+        "Use Interval Labels for Labour Rates",
+        "Default Tile Pay Rate Index",
+        "Add Product Codes to Metal Panel Labour in GRIMOut",
+        "Default option for Scale/Rotate Image options",
+        "Treat Gutter/Valley Intersection as Stop-End",
+        "Show Split Wall Panels as All Stock Lengths (1) or with Offcuts (0)",
+        "Combine panel lengths when writing to CSV file",
+        "Combine flashing lengths when writing to CSV file",
+        "Use Old-Style Job-Info dialog - as in Notes not Job Type,Wind Zones and Roof Type",
+        "Enable Panel and Tile Refresh during Costing",
+        "Block Cutting Dimension Dependencies",
+        "Flashing Identifiers",
+        "Reverse Desc/Names for Insulation",
+        "Show GRIM-Out Codes in S&I for Insulation",
+        "Flashing Label Grouping by (Line=0/Length=1)"
+      ],
+      "data_line_count": 2001,
+      "column_count_histogram": {
+        "1": 1,
+        "2": 1987,
+        "3": 13
+      },
+      "column_semantics_confidence": "direct installed labels"
+    },
+    {
+      "source": "Programs/EdgeAss.csv",
+      "format": "assembly-records",
+      "comments": [
+        "CSV file for Edge Assemblies",
+        "Record Number 1",
+        "Assembly Name,Database Name,Figure Name,Number of Flashing,Number of Fastener",
+        "Flashing Code,Fastener Code,App Rate",
+        "Record Number 2"
+      ],
+      "field_labels": null,
+      "data_line_count": 43,
+      "column_count_histogram": {
+        "1": 1,
+        "3": 40,
+        "5": 2
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/Flengths.dat",
+      "format": "paired-length-cost-rows",
+      "comments": [
+        "Flashing stock lengths definition file for Roof Wizard",
+        "Manufacturer, Description, Finish, len1, len2, etc",
+        "Cost,,, cost1, cost2, etc"
+      ],
+      "field_labels": null,
+      "data_line_count": 17,
+      "column_count_histogram": {
+        "1": 1,
+        "5": 2,
+        "6": 10,
+        "12": 4
+      },
+      "column_semantics_confidence": "installed comments, not runtime validation"
+    },
+    {
+      "source": "Programs/Membrane.CSV",
+      "format": "unlabelled-table",
+      "comments": [
+        "Membrane data file"
+      ],
+      "field_labels": null,
+      "data_line_count": 12,
+      "column_count_histogram": {
+        "1": 1,
+        "20": 11
+      },
+      "column_semantics_confidence": "unknown; no names invented"
+    },
+    {
+      "source": "Programs/Downpipe.CSV",
+      "format": "unlabelled-table",
+      "comments": [
+        "Downpipe data file"
+      ],
+      "field_labels": null,
+      "data_line_count": 18,
+      "column_count_histogram": {
+        "1": 1,
+        "10": 17
+      },
+      "column_semantics_confidence": "unknown; no names invented"
+    },
+    {
+      "source": "Programs/BatSpace.csv",
+      "format": "sectioned-table",
+      "comments": [
+        "Batten 1 Spacings",
+        "Interval Spacing from Eaves",
+        "Interval Spacing from Ridge",
+        "Other Purlin Options",
+        "Batten 2 Spacings"
+      ],
+      "field_labels": null,
+      "data_line_count": 36,
+      "column_count_histogram": {
+        "2": 36
+      },
+      "column_semantics_confidence": "unknown; no names invented"
+    },
+    {
+      "source": "Programs/Config.dat",
+      "format": "sectioned-table",
+      "comments": [
+        "Laminate Configuration file"
+      ],
+      "field_labels": null,
+      "data_line_count": 113,
+      "column_count_histogram": {
+        "1": 1,
+        "2": 2,
+        "3": 81,
+        "4": 19,
+        "5": 10
+      },
+      "column_semantics_confidence": "unknown; no names invented"
+    },
+    {
+      "source": "Programs/AssemblyGroups.DAT",
+      "format": "group-labels",
+      "comments": [
+        "Group definition file for panels and assemblies"
+      ],
+      "field_labels": null,
+      "data_line_count": 1,
+      "column_count_histogram": {
+        "1": 1
+      },
+      "column_semantics_confidence": "unknown; no names invented"
+    },
+    {
+      "source": "Programs/PanelClips.DAT",
+      "format": "unlabelled-table",
+      "comments": [],
+      "field_labels": null,
+      "data_line_count": 2,
+      "column_count_histogram": {
+        "1": 2
+      },
+      "column_semantics_confidence": "unknown; no names invented"
+    },
+    {
+      "source": "Programs/Misc.CSV",
+      "format": "unlabelled-table",
+      "comments": [
+        "Miscellaneous items"
+      ],
+      "field_labels": null,
+      "data_line_count": 5,
+      "column_count_histogram": {
+        "1": 1,
+        "10": 4
+      },
+      "column_semantics_confidence": "unknown; no names invented"
+    }
+  ],
+  "reports": [
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 2,
+      "display_name": "Quotation Letter",
+      "document_name": "QuotationLetter",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 3,
+      "display_name": "Quotation Form",
+      "document_name": "QuotationForm",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 4,
+      "display_name": "Quotation Acceptance",
+      "document_name": "QuotationAcceptance",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 5,
+      "display_name": "Quotation Details",
+      "document_name": "QuotationDetails",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 6,
+      "display_name": "Installer Pay Summary",
+      "document_name": "PaySummary",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 7,
+      "display_name": "Installer Pay Summary - QG",
+      "document_name": "PaySummary-QG",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 8,
+      "display_name": "Material Cutting List",
+      "document_name": "MaterialCuttingList",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 9,
+      "display_name": "User Form 1",
+      "document_name": "UserForm1",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 10,
+      "display_name": "User Form 2",
+      "document_name": "UserForm2",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 11,
+      "display_name": "User Form 3",
+      "document_name": "UserForm3",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 12,
+      "display_name": "User Form 4",
+      "document_name": "UserForm4",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 13,
+      "display_name": "Order Forms",
+      "document_name": "OrderForm",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 14,
+      "display_name": "Tax Invoice 1",
+      "document_name": "TaxInvoice1",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 15,
+      "display_name": "Tax Invoice 2",
+      "document_name": "TaxInvoice2",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 16,
+      "display_name": "Bill of Quantities",
+      "document_name": "BillOfQuantities",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserReportNames.csv",
+      "line": 17,
+      "display_name": "Roof Quantities",
+      "document_name": "Roof-Quantities",
+      "drawing_type": null
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 6,
+      "display_name": "Roof",
+      "document_name": "Drawing-Roof",
+      "drawing_type": "0"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 7,
+      "display_name": "Batten",
+      "document_name": "Drawing-Batten",
+      "drawing_type": "1"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 8,
+      "display_name": "Block Layout",
+      "document_name": "Drawing-Block",
+      "drawing_type": "2"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 9,
+      "display_name": "Offcut Layout",
+      "document_name": "Drawing-Offcut",
+      "drawing_type": "3"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 10,
+      "display_name": "Panel Layout",
+      "document_name": "Drawing-Sheet",
+      "drawing_type": "4"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 11,
+      "display_name": "Panel Sequence",
+      "document_name": "Drawing-Sheet-Sequence",
+      "drawing_type": "5"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 12,
+      "display_name": "Panel Cutting Details",
+      "document_name": "Drawing-Sheet-Cutting",
+      "drawing_type": "6"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 13,
+      "display_name": "Flashing Drawing",
+      "document_name": "Drawing-Flashing",
+      "drawing_type": "7"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 14,
+      "display_name": "Flashing Profiles",
+      "document_name": "Drawing-FProfile",
+      "drawing_type": "8"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 15,
+      "display_name": "Single-Ply Layout",
+      "document_name": "Drawing-SinglePly",
+      "drawing_type": "9"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 16,
+      "display_name": "Wall Plan",
+      "document_name": "Drawing-Wall-Plan",
+      "drawing_type": "10"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 17,
+      "display_name": "Wall Elevation",
+      "document_name": "Drawing-Wall-Elevation",
+      "drawing_type": "11"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 18,
+      "display_name": "Offcut Layout (Colour",
+      "document_name": "Drawing-Offcut-Colour",
+      "drawing_type": "12"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 19,
+      "display_name": "3D Drawing",
+      "document_name": "Drawing-3D",
+      "drawing_type": "13"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 20,
+      "display_name": "Arc Roof Drawing",
+      "document_name": "Cranking-Drawing",
+      "drawing_type": "14"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 21,
+      "display_name": "Scaled Ruler",
+      "document_name": "Scaled-Ruler",
+      "drawing_type": "15"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 22,
+      "display_name": "Roof Quantities",
+      "document_name": "RoofQuantities",
+      "drawing_type": "0"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 23,
+      "display_name": "Wall Quantities",
+      "document_name": "WallQuantities",
+      "drawing_type": "0"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 24,
+      "display_name": "Individual Plane Layout",
+      "document_name": "Drawing-Wall-Elevation",
+      "drawing_type": "16"
+    },
+    {
+      "source": "Programs/UserDrawingNames.csv",
+      "line": 25,
+      "display_name": "Block Cutting",
+      "document_name": "Block Cutting Drawing",
+      "drawing_type": "17"
+    }
+  ]
+}

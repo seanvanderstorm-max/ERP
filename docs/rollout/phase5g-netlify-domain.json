@@ -1,0 +1,15 @@
+{
+  "configuredAt": "2026-10-21T19:33:29.177Z",
+  "siteId": "05f3598f-1073-445e-95db-b833721d84b6",
+  "primaryDomain": "erp.seanharris.net",
+  "domainAliases": [
+    "roof.seanharris.net"
+  ],
+  "dns": {
+    "id": "6ad91385824df142d58133db",
+    "type": "NETLIFY",
+    "hostname": "erp.seanharris.net",
+    "value": "roof-seanharris.netlify.app"
+  },
+  "assetsOnly": true
+}

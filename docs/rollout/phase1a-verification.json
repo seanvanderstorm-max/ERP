@@ -1,0 +1,298 @@
+{
+  "date": "2026-10-16",
+  "slice": "P1A",
+  "status": "implemented and verified in synthetic development",
+  "plan_approval": "Sponsor: Okay proceed; direct execution in current chat",
+  "runtime": {
+    "node": "24.21.0",
+    "postgresql": "18.6",
+    "dependencies": {
+      "fastify": "5.12.7",
+      "pg": "8.23.1"
+    },
+    "development_dependencies": {
+      "@types/node": "24.19.2",
+      "@types/pg": "8.23.1",
+      "typescript": "7.0.2"
+    }
+  },
+  "checks": {
+    "new_api": {
+      "command": "npm test",
+      "working_directory": "services/roof-api",
+      "passed": 11,
+      "failed": 0,
+      "exit_code": 0,
+      "real_postgresql": true,
+      "tests": [
+        {
+          "name": "concurrent idempotency, changed payload, revoked grant and atomic audit",
+          "file": "services/roof-api/tests/commands.test.ts"
+        },
+        {
+          "name": "replay checks current object branch access after reassignment",
+          "file": "services/roof-api/tests/commands.test.ts"
+        },
+        {
+          "name": "retryable transaction failure rolls back before one successful retry",
+          "file": "services/roof-api/tests/commands.test.ts"
+        },
+        {
+          "name": "runtime configuration needs no migration-owner credentials",
+          "file": "services/roof-api/tests/config.test.ts"
+        },
+        {
+          "name": "strict fields, scope, names, units of identity and branch grants fail closed",
+          "file": "services/roof-api/tests/contracts.test.ts"
+        },
+        {
+          "name": "HTTP routes enforce authentication, input contracts, idempotency and revisions",
+          "file": "services/roof-api/tests/http.test.ts"
+        },
+        {
+          "name": "a reachable unmigrated database is not ready for record traffic",
+          "file": "services/roof-api/tests/http.test.ts"
+        },
+        {
+          "name": "transaction-local RLS survives pooled connection reuse and rollback",
+          "file": "services/roof-api/tests/isolation.test.ts"
+        },
+        {
+          "name": "migrations are repeatable, reject checksum drift, and restrict the runtime role",
+          "file": "services/roof-api/tests/migration.test.ts"
+        },
+        {
+          "name": "canonical relationships, branch visibility, stale edits and restart persistence",
+          "file": "services/roof-api/tests/records.test.ts"
+        },
+        {
+          "name": "synthetic export and isolated PostgreSQL dump/restore preserve identity and replay",
+          "file": "services/roof-api/tests/recovery.test.ts"
+        }
+      ]
+    },
+    "existing_accounting": {
+      "command": "node --test tests/ledger.test.mjs",
+      "passed": 22,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "existing_calculation": {
+      "command": "node --test tests/backend.test.mjs",
+      "working_directory": "roof-backend",
+      "passed": 24,
+      "failed": 0,
+      "exit_code": 0,
+      "loopback_access": "permitted"
+    },
+    "root_build": {
+      "command": "npm run build",
+      "exit_code": 0,
+      "modules_transformed": 1586,
+      "deployment": false
+    },
+    "dependency_install_audit": {
+      "reported_vulnerabilities": 0,
+      "scope": "new isolated package installation; not a security certification"
+    }
+  },
+  "recovery": {
+    "dump_restore_report": "phase1a-restore-verification.json",
+    "manifest_match": true,
+    "linked_customer_property_job": true,
+    "edited_job_revision": 2,
+    "audit_count_preserved": 4,
+    "runtime_role_restrictions_preserved": true,
+    "database_restart_report": "phase1a-database-restart.json",
+    "actual_database_restart_manifest_match": true
+  },
+  "independent_review": {
+    "method": "one fresh-context read-only reviewer required by executing-plans/requesting-code-review skills",
+    "critical_findings": 0,
+    "important_findings": 0,
+    "minor_findings_fixed": [
+      "Uppercase UUID HTTP regex flag loss",
+      "Connectivity-only readiness",
+      "Recovery fixture depth"
+    ],
+    "parent_hardening": [
+      "Runtime-only config excludes owner secret",
+      "Same-tenant/different-entity RLS regression",
+      "Replay rechecks current job branch access"
+    ],
+    "verification_after_fixes": "11/11 new suite passing"
+  },
+  "source_artifacts": [
+    {
+      "file": "services/roof-api/.env.example",
+      "sha256": "f5666eccd8411e949f70c87075c4e8a4123171c331655f15fe89d8ccfc65785a"
+    },
+    {
+      "file": "services/roof-api/.gitignore",
+      "sha256": "65ddfd873ee9655f8263114dc242dd353d97b4652e6d8c1b23c367772ee6f1ea"
+    },
+    {
+      "file": "services/roof-api/README.md",
+      "sha256": "6a331af6a6805eed7f2c7e16f32a7ced0a02a8fdb85e8f9892735bc36f602f15"
+    },
+    {
+      "file": "services/roof-api/package-lock.json",
+      "sha256": "86d2ca37dc02a9ff33e9e8c76df2d218d65810739fd274775a7e5480bc356e81"
+    },
+    {
+      "file": "services/roof-api/package.json",
+      "sha256": "29f933d0918458df4c8dcc8abed72b194ae6083bb514f220a7673bdca36b9be3"
+    },
+    {
+      "file": "services/roof-api/tsconfig.json",
+      "sha256": "ab67fd68f0eea732f2f018ce71734fd00d70b0dcadb0082dbd498591db0dcd7e"
+    },
+    {
+      "file": "services/roof-api/scripts/export-development.ts",
+      "sha256": "ec0adaa6649fab41a674c810637bf52e212623e6d8415712f91c267566fff28d"
+    },
+    {
+      "file": "services/roof-api/scripts/local-postgres.ps1",
+      "sha256": "c77099f5ddcf1237ce62d5fa74495f2e1d3eb5dd70c8946fb5aa036508d15d78"
+    },
+    {
+      "file": "services/roof-api/scripts/seed-development.ts",
+      "sha256": "6864c2764bd333c7ccfe9f44dc4c38d9c0a7f1acc92c668df52c838cad89edc5"
+    },
+    {
+      "file": "services/roof-api/scripts/setup-local-postgres.ps1",
+      "sha256": "5a67e206f80a11c0652dca6329bbbe1866d185f3640e0667277e99b928e7643a"
+    },
+    {
+      "file": "services/roof-api/scripts/verify-restore.ts",
+      "sha256": "9cfa21a99fd3dcaecb1348eb08615d65e58f1fa4e4c5b7e717940a14bfe16b49"
+    },
+    {
+      "file": "services/roof-api/src/config.ts",
+      "sha256": "e9801226403679e1c047724c62944a9819ee7b059e87ce38dc02a334d6503244"
+    },
+    {
+      "file": "services/roof-api/src/server.ts",
+      "sha256": "2b8fd9bdf5e9ad68a69928406d3839cf54a7fb33d700e5d1800e469060bb3752"
+    },
+    {
+      "file": "services/roof-api/src/audit/append.ts",
+      "sha256": "b916de7f9f19d84074aaad1e926201c347e5e1818a2785afdc5e0c6a7f43d061"
+    },
+    {
+      "file": "services/roof-api/src/auth/context.ts",
+      "sha256": "8e47cdbac6de7c86af982c671eb55357d99ac4e048681f17d13029d72fcf5526"
+    },
+    {
+      "file": "services/roof-api/src/commands/receipt.ts",
+      "sha256": "543fcccc2fd5d1e87de61f3f0409e4385eb519bee3c4eefc7ee046ce37a8ccc4"
+    },
+    {
+      "file": "services/roof-api/src/db/migrate.ts",
+      "sha256": "edd2daf369f7a59548e19f3792acaff9a50bc00efeb4026725c407b0963897e1"
+    },
+    {
+      "file": "services/roof-api/src/db/scope.ts",
+      "sha256": "1c769459313eefb104940877b025a6abe16eccb6faa383e97dbee8cf0b769adb"
+    },
+    {
+      "file": "services/roof-api/src/db/migrations/001_operating_records.sql",
+      "sha256": "c9a2bc55c31626506589e31e1fdc7eb9a465559f93bfa55ecd5c58d7ee4615a7"
+    },
+    {
+      "file": "services/roof-api/src/domain/errors.ts",
+      "sha256": "17d1e76472d5038b5a373387f5bff2b2641e2999b0ff5df19d3e1a28de58f6bb"
+    },
+    {
+      "file": "services/roof-api/src/domain/records.ts",
+      "sha256": "1efba2d87b7655cbdbc2711513d3a9c2606728ea8894982af1ab4c505fa4c488"
+    },
+    {
+      "file": "services/roof-api/src/http/app.ts",
+      "sha256": "ce69f16ab888572762eede42251f5257f7b840e6a0f22a07f63f4017d1192594"
+    },
+    {
+      "file": "services/roof-api/src/http/schemas.ts",
+      "sha256": "f45d95d35b47d2bb32732a9ae8e13f1d1c648a17fa6f4aa83f9b132a26e1d623"
+    },
+    {
+      "file": "services/roof-api/src/records/repository.ts",
+      "sha256": "106892dadbcdaacf23699d41e3a184a07babed47399c8b3987e265e1d0c5df22"
+    },
+    {
+      "file": "services/roof-api/tests/commands.test.ts",
+      "sha256": "ee63312744a48c47e9c171d86a7805d61d00bee148ad50db363377882ee55c0c"
+    },
+    {
+      "file": "services/roof-api/tests/config.test.ts",
+      "sha256": "4af424e5bec460e7968c17b85e5b90c2ba8f98139f7a00da6554c9bd989b96dd"
+    },
+    {
+      "file": "services/roof-api/tests/contracts.test.ts",
+      "sha256": "c792d98737f82b35da33f92fe64919e3f20b2a3b5674eff53f61375b1a8a3280"
+    },
+    {
+      "file": "services/roof-api/tests/http.test.ts",
+      "sha256": "25631bde193816a2c374e94d1acaff1fd798a9806042894c2898914735c7d2b9"
+    },
+    {
+      "file": "services/roof-api/tests/isolation.test.ts",
+      "sha256": "ef0d6c878ad14731bc6f1ccd41f9087512dcba12320e4d64ca1415d26b51619f"
+    },
+    {
+      "file": "services/roof-api/tests/migration.test.ts",
+      "sha256": "35e2732ca49d06744fad1c1f2798be356f9937550666c183aa4443bc771762c1"
+    },
+    {
+      "file": "services/roof-api/tests/records.test.ts",
+      "sha256": "b08104f00177a35b59f528d14703fad4fa105fff5d2a89e3541ff20654634949"
+    },
+    {
+      "file": "services/roof-api/tests/recovery.test.ts",
+      "sha256": "dd3e105e85dfaaf11aea6192186f463092d4f24a29b426f769ad13c460b7235e"
+    },
+    {
+      "file": "services/roof-api/tests/helpers/database.ts",
+      "sha256": "4723723a427d854416c92370a50e8f1789c46f54690ac3c4d59d684030eddae5"
+    },
+    {
+      "file": "services/roof-api/tests/helpers/principals.ts",
+      "sha256": "12a550c0d6301156d62083bdf5f4adce4f5ab721e5a40fd654bd93ba5b425eb8"
+    }
+  ],
+  "development_cluster": {
+    "location": "services/roof-api/.local",
+    "listen_address": "127.0.0.1",
+    "port": 55439,
+    "state_at_handoff": "stopped",
+    "service_installed": false,
+    "global_path_modified": false,
+    "credentials": "random local synthetic SCRAM credentials in ignored files; omitted from delivery evidence"
+  },
+  "boundaries": {
+    "synthetic_only": true,
+    "real_login_implemented": false,
+    "private_attachments_implemented": false,
+    "protected_ui_connected": false,
+    "production_deployed": false,
+    "live_company_data_imported": false,
+    "quickbooks_connected": false,
+    "acculynx_connected": false,
+    "provider_messages_or_payments_sent": false,
+    "full_phase_1_released": false
+  },
+  "version_control": {
+    "branch": "codex/roof-phase-1a",
+    "commits_created": 0,
+    "reason": "Repository has no existing commits and substantial unrelated untracked research; task files preserved without blanket staging."
+  },
+  "next_slice": "P1B provider-backed identity, sessions, and current database grants",
+  "delivery_checks": {
+    "source_hashes_rechecked": true,
+    "local_document_links_checked": 23,
+    "internal_rollout_absent_from_public_build": true,
+    "credentials_and_local_runtime_ignored_by_git": true,
+    "plan_implementation_steps_checked": true,
+    "sponsor_result_acceptance_still_open": true
+  }
+}

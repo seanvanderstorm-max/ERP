@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoofLedger — Purchase Orders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#08111A}
+*{box-sizing:border-box}
+a{color:#60A5FA;text-decoration:none}a:hover{color:#93C5FD}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icf{fill:currentColor;stroke:none;flex:none}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.btn-p{transition:filter .15s ease,transform .1s ease}.btn-p:hover{filter:brightness(1.1)}.btn-p:active{transform:scale(.97)}
+.ghost{transition:background .15s ease,color .15s ease}.ghost:hover{background:rgba(148,163,184,.1);color:#FFFFFF}
+.nav-i{transition:background .15s ease,color .15s ease}.nav-i:hover{background:rgba(148,163,184,.08);color:#FFFFFF}
+.row-h{transition:background .15s ease}.row-h:hover{background:rgba(148,163,184,.05)}
+.pop{animation:pop .25s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important} }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; color: #E6EDF5; font-family: 'Manrope', system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: radial-gradient(900px 500px at 20% 0%, rgba(16,185,129,.10), transparent 60%), #08111A; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+
+  <main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 18px; border-bottom: 1px solid #1B2C38">
+      <div style="display: flex; align-items: center; gap: 8px; margin-right: auto">
+        <a class="ghost" href="Settings.dc.html" aria-label="Account settings" style="width: 36px; height: 36px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+        <div style="text-align: right; line-height: 1.2"><div style="font-weight: 600; font-size: 15px; color: #FFFFFF">Austin G.</div><div style="font-size: 12px; color: #94A3B8">Admin</div></div>
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #2C4A5A, #1A2E3A); border: 2px solid #2B4252; color: #CDE7F0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-left: 4px">AG</span>
+        <span style="position: relative; width: 40px; height: 40px; border-radius: 8px; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; background: rgba(148,163,184,.1)" aria-label="Notifications"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><sc-if value="{{hasPending}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span></sc-if></span>
+        <button class="ghost" type="button" aria-label="Messages" onClick="{{chat}}" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></button>
+      </div>
+      <label style="flex: 0 1 380px; min-width: 220px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 14px; border: 1px solid #1F3340; border-radius: 9px; background: rgba(15,27,36,.8); color: #94A3B8">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search purchase orders</span>
+        <input type="search" placeholder="Search POs or jobs..." value="{{q}}" onChange="{{onSearch}}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #E6EDF5; font-size: 14px; text-align: right">
+        <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+      </label>
+    </div>
+
+    <div style="padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <button class="btn-p" type="button" onClick="{{openNew}}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid #2BC48A; border-radius: 7px; background: #15A872; color: #FFFFFF; font-weight: 600; font-size: 14px"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New Purchase Order</button>
+        <h1 style="margin: 0 0 0 auto; font-size: 24px; font-weight: 700; color: #FFFFFF">Purchase Orders</h1>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px">
+        <div role="group" aria-label="Vendor" style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{vendors}}" as="v" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}" style="{{v.style}}">{{v.label}}</button>
+          </sc-for>
+        </div>
+        <div role="tablist" aria-label="Status" style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+            <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}} <span class="num" style="opacity: .7">{{t.count}}</span></button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+        <!-- list -->
+        <section style="flex: 1 1 300px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); overflow: hidden">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+            <button class="row-h" type="button" onClick="{{r.pick}}" style="{{r.style}}">
+              <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+                <span class="num" style="font-weight: 700; color: #FFFFFF; font-size: 14px">{{r.totalFmt}}</span>
+                <span style="{{r.badge}}">{{r.status}}</span>
+              </span>
+              <span style="flex: 1; min-width: 0; text-align: right">
+                <span style="display: block; font-weight: 600; font-size: 14px; color: #FFFFFF">{{r.vendor}} <span class="num" style="color: #94A3B8; font-weight: 500">#{{r.num}}</span></span>
+                <span style="display: block; font-size: 12px; color: #94A3B8">{{r.job}}</span>
+              </span>
+              <span style="width: 38px; height: 38px; border-radius: 5px; background: #FFFFFF; color: {{r.logoColor}}; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10px; flex: none">{{r.mono}}</span>
+            </button>
+          </sc-for>
+          <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div style="padding: 24px; text-align: center; color: #94A3B8">No purchase orders match.</div></sc-if>
+        </section>
+
+        <!-- detail -->
+        <section aria-label="Purchase order detail" style="flex: 2 1 460px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+            <span style="{{d.badge}}">{{d.status}}</span>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <div style="text-align: right">
+                <div class="num" style="font-size: 22px; font-weight: 800; color: #FFFFFF">PO #{{d.num}}</div>
+                <div style="font-size: 13px; color: #94A3B8">{{d.vendor}} · for <a href="Jobs.dc.html">{{d.job}}</a></div>
+              </div>
+              <span style="width: 48px; height: 48px; border-radius: 6px; background: #FFFFFF; color: {{d.logoColor}}; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">{{d.mono}}</span>
+            </div>
+          </div>
+
+          <sc-if value="{{d.notRejected}}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="display: flex; gap: 4px">
+                <sc-for list="{{d.steps}}" as="st" hint-placeholder-count="5">
+                  <span style="{{st.bar}}"></span>
+                </sc-for>
+              </div>
+              <div style="display: flex; gap: 4px; margin-top: 6px">
+                <sc-for list="{{d.steps}}" as="st" hint-placeholder-count="5">
+                  <span style="{{st.label}}">{{st.name}}</span>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="overflow-x: auto; border: 1px solid #1B2C38; border-radius: 6px">
+            <table style="width: 100%; min-width: 440px; border-collapse: collapse; font-size: 14px">
+              <thead>
+                <tr style="color: #94A3B8; font-size: 12px; text-align: right">
+                  <th style="padding: 9px 12px; font-weight: 600">Total</th>
+                  <th style="padding: 9px 12px; font-weight: 600">Unit price</th>
+                  <th style="padding: 9px 12px; font-weight: 600">Qty</th>
+                  <th style="padding: 9px 12px; font-weight: 600">Item</th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{d.items}}" as="it" hint-placeholder-count="4">
+                  <tr style="border-top: 1px solid #1B2C38; text-align: right">
+                    <td class="num" style="padding: 9px 12px; color: #FFFFFF; font-weight: 600">{{it.totalFmt}}</td>
+                    <td class="num" style="padding: 9px 12px; color: #CBD5E1">{{it.priceFmt}}</td>
+                    <td class="num" style="padding: 9px 12px">{{it.qty}}</td>
+                    <td style="padding: 9px 12px">{{it.name}}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><span class="num" style="font-size: 22px; font-weight: 800; color: #FFFFFF">{{d.totalFmt}}</span><span style="font-weight: 700">PO total</span></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+            <sc-if value="{{d.isReview}}" hint-placeholder-val="{{ false }}">
+              <button class="ghost" type="button" onClick="{{reject}}" style="height: 38px; padding: 0 14px; border: 1px solid #5A2A2E; border-radius: 7px; background: transparent; color: #FCA5A5; font-weight: 600; font-size: 13px">Reject</button>
+            </sc-if>
+            <sc-if value="{{d.hasNext}}" hint-placeholder-val="{{ true }}">
+              <button class="btn-p" type="button" onClick="{{advance}}" style="height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: #15A872; color: #FFFFFF; font-weight: 700; font-size: 13px">{{d.nextLabel}}</button>
+            </sc-if>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <nav aria-label="Main" style="flex: 1 1 230px; max-width: 100%; border-left: 1px solid #1B2C38; background: rgba(9,18,25,.92); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 8px 18px; color: #FFFFFF">
+      <span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em">RoofLedger</span>
+      <svg class="ic" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" style="color: #2DD4A4; stroke-width: 2.2"><path d="M2 14 15 3l8 7"></path><path d="M6 11v16h7"></path><path d="M17 27V19M22 27V14M27 27V9M32 27V5"></path><path d="M25 8l7-5"></path></svg>
+    </a>
+    <a class="nav-i" href="Main.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Dashboard<svg class="icf" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"></path></svg></a>
+    <a class="nav-i" href="Jobs.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Jobs<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"></path></svg></a>
+    <a class="nav-i" href="Estimating.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Estimating</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l5-4 5 4v10zM14 20V4h6v16zM8 20v-4h2v4"></path></svg></a>
+    <a class="nav-i" href="Financials.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Financials</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M15 9.5c0-1.2-1.3-2-3-2s-3 .8-3 2 1.3 1.7 3 2 3 .9 3 2.2-1.3 2-3 2-3-.8-3-2M12 6v1.5M12 16.5V18"></path></svg></a>
+    <a class="nav-i" href="Invoices.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Invoices<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg></a>
+    <a class="nav-i" href="PurchaseOrders.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #FFFFFF; background: linear-gradient(90deg, #1A2A36, #22333F); box-shadow: inset 0 0 0 1px #2A3D4B">Purchase Orders<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H7M10 20h.01M17 20h.01"></path></svg></a>
+    <div style="height: 1px; background: #1B2C38; margin: 10px 6px"></div>
+    <div style="text-align: center; font-size: 14px; color: #8696AA; padding: 2px 0 6px">Integrations</div>
+    <a class="nav-i" href="QuickBooks.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">QuickBooks<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #2CA01C; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">qb</span></a>
+    <a class="nav-i" href="Beacon.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Beacon<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #1E5BB8; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"></path></svg></span></a>
+    <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid #1B2C38">
+      <a class="nav-i" href="Settings.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 44px; padding: 0 14px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Settings<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg></a>
+    </div>
+  </nav>
+
+  <!-- NEW PO MODAL -->
+  <sc-if value="{{modal}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{closeModal}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(4,9,14,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px">
+      <div class="pop" role="dialog" aria-modal="true" aria-label="New purchase order" onClick="{{stop}}" style="width: 100%; max-width: 480px; border: 1px solid #1F3340; border-radius: 12px; background: #0E1A24; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #FFFFFF">New purchase order</h2>
+          <button class="ghost" type="button" aria-label="Close" onClick="{{closeModal}}" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Vendor
+            <select value="{{fVendor}}" onChange="{{onVendor}}" style="height: 42px; padding: 0 10px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+              <option value="Beacon">Beacon</option><option value="SRS">SRS</option><option value="ABC Supply">ABC Supply</option>
+            </select>
+          </label>
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Job
+            <select value="{{fJob}}" onChange="{{onJob}}" style="height: 42px; padding: 0 10px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+              <option value="124 Elm St">124 Elm St</option><option value="44 Spruce Ln">44 Spruce Ln</option><option value="17 Birch Ct">17 Birch Ct</option><option value="9 Cedar Way">9 Cedar Way</option><option value="312 Pine St">312 Pine St</option>
+            </select>
+          </label>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <label style="flex: 2; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Material package
+            <select value="{{fPkg}}" onChange="{{onPkg}}" style="height: 42px; padding: 0 10px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+              <option value="shingle">Shingles, starter &amp; ridge</option><option value="under">Underlayment &amp; flashing</option><option value="acc">Nails, boots &amp; vents</option>
+            </select>
+          </label>
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Squares
+            <input type="number" min="1" value="{{fSq}}" onChange="{{onSq}}" style="height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+          </label>
+        </div>
+        <div style="border: 1px solid #1B2C38; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+          <sc-for list="{{previewItems}}" as="pi" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span class="num" style="color: #CBD5E1">{{pi.totalFmt}}</span><span>{{pi.qty}} × {{pi.name}}</span></div>
+          </sc-for>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; padding-top: 6px; border-top: 1px solid #1B2C38; margin-top: 4px"><span class="num" style="color: #FFFFFF">{{previewTotal}}</span><span>Total</span></div>
+        </div>
+        <button class="btn-p" type="button" onClick="{{create}}" style="height: 44px; border: 0; border-radius: 8px; background: #15A872; color: #FFFFFF; font-weight: 700; font-size: 14px">Submit for approval</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 10px; border: 1px solid #1F4D3E; background: #0F1F1A; color: #D1FAE5; font-size: 14px; font-weight: 600">
+      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M5 12l5 5L20 7"></path></svg>{{toast}}
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  logos() { return { 'Beacon': ['Beacon', '#1E5BB8'], 'SRS': ['SRS', '#0B2A5B'], 'ABC Supply': ['ABC', '#C8102E'] }; }
+  basePos() {
+    const it = (name, qty, price) => ({ name: name, qty: qty, price: price });
+    return [
+      { num: 92844, vendor: 'ABC Supply', job: '9 Cedar Way', status: 'Draft', items: [it('Ice & water shield (roll)', 6, 118), it('Pipe boot 3"', 4, 14)] },
+      { num: 92843, vendor: 'ABC Supply', job: '17 Birch Ct', status: 'Approved', items: [it('Synthetic underlayment (roll)', 30, 95), it('Coil nails (box)', 25, 48), it('Pipe boot 3"', 15, 14), it('Drip edge 10 ft', 90, 9.5)] },
+      { num: 92842, vendor: 'SRS', job: '44 Spruce Ln', status: 'Approved', items: [it('Ridge vent 4 ft', 40, 16), it('Starter strip (bundle)', 12, 58), it('Ice & water shield (roll)', 22, 118), it('Coil nails (box)', 1, 48)] },
+      { num: 92841, vendor: 'Beacon', job: '124 Elm St', status: 'Under Review', items: [it('Architectural shingles (bundle)', 126, 42.5), it('Synthetic underlayment (roll)', 5, 95), it('Drip edge 10 ft', 30, 9.5), it('Ridge cap (bundle)', 5, 61)] },
+      { num: 92838, vendor: 'Beacon', job: '882 Oak Dr', status: 'Delivered', items: [it('Architectural shingles (bundle)', 60, 42.5), it('Synthetic underlayment (roll)', 3, 95)] },
+      { num: 92836, vendor: 'SRS', job: '412 Maple Rd', status: 'Delivered', items: [it('Architectural shingles (bundle)', 90, 42.5), it('Ridge cap (bundle)', 6, 62)] }
+    ];
+  }
+  pkg(kind, sq) {
+    const it = (name, qty, price) => ({ name: name, qty: qty, price: price });
+    if (kind === 'under') return [it('Synthetic underlayment (roll)', Math.ceil(sq / 10), 95), it('Ice & water shield (roll)', Math.ceil(sq / 8), 118), it('Drip edge 10 ft', Math.ceil(sq * 0.7), 9.5)];
+    if (kind === 'acc') return [it('Coil nails (box)', Math.ceil(sq / 15), 48), it('Pipe boot 3"', 3, 14), it('Ridge vent 4 ft', Math.ceil(sq / 3), 16)];
+    return [it('Architectural shingles (bundle)', sq * 3, 42.5), it('Starter strip (bundle)', Math.ceil(sq / 10), 58), it('Ridge cap (bundle)', Math.ceil(sq / 5), 62)];
+  }
+  s() {
+    const st = this.state || {};
+    return {
+      pos: st.pos || this.basePos(), sel: st.sel === undefined ? 3 : st.sel, vendor: st.vendor || 'all', tab: st.tab || 'all', q: st.q || '',
+      modal: !!st.modal, fVendor: st.fVendor || 'Beacon', fJob: st.fJob || '124 Elm St', fPkg: st.fPkg || 'shingle', fSq: st.fSq || '30',
+      toast: st.toast || ''
+    };
+  }
+  fmt(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  total(items) { return items.reduce((a, i) => a + i.qty * i.price, 0); }
+  flash(patch, msg) {
+    patch.toast = msg;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+    this.setState(patch);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  renderVals() {
+    const s = this.s();
+    const fmt = (n) => this.fmt(n);
+    const L = this.logos();
+    const FLOW = ['Draft', 'Under Review', 'Approved', 'Ordered', 'Delivered'];
+    const NEXT = { 'Draft': 'Submit for approval', 'Under Review': 'Approve PO', 'Approved': 'Send order to vendor', 'Ordered': 'Mark delivered' };
+    const badgeOf = (st) => 'display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; ' + (st === 'Under Review' ? 'background: rgba(245,207,74,.14); color: #F5CF4A' : st === 'Approved' || st === 'Delivered' ? 'background: rgba(16,185,129,.14); color: #6EE7B7' : st === 'Ordered' ? 'background: rgba(96,165,250,.14); color: #93C5FD' : st === 'Rejected' ? 'background: rgba(240,82,82,.15); color: #FCA5A5' : 'background: rgba(148,163,184,.14); color: #CBD5E1');
+
+    const q = s.q.trim().toLowerCase();
+    const groupOf = (st) => (st === 'Draft' || st === 'Under Review' ? 'pending' : st === 'Delivered' ? 'delivered' : st === 'Rejected' ? 'rejected' : 'open');
+    const rows = s.pos.map((p, pi) => ({ p: p, pi: pi })).filter((x) => {
+      if (s.vendor !== 'all' && x.p.vendor !== s.vendor) return false;
+      if (s.tab !== 'all' && groupOf(x.p.status) !== s.tab) return false;
+      if (q && ('#' + x.p.num + ' ' + x.p.vendor + ' ' + x.p.job).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).map((x) => ({
+      num: x.p.num, vendor: x.p.vendor, job: x.p.job, status: x.p.status, badge: badgeOf(x.p.status),
+      mono: L[x.p.vendor][0], logoColor: L[x.p.vendor][1],
+      totalFmt: fmt(this.total(x.p.items)),
+      style: 'display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; border-top: 1px solid #16252F; color: inherit; text-align: left; ' + (x.pi === s.sel ? 'background: rgba(16,185,129,.06); box-shadow: inset -3px 0 0 #22C55E' : 'background: transparent'),
+      pick: () => this.setState({ sel: x.pi })
+    }));
+
+    const vendors = [['all', 'All vendors'], ['Beacon', 'Beacon'], ['SRS', 'SRS'], ['ABC Supply', 'ABC Supply']].map((v) => ({
+      label: v[1], on: s.vendor === v[0],
+      style: 'height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; ' + (s.vendor === v[0] ? 'border: 1px solid #1F5A4C; background: #123A33; color: #D5F5E8' : 'border: 1px solid #1F3340; background: transparent; color: #A3B1C4'),
+      pick: () => this.setState({ vendor: v[0] })
+    }));
+    const cnt = (g) => s.pos.filter((p) => g === 'all' || groupOf(p.status) === g).length;
+    const tabs = [['all', 'All'], ['pending', 'Needs action'], ['open', 'In progress'], ['delivered', 'Delivered']].map((t) => ({
+      label: t[1], count: String(cnt(t[0])), on: s.tab === t[0],
+      style: 'height: 34px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 600; ' + (s.tab === t[0] ? 'border: 1px solid #2A3D4B; background: #1A2A36; color: #FFFFFF' : 'border: 1px solid #1F3340; background: transparent; color: #A3B1C4'),
+      pick: () => this.setState({ tab: t[0] })
+    }));
+
+    const cur = s.pos[s.sel] || s.pos[0];
+    const ci = FLOW.indexOf(cur.status);
+    const d = {
+      num: cur.num, vendor: cur.vendor, job: cur.job, status: cur.status, badge: badgeOf(cur.status) + '; font-size: 12px; padding: 3px 10px',
+      mono: L[cur.vendor][0], logoColor: L[cur.vendor][1],
+      notRejected: cur.status !== 'Rejected',
+      steps: FLOW.map((name, i) => ({
+        name: name,
+        bar: 'flex: 1; height: 6px; border-radius: 6px; background: ' + (i <= ci ? '#22C55E' : 'rgba(148,163,184,.18)'),
+        label: 'flex: 1; min-width: 0; text-align: center; font-size: 11px; ' + (i === ci ? 'color: #FFFFFF; font-weight: 700' : 'color: #8696AA')
+      })),
+      items: cur.items.map((i) => ({ name: i.name, qty: i.qty, priceFmt: fmt(i.price), totalFmt: fmt(i.qty * i.price) })),
+      totalFmt: fmt(this.total(cur.items)),
+      isReview: cur.status === 'Under Review',
+      hasNext: !!NEXT[cur.status], nextLabel: NEXT[cur.status] || ''
+    };
+    const setCur = (patch) => s.pos.map((x, xi) => (xi === s.sel ? Object.assign({}, x, patch) : x));
+
+    const sq = Math.max(Number(s.fSq) || 1, 1);
+    const pItems = this.pkg(s.fPkg, sq);
+
+    return {
+      q: s.q, onSearch: (e) => this.setState({ q: e.target.value }),
+      chat: () => this.flash({}, 'No new messages'),
+      hasPending: s.pos.some((p) => p.status === 'Under Review'),
+      vendors: vendors, tabs: tabs, rows: rows, noRows: rows.length === 0, d: d,
+      advance: () => {
+        const nx = FLOW[ci + 1];
+        if (!nx) return;
+        this.flash({ pos: setCur({ status: nx }) }, 'PO #' + cur.num + ' → ' + nx + (nx === 'Approved' ? ' · synced to ' + cur.vendor : ''));
+      },
+      reject: () => this.flash({ pos: setCur({ status: 'Rejected' }) }, 'PO #' + cur.num + ' rejected'),
+      modal: s.modal,
+      openNew: () => this.setState({ modal: true }),
+      closeModal: () => this.setState({ modal: false }),
+      stop: (e) => e.stopPropagation(),
+      fVendor: s.fVendor, fJob: s.fJob, fPkg: s.fPkg, fSq: s.fSq,
+      onVendor: (e) => this.setState({ fVendor: e.target.value }),
+      onJob: (e) => this.setState({ fJob: e.target.value }),
+      onPkg: (e) => this.setState({ fPkg: e.target.value }),
+      onSq: (e) => this.setState({ fSq: e.target.value }),
+      previewItems: pItems.map((i) => ({ name: i.name, qty: i.qty, totalFmt: fmt(i.qty * i.price) })),
+      previewTotal: fmt(this.total(pItems)),
+      create: () => {
+        const num = s.pos.reduce((m, p) => Math.max(m, p.num), 0) + 1;
+        const np = { num: num, vendor: s.fVendor, job: s.fJob, status: 'Under Review', items: pItems };
+        this.flash({ pos: [np].concat(s.pos), sel: 0, modal: false, vendor: 'all', tab: 'all' }, 'PO #' + num + ' submitted to ' + s.fVendor + ' for approval');
+      },
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

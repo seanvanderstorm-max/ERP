@@ -1,0 +1,57 @@
+{
+  "verifiedAt": "2026-10-18T17:42:15.264Z",
+  "scope": "Provider comparison and local benchmark tooling only",
+  "developmentScopeImplemented": true,
+  "developmentScopeVerified": true,
+  "released": false,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "provisionalChoices": {
+    "address": "eagleview",
+    "blueprint": "hover"
+  },
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiTests": {
+    "passed": 116,
+    "failed": 0
+  },
+  "totalTests": 144,
+  "build": {
+    "passed": true,
+    "modules": 1612
+  },
+  "independentReview": {
+    "findings": 2,
+    "resolved": 2,
+    "remainingActionableFindings": 0,
+    "fixes": [
+      "Exact fixed-point boundary comparisons",
+      "Canonical reviewer/order identity validation"
+    ]
+  },
+  "previewChecks": {
+    "groups": 8,
+    "pageErrors": 0,
+    "adminLoginPassed": true,
+    "mobileOverflow": false,
+    "readyStatus": 200,
+    "recordsUnchanged": true,
+    "fixtureReset": false,
+    "accountingRetained": true
+  },
+  "publicFilesScanned": 40,
+  "providerApiCalls": 0,
+  "vendorOrders": 0,
+  "financialEffects": 0,
+  "researchSources": "Official public provider documentation; no authenticated provider operation",
+  "benchmarkEvidence": "phase3f-benchmark-selftest.json — synthetic method test, not real accuracy",
+  "deferred": [
+    "API/product entitlements and commercial/private-data acceptance",
+    "Concrete provider adapter qualification",
+    "Authorized independently reviewed real-source corpus and accuracy measurements"
+  ],
+  "nextDevelopmentSlice": "P4A controlled vendors and purchase-order preparation"
+}

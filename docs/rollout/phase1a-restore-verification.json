@@ -1,0 +1,23 @@
+{
+  "source": "roof_phase1a_test",
+  "target": "roof_phase1a_restore",
+  "manifestsMatch": true,
+  "manifestSha256": "203a6f79b10d765902e7276dc1a5aa6f5fa270c20318221e82e4fed18ec2ffa8",
+  "counts": {
+    "tenant": 1,
+    "legal_entity": 1,
+    "branch": 2,
+    "customer": 1,
+    "property": 1,
+    "job": 1,
+    "command_receipt": 3,
+    "audit_event": 4
+  },
+  "dumpSha256": "6081c681a4921d6facea84089282b6720ba375c2a6945e87bfabda5fe1119907",
+  "replayedCommandId": "82b9a3e4-a7e3-4fe0-a906-69d4c2d4bc90",
+  "auditCountAfterReplay": 4,
+  "runtimeRoleRestricted": true,
+  "elapsedMilliseconds": 1319,
+  "tool": "pg_dump (PostgreSQL) 18.6",
+  "externalEffects": 0
+}

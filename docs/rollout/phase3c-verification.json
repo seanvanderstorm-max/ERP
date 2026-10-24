@@ -1,0 +1,58 @@
+{
+  "verifiedAt": "2026-10-18T14:52:09.664Z",
+  "scope": "Synthetic declared roof geometry and slope-aware reviewed quantities",
+  "implemented": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiTests": {
+    "passed": 77,
+    "failed": 0
+  },
+  "totalTests": 105,
+  "browserChecks": {
+    "passed": 12,
+    "failed": 0,
+    "pageErrors": 0
+  },
+  "build": {
+    "passed": true,
+    "modules": 1609,
+    "declaredGeometrySketch": true
+  },
+  "independentReview": {
+    "completed": true,
+    "materialFindings": 0,
+    "minorFindings": 1,
+    "resolvedMinorFindings": 1,
+    "remainingMaterialFindings": 0,
+    "resolution": "Declared geometry wording applies before independent review"
+  },
+  "recovery": {
+    "coherentSnapshot": true,
+    "geometryCalculationsReproduced": true,
+    "geometryPackages": 1,
+    "estimateBindingsReproduced": true,
+    "boundEstimateLines": 2,
+    "reviewedSourceRetained": true,
+    "receiptReplayPassed": true
+  },
+  "preview": {
+    "recordsPreserved": true,
+    "fixtureReset": false,
+    "adminLoginPassed": true,
+    "roofGeometryEditorAvailable": true,
+    "sourceScanGate": true,
+    "priorWorkspacesRetained": true,
+    "accountingRetained": true,
+    "readyStatus": 200
+  },
+  "financialPostings": 0,
+  "externalProviderCalls": 0,
+  "automaticRoofExtraction": false,
+  "fieldVerificationClaimed": false,
+  "productionAcceptance": false,
+  "nextSlice": "P3D durable takeoff processing jobs and recovery"
+}

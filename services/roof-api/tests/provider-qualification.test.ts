@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {setupDatabase} from './helpers/database.js';
+import {takeoffFixture} from './helpers/takeoff-fixture.js';
+import {createApp} from '../src/http/app.js';
+import {providerQualification} from '../src/extraction/qualification.js';
+test('provider research is protected/read-only, labels provisional workflows and cannot configure a provider',async()=>{const db=await setupDatabase();let app;try{const f=await takeoffFixture(db);let ctx=f.ctx;app=createApp({pool:db.pool,authenticate:async()=>ctx});const r=await app.inject({url:'/v1/extraction/qualification'});assert.equal(r.statusCode,200,r.body);const data=r.json();assert.equal(data.providerQualified,false);assert.equal(data.realBenchmarkExecuted,false);assert.equal(data.adapterConfigured,false);assert.equal(data.recommendations.find((r:any)=>r.workflow==='address-measurement').providerId,'eagleview');assert.equal(data.recommendations.find((r:any)=>r.workflow==='blueprint-extraction').providerId,'hover');assert.equal(data.providers.length,5);assert.equal((await app.inject({method:'POST',url:'/v1/extraction/qualification',payload:{activate:true}})).statusCode,404);assert.equal((await app.inject({url:'/v1/extraction/contract'})).json().available,false);ctx={...f.ctx,grants:[]};assert.equal((await app.inject({url:'/v1/extraction/qualification'})).statusCode,403);assert.equal(providerQualification.activationEnabled,false);}finally{await app?.close();await db.close();}});

@@ -1,0 +1,79 @@
+{
+  "verifiedAt": "2026-10-17T15:24:48.034Z",
+  "slice": "P2B",
+  "implemented": true,
+  "syntheticDevelopmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "command": "npm test",
+    "passed": 28,
+    "failed": 0
+  },
+  "apiTests": {
+    "command": "npm test (services/roof-api)",
+    "passed": 26,
+    "failed": 0,
+    "database": "roof_phase2a_test",
+    "restoreDatabase": "roof_phase2a_restore"
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true,
+    "modules": 1600
+  },
+  "browser": {
+    "command": "ROOF_BROWSER_SYNTHETIC=roof_phase2b_synthetic; node --env-file=.local/development.env --env-file=.local/test.env tests/browser/verify-inspections.mjs",
+    "passed": 20,
+    "pageErrors": [],
+    "evidence": "phase2b-browser-verification.json"
+  },
+  "recovery": {
+    "coherentSnapshot": true,
+    "inspectionManifestMatches": true,
+    "inspectionHistory": 3,
+    "privateFileBytesMatch": true,
+    "restoredSessionsInvalidated": true,
+    "inspectionReceiptReplay": true,
+    "evidence": "phase2b-restore-verification.json"
+  },
+  "preview": {
+    "workspaceUrl": "http://127.0.0.1:8787/workspace",
+    "accountingUrl": "http://127.0.0.1:8787/demo",
+    "adminLoginPassed": true,
+    "inspectionsAvailable": true,
+    "accountingScreensRetained": true,
+    "existingRecordsUnchanged": true,
+    "readyStatus": 200,
+    "evidence": "phase2b-preview-preservation.json"
+  },
+  "publicBuildScan": {
+    "verifiedAt": "2026-10-17T15:24:04.041Z",
+    "passed": true,
+    "files": 34,
+    "privateFixtureOrCredentialMatches": 0
+  },
+  "independentReview": {
+    "reviewer": "phase2b_review",
+    "resolved": [
+      {
+        "severity": "P2",
+        "issue": "Committed upload confirmation was rejected after inspection closure",
+        "fix": "Current access and owner lock before receipt replay; editable-state check only for new writes",
+        "redGreenRegressionTest": true,
+        "reviewerConfirmed": true
+      }
+    ],
+    "unresolvedMaterialFindings": 0
+  },
+  "limits": [
+    "Synthetic development only; Phase 1/P2 production acceptance remains open",
+    "Actual identity/scanner, retention/storage operations and pilot business acceptance remain open",
+    "Estimating, proposals, signatures and accepted job conversion remain following increments"
+  ],
+  "externalEffects": {
+    "deployment": false,
+    "liveImport": false,
+    "providerSend": false,
+    "payment": false
+  }
+}

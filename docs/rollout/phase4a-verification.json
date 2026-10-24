@@ -1,0 +1,74 @@
+{
+  "verifiedAt": "2026-10-18T20:45:04.6363523Z",
+  "scope": "Phase 4A scoped vendors and versioned internal purchase preparation",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiRegression": {
+    "failed": 0,
+    "log": "services/roof-api/.local/phase4a-api-tests.log",
+    "passed": 124
+  },
+  "focusedPurchasing": {
+    "lastRun": "After strengthened malformed-input and injected history rollback assertions",
+    "failed": 0,
+    "passed": 8
+  },
+  "totalTests": 152,
+  "browser": {
+    "csrfDenied": true,
+    "pageErrors": 0,
+    "lostResponseReplay": true,
+    "mobileOverflow": false,
+    "workflowChecks": 8,
+    "independentReviewer": true
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true,
+    "uiModules": 1613
+  },
+  "recovery": {
+    "commandReplay": true,
+    "report": "phase4a-restore-verification.json",
+    "manifestMatch": true,
+    "coherentSnapshot": true,
+    "vendorRetained": true,
+    "preparedPurchaseRetained": true
+  },
+  "preview": {
+    "businessRecordsInserted": 0,
+    "purchasingAvailable": true,
+    "accountingRetained": true,
+    "url": "http://127.0.0.1:8787/workspace",
+    "readyStatus": 200,
+    "recordsUnchanged": true,
+    "adminLoginPassed": true
+  },
+  "publicBuild": {
+    "privateDataPublished": false,
+    "filesScanned": 41,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "fixes": [
+      "Inspection read permission parity",
+      "Preserve original preparer on unchanged saves"
+    ],
+    "resolved": 2,
+    "findings": 2,
+    "remaining": 0
+  },
+  "runtimeScopedTables": 50,
+  "externalSupplierCalls": 0,
+  "supplierOrdersIssued": 0,
+  "inventoryEffects": 0,
+  "financialEffects": 0,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "nextSlice": "P4B controlled purchase authorization and supplier issuance foundation"
+}

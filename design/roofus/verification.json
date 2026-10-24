@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-16",
+  "scope": "Local synthetic UI preview",
+  "reference_files_verified": 10,
+  "boards": 9,
+  "build": "passed",
+  "ledger_tests": {
+    "passed": 22,
+    "failed": 0
+  },
+  "browser": {
+    "geometry": {
+      "brandCenter": 720,
+      "viewportCenter": 720,
+      "searchRight": 1416,
+      "navigationSide": "right",
+      "overflow": false
+    },
+    "screens": [
+      {
+        "page": "Jobs",
+        "heading": "Jobs",
+        "overflow": false
+      },
+      {
+        "page": "Estimating",
+        "heading": "Estimating",
+        "overflow": false
+      },
+      {
+        "page": "Financials",
+        "heading": "Financials",
+        "overflow": false
+      },
+      {
+        "page": "Invoices",
+        "heading": "Invoices",
+        "overflow": false
+      },
+      {
+        "page": "Purchase orders",
+        "heading": "Purchase orders",
+        "overflow": false
+      },
+      {
+        "page": "QuickBooks",
+        "heading": "QuickBooks",
+        "overflow": false
+      },
+      {
+        "page": "Beacon",
+        "heading": "Beacon",
+        "overflow": false
+      },
+      {
+        "page": "Settings",
+        "heading": "Settings",
+        "overflow": false
+      }
+    ],
+    "searchWorks": true,
+    "drillDown": "Parker residence",
+    "mobile": {
+      "overflow": false,
+      "brand": {
+        "x": 138.078125,
+        "y": 17.5,
+        "width": 113.828125,
+        "height": 32
+      },
+      "navigationCloses": true,
+      "searchWorks": true
+    },
+    "errors": [],
+    "finalKeyboardChecks": {
+      "moreCollapses": true,
+      "hiddenDrawerInert": true,
+      "trapForward": true,
+      "trapBackward": true,
+      "escapeRestoresFocus": true,
+      "slashFocus": true,
+      "modalKeepsFocus": true
+    },
+    "mobilePages": [
+      {
+        "page": "Jobs",
+        "overflow": false
+      },
+      {
+        "page": "Estimating",
+        "overflow": false
+      },
+      {
+        "page": "Financials",
+        "overflow": false
+      },
+      {
+        "page": "Invoices",
+        "overflow": false
+      },
+      {
+        "page": "Purchase orders",
+        "overflow": false
+      },
+      {
+        "page": "QuickBooks",
+        "overflow": false
+      },
+      {
+        "page": "Beacon",
+        "overflow": false
+      },
+      {
+        "page": "Settings",
+        "overflow": false
+      }
+    ],
+    "finalPageErrors": []
+  },
+  "independent_review": "Completed; modal shortcut finding corrected and browser-verified",
+  "deployment": false,
+  "live_provider_connections": false,
+  "dependency_audit": "Install reported dependency vulnerabilities; not triaged in this visual change."
+}

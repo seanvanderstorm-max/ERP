@@ -1,0 +1,12 @@
+import {readFile,realpath,stat,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+import {validateBenchmarkManifest,evaluateBenchmark,type BenchmarkCase} from '../src/extraction/benchmark.js';
+const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
+export async function evaluateBenchmarkFiles(manifestFile:string){const file=await realpath(manifestFile),root=path.dirname(file);async function bytes(relative:string,limit:number){if(path.isAbsolute(relative))throw Error('Benchmark files must be relative to the manifest folder');const target=await realpath(path.resolve(root,relative)),r=path.relative(root,target);if(r==='..'||r.startsWith('..'+path.sep)||path.isAbsolute(r))throw Error('Benchmark evidence path escapes its folder');const meta=await stat(target);if(!meta.isFile()||meta.size<1||meta.size>limit)throw Error('Benchmark file size/type outside supported bounds');const data=await readFile(target);if(data.length>limit)throw Error('Benchmark file grew beyond supported bounds');return data;}
+ const manifestBytes=await bytes(path.basename(file),2*1024*1024),m=validateBenchmarkManifest(JSON.parse(manifestBytes.toString('utf8'))),bundles:BenchmarkCase[]=[];
+ for(const spec of m.cases){const source=await bytes(spec.sourceFile,20*1024*1024),truth=await bytes(spec.truthFile,256*1024),raw=await bytes(spec.providerArtifactFile,20*1024*1024),observation=await bytes(spec.observationFile,256*1024);bundles.push({spec,truth:JSON.parse(truth.toString('utf8')),observation:JSON.parse(observation.toString('utf8')),hashes:{source:sha(source),truth:sha(truth),raw:sha(raw),observation:sha(observation)}});}
+ return {...evaluateBenchmark(m,bundles),inputFileSha256:sha(manifestBytes)};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){try{const [, ,file,out]=process.argv;if(!file||!out)throw Error('Supply a benchmark manifest and a new output JSON path');const report=await evaluateBenchmarkFiles(file);await writeFile(out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({cases:report.totalCases,numericalAcceptance:report.numericalAcceptance,synthetic:report.synthetic,providerQualified:false,reportSha256:report.reportSha256}));if(!report.numericalAcceptance)process.exitCode=2;}catch{console.error('Benchmark rejected: check the manifest, independent reviews, evidence bindings and paths. No provider was called or qualified.');process.exitCode=1;}}

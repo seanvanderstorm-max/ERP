@@ -1,0 +1,64 @@
+{
+  "verifiedAt": "2026-10-18T15:33:17.135Z",
+  "scope": "Synthetic durable takeoff processing jobs and recovery",
+  "implemented": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiTests": {
+    "passed": 90,
+    "failed": 0
+  },
+  "totalTests": 118,
+  "browserChecks": {
+    "passed": 14,
+    "failed": 0,
+    "pageErrors": 0
+  },
+  "build": {
+    "passed": true,
+    "modules": 1610
+  },
+  "independentReview": {
+    "completed": true,
+    "materialFindings": 2,
+    "otherFindings": 2,
+    "resolved": 4,
+    "remainingMaterialFindings": 0,
+    "resolution": "Lease clock rechecked after blocking source locks; worker/requestor membership share locks retained through publication; task-history responses guarded by selection generation; canonical UUIDs used in command receipt hashes",
+    "remainingActionableFindings": 0
+  },
+  "recovery": {
+    "coherentSnapshot": true,
+    "processingMatch": true,
+    "processingTasks": 2,
+    "processingEvents": 5,
+    "restoredLeasesFenced": 1,
+    "preRestoreLeaseRejected": true,
+    "freshAttemptSucceeded": true,
+    "priorManifestsPreserved": true
+  },
+  "preview": {
+    "recordsPreserved": true,
+    "fixtureReset": false,
+    "adminLoginPassed": true,
+    "explicitScopedWorker": true,
+    "readyStatus": 200,
+    "sourceScanGate": true,
+    "priorWorkspacesRetained": true,
+    "accountingRetained": true
+  },
+  "financialPostings": 0,
+  "externalProviderCalls": 0,
+  "automaticRoofExtraction": false,
+  "fieldVerificationClaimed": false,
+  "productionAcceptance": false,
+  "nextSlice": "P3E controlled extraction adapter contract and accuracy fixtures",
+  "finalFocusedRegression": {
+    "passed": 14,
+    "failed": 0,
+    "scope": "Canonical uppercase-to-lowercase UUID replay plus all durable worker and coherent restore checks"
+  }
+}

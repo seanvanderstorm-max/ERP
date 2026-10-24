@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoofLedger — Estimating</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#08111A}
+*{box-sizing:border-box}
+a{color:#60A5FA;text-decoration:none}a:hover{color:#93C5FD}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icf{fill:currentColor;stroke:none;flex:none}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.btn-p{transition:filter .15s ease,transform .1s ease}.btn-p:hover{filter:brightness(1.1)}.btn-p:active{transform:scale(.97)}
+.ghost{transition:background .15s ease,color .15s ease}.ghost:hover{background:rgba(148,163,184,.1);color:#FFFFFF}
+.nav-i{transition:background .15s ease,color .15s ease}.nav-i:hover{background:rgba(148,163,184,.08);color:#FFFFFF}
+.row-h{transition:background .15s ease}.row-h:hover{background:rgba(148,163,184,.05)}
+input[type=range]{accent-color:#22C55E}
+.pop{animation:pop .25s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important} }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; color: #E6EDF5; font-family: 'Manrope', system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: radial-gradient(900px 500px at 20% 0%, rgba(16,185,129,.10), transparent 60%), #08111A; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+
+  <main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 18px; border-bottom: 1px solid #1B2C38">
+      <div style="display: flex; align-items: center; gap: 8px; margin-right: auto">
+        <a class="ghost" href="Settings.dc.html" aria-label="Account settings" style="width: 36px; height: 36px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+        <div style="text-align: right; line-height: 1.2"><div style="font-weight: 600; font-size: 15px; color: #FFFFFF">Austin G.</div><div style="font-size: 12px; color: #94A3B8">Admin</div></div>
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #2C4A5A, #1A2E3A); border: 2px solid #2B4252; color: #CDE7F0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-left: 4px">AG</span>
+        <a class="ghost" href="PurchaseOrders.dc.html" aria-label="Notifications" style="position: relative; width: 40px; height: 40px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center; margin-left: 6px"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span style="position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span></a>
+        <button class="ghost" type="button" aria-label="Messages" onClick="{{chat}}" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></button>
+      </div>
+      <label style="flex: 0 1 380px; min-width: 220px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 14px; border: 1px solid #1F3340; border-radius: 9px; background: rgba(15,27,36,.8); color: #94A3B8">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search estimates</span>
+        <input type="search" placeholder="Search estimates..." value="{{q}}" onChange="{{onSearch}}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #E6EDF5; font-size: 14px; text-align: right">
+        <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+      </label>
+    </div>
+
+    <div style="padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <button class="btn-p" type="button" onClick="{{newEstimate}}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid #2BC48A; border-radius: 7px; background: #15A872; color: #FFFFFF; font-weight: 600; font-size: 14px"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New Estimate</button>
+        <h1 style="margin: 0 0 0 auto; font-size: 24px; font-weight: 700; color: #FFFFFF">Estimating</h1>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+        <!-- builder -->
+        <section style="flex: 3 1 560px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px">
+            <span style="{{e.badge}}">{{e.status}}</span>
+            <div style="margin-left: auto; text-align: right; flex: 1 1 260px">
+              <div class="num" style="font-size: 12px; color: #94A3B8">Estimate E-{{e.id}}</div>
+              <input type="text" aria-label="Property address" value="{{e.addr}}" onChange="{{onAddr}}" style="width: 100%; border: 0; border-bottom: 1px dashed #2A3D4B; background: transparent; color: #FFFFFF; font-size: 20px; font-weight: 800; text-align: right; padding: 2px 0">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+            <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #94A3B8; text-align: right">Client
+              <input type="text" value="{{e.client}}" onChange="{{onClient}}" placeholder="Client name" style="height: 40px; padding: 0 10px; border-radius: 7px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px; text-align: right">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #94A3B8; text-align: right">Roof size (squares)
+              <input type="number" min="1" value="{{e.sq}}" onChange="{{onSq}}" style="height: 40px; padding: 0 10px; border-radius: 7px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px; text-align: right">
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #94A3B8; text-align: right">Pitch
+              <select value="{{e.pitch}}" onChange="{{onPitch}}" style="height: 40px; padding: 0 8px; border-radius: 7px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+                <option value="low">Walkable (≤ 6/12)</option>
+                <option value="steep">Steep (7–9/12) · labor ×1.2</option>
+                <option value="vsteep">Very steep (10+/12) · labor ×1.45</option>
+              </select>
+            </label>
+          </div>
+          <div style="display: flex; justify-content: flex-end">
+            <button class="ghost" type="button" onClick="{{recalc}}" style="height: 34px; padding: 0 12px; border: 1px solid #1F3340; border-radius: 7px; background: transparent; color: #CBD5E1; font-size: 13px; font-weight: 600">Recalculate quantities from roof size</button>
+          </div>
+
+          <div style="overflow-x: auto; border: 1px solid #1B2C38; border-radius: 6px">
+            <table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px">
+              <thead>
+                <tr style="color: #94A3B8; font-size: 12px; text-align: right">
+                  <th style="padding: 10px 12px; font-weight: 600">Line total</th>
+                  <th style="padding: 10px 12px; font-weight: 600">Unit cost</th>
+                  <th style="padding: 10px 12px; font-weight: 600">Qty</th>
+                  <th style="padding: 10px 12px; font-weight: 600">Item</th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{e.lines}}" as="l" hint-placeholder-count="8">
+                  <tr class="row-h" style="border-top: 1px solid #1B2C38">
+                    <td class="num" style="padding: 8px 12px; text-align: right; color: #FFFFFF; font-weight: 600">{{l.totalFmt}}</td>
+                    <td class="num" style="padding: 8px 12px; text-align: right; color: #CBD5E1">{{l.costFmt}}</td>
+                    <td style="padding: 8px 12px; text-align: right">
+                      <input type="number" min="0" aria-label="{{l.qtyLabel}}" value="{{l.qty}}" onChange="{{l.onQty}}" style="width: 76px; height: 34px; padding: 0 8px; border-radius: 6px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px; text-align: right">
+                    </td>
+                    <td style="padding: 8px 12px; text-align: right">
+                      <div style="color: #E6EDF5">{{l.name}}</div>
+                      <div style="font-size: 12px; color: #8696AA">per {{l.unit}}{{l.laborNote}}</div>
+                    </td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #CBD5E1; text-align: right">Markup: <span class="num" style="color: #FFFFFF; font-weight: 700">{{e.markup}}%</span>
+            <input type="range" min="10" max="120" step="1" value="{{e.markup}}" onChange="{{onMarkup}}" style="width: 100%">
+          </label>
+        </section>
+
+        <!-- right column: totals + list -->
+        <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <section style="border: 1px solid #1F3A3A; border-radius: 6px; background: linear-gradient(170deg, #12322E 0%, #0E2226 55%, #0D1B23 100%); padding: 16px; text-align: right; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span class="num">{{e.costFmt}}</span><span style="color: #CBD5E1">Job cost</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px"><span class="num">{{e.markupFmt}}</span><span style="color: #CBD5E1">Markup</span></div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 1px solid #1F3A3A"><span class="num" style="font-size: 26px; font-weight: 800; color: #FFFFFF">{{e.priceFmt}}</span><span style="color: #E6EDF5; font-weight: 600">Price to client</span></div>
+            <div style="font-size: 13px; color: #34D399">{{e.marginFmt}} gross margin · {{e.perSq}} per square</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding-top: 6px">
+              <sc-if value="{{e.isDraft}}" hint-placeholder-val="{{ true }}">
+                <button class="btn-p" type="button" onClick="{{send}}" style="height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: #1E7BE0; color: #FFFFFF; font-weight: 700; font-size: 13px">Send to client</button>
+              </sc-if>
+              <sc-if value="{{e.isSent}}" hint-placeholder-val="{{ false }}">
+                <button class="btn-p" type="button" onClick="{{accept}}" style="height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: #15A872; color: #FFFFFF; font-weight: 700; font-size: 13px">Mark accepted</button>
+              </sc-if>
+              <sc-if value="{{e.isAccepted}}" hint-placeholder-val="{{ false }}">
+                <button class="btn-p" type="button" onClick="{{convert}}" style="height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: #15A872; color: #FFFFFF; font-weight: 700; font-size: 13px">Convert to job</button>
+              </sc-if>
+              <sc-if value="{{e.isConverted}}" hint-placeholder-val="{{ false }}">
+                <a href="Jobs.dc.html" style="display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid #1F5A4C; border-radius: 7px; color: #6EE7B7; font-weight: 700; font-size: 13px">Open in Jobs →</a>
+              </sc-if>
+              <button class="ghost" type="button" onClick="{{save}}" style="height: 38px; padding: 0 14px; border: 1px solid #2A3D4B; border-radius: 7px; background: transparent; color: #E6EDF5; font-weight: 600; font-size: 13px">Save</button>
+            </div>
+          </section>
+
+          <section style="border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); overflow: hidden">
+            <div style="padding: 12px 14px 8px; text-align: right; font-weight: 700; color: #FFFFFF; font-size: 14px">All estimates</div>
+            <sc-for list="{{list}}" as="x" hint-placeholder-count="3">
+              <button class="row-h" type="button" onClick="{{x.pick}}" style="{{x.style}}">
+                <span style="{{x.badge}}">{{x.status}}</span>
+                <span style="flex: 1; min-width: 0; text-align: right">
+                  <span style="display: block; color: #FFFFFF; font-weight: 600; font-size: 14px">{{x.addr}}</span>
+                  <span class="num" style="display: block; font-size: 12px; color: #94A3B8">E-{{x.id}} · {{x.priceFmt}}</span>
+                </span>
+              </button>
+            </sc-for>
+            <sc-if value="{{noList}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px; text-align: right; font-size: 13px; color: #94A3B8">No estimates match.</div></sc-if>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <nav aria-label="Main" style="flex: 1 1 230px; max-width: 100%; border-left: 1px solid #1B2C38; background: rgba(9,18,25,.92); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 8px 18px; color: #FFFFFF">
+      <span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em">RoofLedger</span>
+      <svg class="ic" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" style="color: #2DD4A4; stroke-width: 2.2"><path d="M2 14 15 3l8 7"></path><path d="M6 11v16h7"></path><path d="M17 27V19M22 27V14M27 27V9M32 27V5"></path><path d="M25 8l7-5"></path></svg>
+    </a>
+    <a class="nav-i" href="Main.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Dashboard<svg class="icf" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"></path></svg></a>
+    <a class="nav-i" href="Jobs.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Jobs<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"></path></svg></a>
+    <a class="nav-i" href="Estimating.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #FFFFFF; background: linear-gradient(90deg, #1A2A36, #22333F); box-shadow: inset 0 0 0 1px #2A3D4B"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Estimating</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l5-4 5 4v10zM14 20V4h6v16zM8 20v-4h2v4"></path></svg></a>
+    <a class="nav-i" href="Financials.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Financials</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M15 9.5c0-1.2-1.3-2-3-2s-3 .8-3 2 1.3 1.7 3 2 3 .9 3 2.2-1.3 2-3 2-3-.8-3-2M12 6v1.5M12 16.5V18"></path></svg></a>
+    <a class="nav-i" href="Invoices.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Invoices<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg></a>
+    <a class="nav-i" href="PurchaseOrders.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Purchase Orders<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H7M10 20h.01M17 20h.01"></path></svg></a>
+    <div style="height: 1px; background: #1B2C38; margin: 10px 6px"></div>
+    <div style="text-align: center; font-size: 14px; color: #8696AA; padding: 2px 0 6px">Integrations</div>
+    <a class="nav-i" href="QuickBooks.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">QuickBooks<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #2CA01C; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">qb</span></a>
+    <a class="nav-i" href="Beacon.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Beacon<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #1E5BB8; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"></path></svg></span></a>
+    <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid #1B2C38">
+      <a class="nav-i" href="Settings.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 44px; padding: 0 14px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Settings<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg></a>
+    </div>
+  </nav>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 10px; border: 1px solid #1F4D3E; background: #0F1F1A; color: #D1FAE5; font-size: 14px; font-weight: 600">
+      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M5 12l5 5L20 7"></path></svg>{{toast}}
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  genLines(sq) {
+    return [
+      { name: 'Architectural shingles', unit: 'sq', qty: Math.ceil(sq * 1.1), cost: 128 },
+      { name: 'Synthetic underlayment', unit: 'roll', qty: Math.ceil(sq / 10), cost: 95 },
+      { name: 'Ice & water shield', unit: 'roll', qty: Math.ceil(sq / 8), cost: 118 },
+      { name: 'Drip edge (10 ft)', unit: 'piece', qty: Math.ceil(sq * 0.7), cost: 9.5 },
+      { name: 'Ridge cap', unit: 'bundle', qty: Math.ceil(sq / 5), cost: 62 },
+      { name: 'Tear-off & disposal', unit: 'sq', qty: sq, cost: 65, labor: true },
+      { name: 'Installation labor', unit: 'sq', qty: sq, cost: 95, labor: true },
+      { name: 'Dumpster rental', unit: 'each', qty: 1, cost: 450 }
+    ];
+  }
+  baseEst() {
+    return [
+      { id: 311, addr: '58 Willow Ave', client: 'Ramirez', sq: 26, pitch: 'low', markup: 65, status: 'Accepted', lines: this.genLines(26) },
+      { id: 310, addr: '2201 Ridge Rd', client: 'Coleman', sq: 34, pitch: 'steep', markup: 60, status: 'Sent', lines: this.genLines(34) },
+      { id: 309, addr: '7 Aspen Ct', client: 'Whitfield', sq: 18, pitch: 'vsteep', markup: 70, status: 'Draft', lines: this.genLines(18) }
+    ];
+  }
+  s() {
+    const st = this.state || {};
+    return { est: st.est || this.baseEst(), sel: st.sel === undefined ? 2 : st.sel, q: st.q || '', toast: st.toast || '' };
+  }
+  fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  fmt2(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  mult(p) { return p === 'vsteep' ? 1.45 : p === 'steep' ? 1.2 : 1; }
+  totals(e) {
+    const m = this.mult(e.pitch);
+    const cost = e.lines.reduce((a, l) => a + (Number(l.qty) || 0) * l.cost * (l.labor ? m : 1), 0);
+    const price = cost * (1 + e.markup / 100);
+    return { cost: cost, price: price };
+  }
+  flash(patch, msg) {
+    patch.toast = msg;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+    this.setState(patch);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  renderVals() {
+    const s = this.s();
+    const fmt = (n) => this.fmt(n);
+    const cur = s.est[s.sel] || s.est[0];
+    const upd = (patch) => s.est.map((x, xi) => (xi === s.sel ? Object.assign({}, x, patch) : x));
+    const badgeFor = (st) => 'display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; ' + (st === 'Accepted' ? 'background: rgba(16,185,129,.14); color: #6EE7B7' : st === 'Sent' ? 'background: rgba(96,165,250,.14); color: #93C5FD' : st === 'Converted' ? 'background: rgba(148,163,184,.14); color: #CBD5E1' : 'background: rgba(245,207,74,.14); color: #F5CF4A');
+    const m = this.mult(cur.pitch);
+    const t = this.totals(cur);
+
+    const lines = cur.lines.map((l, li) => ({
+      name: l.name, unit: l.unit, qty: l.qty,
+      qtyLabel: l.name + ' quantity',
+      laborNote: l.labor && m !== 1 ? ' · pitch ×' + m : '',
+      costFmt: this.fmt2(l.cost),
+      totalFmt: fmt((Number(l.qty) || 0) * l.cost * (l.labor ? m : 1)),
+      onQty: (ev) => {
+        const v = ev.target.value;
+        const nl = cur.lines.map((x, xi) => (xi === li ? Object.assign({}, x, { qty: v }) : x));
+        this.setState({ est: upd({ lines: nl }) });
+      }
+    }));
+
+    const e = {
+      id: cur.id, addr: cur.addr, client: cur.client, sq: cur.sq, pitch: cur.pitch, markup: cur.markup,
+      status: cur.status, badge: badgeFor(cur.status), lines: lines,
+      costFmt: fmt(t.cost), markupFmt: fmt(t.price - t.cost), priceFmt: fmt(t.price),
+      marginFmt: t.price ? (((t.price - t.cost) / t.price) * 100).toFixed(1) + '%' : '0%',
+      perSq: cur.sq ? fmt(t.price / cur.sq) : '—',
+      isDraft: cur.status === 'Draft', isSent: cur.status === 'Sent', isAccepted: cur.status === 'Accepted', isConverted: cur.status === 'Converted'
+    };
+
+    const q = s.q.trim().toLowerCase();
+    const list = s.est.map((x, xi) => ({ x: x, xi: xi })).filter((o) => !q || (o.x.addr + ' ' + o.x.client + ' E-' + o.x.id).toLowerCase().indexOf(q) >= 0).map((o) => ({
+      id: o.x.id, addr: o.x.addr, status: o.x.status, badge: badgeFor(o.x.status),
+      priceFmt: fmt(this.totals(o.x).price),
+      style: 'display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border: 0; border-top: 1px solid #16252F; color: inherit; ' + (o.xi === s.sel ? 'background: rgba(16,185,129,.06); box-shadow: inset -3px 0 0 #22C55E' : 'background: transparent'),
+      pick: () => this.setState({ sel: o.xi })
+    }));
+
+    return {
+      q: s.q, onSearch: (ev) => this.setState({ q: ev.target.value }),
+      chat: () => this.flash({}, 'No new messages'),
+      e: e, list: list, noList: list.length === 0,
+      onAddr: (ev) => this.setState({ est: upd({ addr: ev.target.value }) }),
+      onClient: (ev) => this.setState({ est: upd({ client: ev.target.value }) }),
+      onSq: (ev) => this.setState({ est: upd({ sq: Number(ev.target.value) || 0 }) }),
+      onPitch: (ev) => this.setState({ est: upd({ pitch: ev.target.value }) }),
+      onMarkup: (ev) => this.setState({ est: upd({ markup: Number(ev.target.value) }) }),
+      recalc: () => this.flash({ est: upd({ lines: this.genLines(Math.max(cur.sq, 1)) }) }, 'Quantities rebuilt for ' + cur.sq + ' squares'),
+      newEstimate: () => {
+        const id = s.est.reduce((mx, x) => Math.max(mx, x.id), 0) + 1;
+        const ne = { id: id, addr: 'New property', client: '', sq: 25, pitch: 'low', markup: 60, status: 'Draft', lines: this.genLines(25) };
+        this.flash({ est: [ne].concat(s.est), sel: 0, q: '' }, 'Estimate E-' + id + ' started');
+      },
+      save: () => this.flash({}, 'E-' + cur.id + ' saved'),
+      send: () => this.flash({ est: upd({ status: 'Sent' }) }, 'E-' + cur.id + ' sent to ' + (cur.client || 'client')),
+      accept: () => this.flash({ est: upd({ status: 'Accepted' }) }, 'E-' + cur.id + ' accepted — ready to convert'),
+      convert: () => this.flash({ est: upd({ status: 'Converted' }) }, cur.addr + ' converted to a job at ' + fmt(t.price)),
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

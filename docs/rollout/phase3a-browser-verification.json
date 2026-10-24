@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "protected takeoff workspace starts empty with canonical jobs and private source eligibility",
+    "lost intake response retries once with original source, assumptions and idempotency key",
+    "bounded calculation produces 1000 sqft base/1100 sqft with waste and blocks preparer self-review",
+    "independent exact-result review replays safely and downloads a provenance-rich estimating handoff",
+    "restart retains reviewed quantities and immutable history; mobile layout has no horizontal overflow",
+    "new source version blocks reviewed handoff and requires explicit revision",
+    "explicit source/scale revision recalculates area with squared scale and preserves historical 1000 sqft result",
+    "quarantine creates a retained failure without quantities, downloads or review",
+    "takeoff search operates on retained package titles, files and states",
+    "revoked takeoff mutation grants remove controls while preserving authorized reading",
+    "branch reassignment clears source/quantity data and denies direct history without browser persistence",
+    "session expiry clears private takeoffs",
+    "accounting Financials remain available"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "verifiedAt": "2026-10-18T13:57:32.062Z"
+}

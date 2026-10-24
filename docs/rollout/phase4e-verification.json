@@ -1,0 +1,103 @@
+{
+  "verifiedAt": "2026-10-18T22:24:03.803Z",
+  "scope": "Phase 4E production readiness and crew scheduling",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiRegression": {
+    "log": "services/roof-api/.local/phase4e-api-tests.log",
+    "passed": 189,
+    "failed": 0
+  },
+  "focusedProduction": {
+    "passed": 17,
+    "failed": 0,
+    "includes": [
+      "Explicit evidenced readiness with current override authority",
+      "Independent exact-hash approval and current branch scope",
+      "Real parallel PostgreSQL capacity approvals",
+      "Pending revisions preserve old effective crew reservations",
+      "Independent cancellation including archived jobs",
+      "Approved reassignment atomically replaces old crew",
+      "Crew capacity/skill/availability changes respect all effective plans",
+      "Usable physical material versus damaged/rejected observations",
+      "Private proof freshness, live grant revocation and no-op attribution",
+      "Atomic history rollback and missing effective history failure",
+      "Actual coherent dump/restore with pending schedule revision and exact replay"
+    ]
+  },
+  "totalTests": 217,
+  "browser": {
+    "workflowChecks": 8,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "explicitTexasLocalTimeConversion": true,
+    "underlyingReadinessEvidenceVisible": true,
+    "jobResetPassed": true,
+    "removedPackageSkillsPassed": true,
+    "materialPlaceholderPassed": true,
+    "pendingRevisionPreservesBooking": true,
+    "onlyReviewedCancellationReleasesCapacity": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "uiModules": 1617,
+    "apiPassed": true,
+    "uiPassed": true
+  },
+  "recovery": {
+    "productionMatch": true,
+    "productionRecords": 2,
+    "productionVersions": 6,
+    "coherentSnapshot": true,
+    "pendingRevisionOriginalReservationRetained": true,
+    "originalCommandReplay": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "94448865353a4056c385fdf8e7854b878ab0cd49dec4869f1789de86178dde60",
+    "businessRecordsInserted": 0,
+    "productionRecords": 0,
+    "noSyntheticCrewsOrPlansInserted": true,
+    "supplierAdapterConfigured": false,
+    "spendingLimitsConfigured": false
+  },
+  "publicBuild": {
+    "filesScanned": 45,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "findings": 5,
+    "resolved": 5,
+    "remaining": 0,
+    "scope": "Read-only production capacity/permission/recovery and UI evidence/form reset review; fixes rechecked"
+  },
+  "runtimeScopedTables": 64,
+  "crewNotifications": 0,
+  "actualFieldDispatches": 0,
+  "inventoryAllocationEffects": 0,
+  "payrollEffects": 0,
+  "jobActualCostEffects": 0,
+  "financialEffects": 0,
+  "liveSupplierCalls": 0,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "remaining": [
+    "Actual field execution and daily production records",
+    "Live company authority, identity/scanner and full pilot acceptance",
+    "Actual stock/warehouse/cost, compensation and financial integrations",
+    "Deferred provider/real-source qualification"
+  ],
+  "nextSlice": "P4F field execution and daily production records"
+}

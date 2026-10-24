@@ -1,0 +1,54 @@
+{
+  "verifiedAt": "2026-10-17T17:38:16.360Z",
+  "scope": "Synthetic accepted-contract/job-conversion foundation only; legalAccepted false",
+  "implemented": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiTests": {
+    "passed": 53,
+    "failed": 0
+  },
+  "totalTests": 81,
+  "browserChecks": {
+    "passed": 14,
+    "failed": 0,
+    "pageErrors": 0
+  },
+  "build": {
+    "passed": true,
+    "modules": 1606,
+    "splitContractWorkspace": true
+  },
+  "independentReview": {
+    "completed": true,
+    "findings": 1,
+    "resolved": 1,
+    "remainingMaterialFindings": 0
+  },
+  "recovery": {
+    "coherentSnapshot": true,
+    "contractsMatch": true,
+    "contracts": 1,
+    "contractVersions": 3,
+    "jobConversions": 1,
+    "handoffsReproduced": true,
+    "conversionReplayWithoutDuplicateJob": true
+  },
+  "preview": {
+    "recordsPreserved": true,
+    "fixtureReset": false,
+    "adminLoginPassed": true,
+    "existingJobsRetained": true,
+    "accountingRetained": true,
+    "contractsAvailable": true,
+    "conversion": "synthetic config and marker gated"
+  },
+  "financialPostings": 0,
+  "externalProviderCalls": 0,
+  "legalAcceptanceClaimed": false,
+  "productionAcceptance": false,
+  "nextSlice": "P3A takeoff intake and reviewed measurement foundation"
+}

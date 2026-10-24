@@ -1,0 +1,11 @@
+# Phase 5D implementation contract
+
+Deliver customer billing preparation under US/Texas synthetic pilot controls. QuickBooks remains authoritative. No automatic invoice delivery, AR/shadow posting, cash receipt, application, tax filing or connector write.
+
+Add independently reviewed billing policies, contract billing authorities with explicitly evidenced approved milestone amounts, partial invoices and linked credit memos. Require exact current converted synthetic contract/history/conversion evidence, current active customer and private proof. Do not infer billability from production closeout or internal budget changes. Cap each milestone and total against actual frozen contract line net/tax amounts, then cap invoice allocations against independently approved progress. No unsupported commercial change capacity is invented; change treatment must be explicitly none initially.
+
+Policies declare accepted profile/chart/open period, earned-progress recognition, independently declared sales-tax treatment, AR asset control, non-control income and (for taxable amounts) tax liability control. Supplier expense-tax policy is never reused. Deposits and retention must be explicitly none; unconfigured or unsupported treatments block approval. All taxes are declared source amounts; no rate or legal exemption is inferred.
+
+Use exact integer cents and compact immutable references. Separate base/tax capacity. Accepted claims survive pending corrections, cannot be removed/reduced and serialize across competing acceptance. Credits reference actual accepted invoice lines and cannot over-credit base/tax; credits do not automatically reopen billing capacity, settle an invoice or apply cash. Accepted invoices may append later approved progress through independent review.
+
+Protected versioned records, live entity/branch authority, independent exact-hash review, CSRF, If-Match, idempotency, atomic immutable history, current-proof exports and coherent restore/replay must be verified. Preserve all preview records and accounting, insert no preview fixtures, and leave Phase5C shadow journals unchanged. Verify focused integration/concurrency/recovery, complete regression, browser/mobile/uncertain-save workflows and public/private boundaries. Production remains unreleased. AR-to-shadow posting requires a later separately accepted source contract.

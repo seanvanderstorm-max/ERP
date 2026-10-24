@@ -1,0 +1,11 @@
+# Phase 5C — shadow ledger and controlled journal posting
+
+Implemented in local synthetic development; see [execution and verification](PHASE-5C-EXECUTION-LEDGER.md). Preserve QuickBooks as the authoritative books. Build an explicitly separate local shadow-ledger foundation for development and controlled comparison; it must not claim production book authority or write to QuickBooks.
+
+Create versioned ledger-purpose/posting policies with independent controller authority, exact chart/period lineage and private evidence. Permit only explicitly configured synthetic shadow posting from current accepted bill/credit preparations. Freeze exact debit/credit lines, accounting dates, source hashes and dimensions, and prevent duplicate source posting across command keys or concurrent attempts. No automatic posting follows supplier preparation approval.
+
+Retain append-only balanced journals and durable source-to-journal receipts. Correct posted shadow entries by controlled linked reversal/replacement, never editing historical lines. Gate admission with current open-period policy and entity/branch authority. Expose clearly labelled shadow activity, account balances, AP-control tie-outs and trial balance derived from actual journal lines. Missing opening balances and unposted documents must remain visible; a balanced shadow trial balance is not a reconciled real financial statement.
+
+Set explicit payload and rendering budgets for retained source evidence. Prefer immutable version/hash references for journal lineage, compact list responses and lazy history inspection; preserve complete private evidence downloads. Exercise realistic multi-allocation and long-history records before pilot acceptance. Phase 5B's browser verification exposed the cost of eagerly rendering nested evidence inside collapsed panels.
+
+Require explicit user/controller posting action, current clean proof, independent exact-hash approval, idempotency, concurrency, immutable recovery/replay and unchanged preview records/accounting. Preserve unconfigured cash/tax/inventory/payroll and real-connector gates. No production posting, payment, external exchange, book cutover or deployment is authorized by this proposal.

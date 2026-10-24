@@ -1,0 +1,103 @@
+{
+  "verifiedAt": "2026-10-19T20:01:10.857Z",
+  "scope": "Phase 5B vendor bills, credits and accounting preparation",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0,
+    "log": "artifacts/phase5b-root-tests.log"
+  },
+  "apiRegression": {
+    "passed": 292,
+    "failed": 0,
+    "log": "services/roof-api/.local/phase5b-api-tests.log"
+  },
+  "focusedPayables": {
+    "passed": 17,
+    "failed": 0,
+    "evidence": "Full serial API regression",
+    "includes": [
+      "Exact bill/credit component and AP previews with disputed/unprepared evidence",
+      "Explicit dated tax-policy authority, account, basis and source controls",
+      "Independent exact-hash review and current entity/branch authority",
+      "Retained claims, later reviewed partial allocations and concurrent identity admission",
+      "Atomic write rollback, immutable integrity and source/proof freshness",
+      "Coherent snapshot restore, original command replay and independent restored approval",
+      "Divergent upstream snapshot/version-ID cache bypass rejected"
+    ]
+  },
+  "totalTests": 320,
+  "browser": {
+    "workflowChecks": 10,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "privatePreparedDownload": true,
+    "privateFullPinnedEvidenceDownload": true,
+    "compactEvidenceRendering": true,
+    "pendingCorrectionDiscard": true,
+    "restrictedScopeStableDenial": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true,
+    "uiModules": 1623
+  },
+  "recovery": {
+    "payableMatch": true,
+    "payableRecords": 2,
+    "payableVersions": 8,
+    "coherentSnapshot": true,
+    "currentExportMembershipRechecked": true,
+    "pendingAcceptedEvidenceRetained": true,
+    "originalCommandReplay": true,
+    "independentRestoredCorrectionAccepted": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "439e09e567a0510ca7495471b4be875b337da82a63a7a1bbd4cd95ef0d763ea8",
+    "businessRecordsInserted": 0,
+    "payableRecords": 0
+  },
+  "publicBuild": {
+    "filesScanned": 51,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "allReportedFindingsResolved": true,
+    "finalRecheck": "No remaining important findings after source-hash cache fix and compact evidence-panel fix; independent read-only review"
+  },
+  "runtimeScopedTables": 82,
+  "bookAuthority": "quickbooks",
+  "postedAccountingConnected": false,
+  "postedAccountingTotal": null,
+  "ledgerVerified": false,
+  "externalReleaseEnabled": false,
+  "financialEffects": "none",
+  "apEffects": 0,
+  "glEffects": 0,
+  "inventoryEffects": 0,
+  "payrollEffects": 0,
+  "paymentEffects": 0,
+  "taxEffects": 0,
+  "quickbooksEffects": 0,
+  "canonicalJobStateEffects": 0,
+  "externalMessages": 0,
+  "liveSupplierCalls": 0,
+  "remaining": [
+    "Controller/business acceptance of company chart, terms and explicit tax-treatment policies",
+    "Shadow/AP/GL posting contracts, opening balances and reconciliation",
+    "Production identity/scanner and full pilot acceptance",
+    "Exact QuickBooks edition/access and deferred provider qualification"
+  ],
+  "nextSlice": "P5C shadow ledger and controlled journal posting"
+}

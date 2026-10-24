@@ -1,0 +1,107 @@
+{
+  "verifiedAt": "2026-10-19T18:58:30.633Z",
+  "scope": "Phase 5A financial authority, chart and period foundation",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0,
+    "log": "artifacts/phase5a-root-tests.log"
+  },
+  "apiRegression": {
+    "passed": 275,
+    "failed": 0,
+    "log": "services/roof-api/.local/phase5a-api-tests.log"
+  },
+  "focusedFinance": {
+    "passed": 15,
+    "failed": 0,
+    "evidence": "Full serial API regression",
+    "includes": [
+      "Entity profile, typed chart and exact mapped private readiness",
+      "Duplicate codes, typed controls, parent cycles and cost mapping guards",
+      "Current entity authority and every active branch, independent exact-hash review",
+      "Monthly period identity, independent close/reopen authority and future close rejection",
+      "Pending corrections, incompatible accounts and current private proof freshness",
+      "Revoked recovery export grants, concurrent entity profile identity",
+      "Atomic immutable write failure, no-op preparer and corrupt-history rejection",
+      "Coherent snapshot restore with pending chart correction, exact replay and independent restored review"
+    ]
+  },
+  "totalTests": 303,
+  "browser": {
+    "workflowChecks": 9,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "fourForms": true,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "privatePreparedDownload": true,
+    "pendingCorrectionDiscard": true,
+    "restrictedScopeStableDenial": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true,
+    "uiModules": 1622
+  },
+  "recovery": {
+    "financeMatch": true,
+    "financeRecords": 4,
+    "financeVersions": 14,
+    "coherentSnapshot": true,
+    "currentExportMembershipRechecked": true,
+    "pendingAcceptedEvidenceRetained": true,
+    "originalCommandReplay": true,
+    "separateOriginalReplayActor": true,
+    "independentRestoredCorrectionAccepted": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "6458c7e8958b2fdc5dfa7bd5eb50d306a3b5ffe5ee7ec5757e84bde042b2392c",
+    "businessRecordsInserted": 0,
+    "financialRecords": 0,
+    "syntheticEntityControllerScope": true
+  },
+  "publicBuild": {
+    "filesScanned": 50,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "allReportedFindingsResolved": true,
+    "finalRecheck": "No remaining important findings; independent read-only review"
+  },
+  "runtimeScopedTables": 79,
+  "bookAuthority": "quickbooks",
+  "postedAccountingConnected": false,
+  "postedAccountingTotal": null,
+  "chartSource": "locally_declared_not_imported",
+  "ledgerVerified": false,
+  "reconciledExternalClose": false,
+  "externalReleaseEnabled": false,
+  "financialEffects": "none",
+  "apEffects": 0,
+  "glEffects": 0,
+  "inventoryEffects": 0,
+  "payrollEffects": 0,
+  "paymentEffects": 0,
+  "taxEffects": 0,
+  "quickbooksEffects": 0,
+  "canonicalJobStateEffects": 0,
+  "externalMessages": 0,
+  "liveSupplierCalls": 0,
+  "remaining": [
+    "Controller/business acceptance of declared policies, chart and period governance",
+    "AP/GL posting contracts, tax policies, opening balances and reconciliation",
+    "Production identity/scanner and full pilot acceptance",
+    "Exact QuickBooks edition/access and deferred provider qualification"
+  ],
+  "nextSlice": "P5B vendor bills, credits and accounting preparation"
+}

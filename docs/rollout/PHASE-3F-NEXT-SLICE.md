@@ -1,0 +1,9 @@
+# Phase 3F — provider qualification and real-source accuracy benchmarking
+
+Comparison and local benchmark method/tooling implemented and development-verified October 18, 2026. Provider access/terms qualification and actual real-source benchmarking remain deferred/open; not production released. The sponsor delegated reversible choices and permitted returning to this work later. See [provider comparison](PHASE-3F-PROVIDER-COMPARISON.md) and [benchmark protocol/tooling](PHASE-3F-BENCHMARK-PROTOCOL.md). The original acceptance contract follows.
+
+Qualify a specifically selected extraction provider against the Phase 3E contract before activation. Confirm private-data/storage/retention terms, supported formats/page/render budgets, provider credentials, environment and costs, exact identity/idempotency, in-flight lookup, definitive absence, cancellation, provenance and unsupported/ambiguous behavior. A timeout must not be interpreted as absence or authorization to resubmit.
+
+Use authorized private roof sources with independently reviewed ground truth and field measurements. Establish company-approved per-feature accuracy thresholds, negative-case safety thresholds, turnaround and retry/uncertainty budgets before measuring results. Report per-case failures and uncertainty; never promote the synthetic replay report into a real accuracy claim.
+
+Add only the selected provider's concrete adapter after these inputs and permissions are available. Keep candidate comparison/adoption, separate quantity review, explicit estimate rebind, coherent recovery and all previous identity/scanner/storage/company/legal/pilot gates. Enabling an adapter is separate from production release. If no provider or real sources are selected, provider qualification remains open rather than falling back to fabricated extraction.

@@ -1,0 +1,96 @@
+{
+  "verifiedAt": "2026-10-19T16:01:54.037Z",
+  "scope": "Phase 4I cost reconciliation and accounting handoff preparation",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0,
+    "log": "artifacts/phase4i-root-tests.log"
+  },
+  "apiRegression": {
+    "passed": 260,
+    "failed": 0,
+    "log": "services/roof-api/.local/phase4i-api-tests.log"
+  },
+  "focusedHandoff": {
+    "passed": 17,
+    "failed": 0,
+    "includes": [
+      "Explicit policy units, authority and dated tolerances",
+      "Individual private exception proof and exact component matching",
+      "Receipt capacity, retained corrections and duplicate package claims",
+      "Real parallel acceptance and independent current controller authority",
+      "Case-only credits, resolved cases and stale packing-slip/case proof",
+      "Atomic immutable rollback, no-op preparer and corrupt-history denial",
+      "Coherent restore/replay and independent restored correction acceptance",
+      "Multiple accepted matches share legitimate receipt capacity without circular refresh"
+    ]
+  },
+  "totalTests": 288,
+  "browser": {
+    "workflowChecks": 8,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "privatePreparedDownload": true,
+    "pendingCorrectionDiscard": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true,
+    "uiModules": 1621
+  },
+  "recovery": {
+    "handoffMatch": true,
+    "handoffRecords": 3,
+    "handoffVersions": 12,
+    "coherentSnapshot": true,
+    "pendingAcceptedEvidenceRetained": true,
+    "originalCommandReplay": true,
+    "independentRestoredCorrectionAccepted": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "d73812465120156367827fe8b33f02d7e65d09ad62456e8d4a496dbe1a62a4b5",
+    "businessRecordsInserted": 0,
+    "handoffRecords": 0
+  },
+  "publicBuild": {
+    "filesScanned": 49,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "allReportedFindingsResolved": true,
+    "finalRecheck": "No remaining high-impact findings; independent read-only review"
+  },
+  "runtimeScopedTables": 76,
+  "postedAccountingConnected": false,
+  "postedAccountingTotal": null,
+  "accountMappingsValidatedAgainstLedger": false,
+  "externalReleaseEnabled": false,
+  "financialEffects": "none",
+  "apEffects": 0,
+  "glEffects": 0,
+  "inventoryEffects": 0,
+  "payrollEffects": 0,
+  "paymentEffects": 0,
+  "quickbooksEffects": 0,
+  "canonicalJobStateEffects": 0,
+  "externalMessages": 0,
+  "liveSupplierCalls": 0,
+  "remaining": [
+    "Accepted controller financial policies, chart mappings, periods and posting contracts",
+    "Production identity/scanner/company policies and full pilot acceptance",
+    "Exact QuickBooks edition/access and deferred provider qualification"
+  ],
+  "nextSlice": "P5A financial authority, chart and period foundation"
+}

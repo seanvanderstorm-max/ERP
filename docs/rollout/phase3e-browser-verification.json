@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "default unavailable adapter exposes no extraction action or fabricated result",
+    "synthetic acknowledgement and lost enqueue response retain exactly one pinned extraction request",
+    "committed provider response loss shows uncertainty; explicit recovery confirms the original identity without resubmitting",
+    "candidate comparison exposes exact private source, calibration, pitch, feature assumptions and page regions before adoption",
+    "candidate comparison fits mobile without horizontal overflow and preserves the RoofUs design",
+    "server and adapter restart retain candidate provenance, exact outcome hash and immutable events",
+    "lost adoption response confirms one new intake revision with no quantities and preserves approved commercial totals",
+    "adopted geometry still requires real calculation and a separate permitted reviewer before estimating handoff",
+    "approved estimate stays frozen until explicit draft revision and reviewed candidate rebind",
+    "lost cancellation response confirms retained cancellation without changing takeoff inputs",
+    "current grants and reassigned branch deny mutation/history without private browser persistence",
+    "logout clears protected context and accounting Financials remain available"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "realExtractionAccuracyEstablished": false,
+  "passed": true,
+  "verifiedAt": "2026-10-18T17:01:42.376Z"
+}

@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-10-18T21:40:48.597Z",
+  "checks": [
+    "source and clean private packing-slip selection use acknowledged job evidence",
+    "lost draft response replays one receipt and displayed observations are escaped",
+    "submitted observations freeze editing and prevent self acceptance",
+    "independent review sees line-only observations and accepts five retained units with open discrepancies",
+    "accepted receipt and historical evidence remain readable on mobile without overflow",
+    "pending correction and discard preserve the original independently accepted allocation",
+    "CSRF and signed-out material receipt reads are denied"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

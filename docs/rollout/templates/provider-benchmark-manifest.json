@@ -1,0 +1,7 @@
+{
+  "schema": "roof-provider-benchmark-v1",
+  "provider": {"id": "hover", "version": null, "workflow": "blueprint-extraction", "synthetic": false},
+  "dataset": {"id": "texas-blueprint-pilot-001", "kind": "real", "frozenAt": null, "authorizationRef": null, "groundTruthRef": null, "preparedBy": null, "reviewedBy": null},
+  "policy": {"id": "company-approved-policy-001", "preparedBy": null, "approvedBy": null, "approvedAt": null, "areaRelativeError": 0.02, "lengthRelativeError": 0.02, "pitchRatioAbsoluteError": 0.01, "maximumDurationMs": 172800000, "minimumPositiveCases": 30, "minimumNegativeCases": 10},
+  "cases": []
+}

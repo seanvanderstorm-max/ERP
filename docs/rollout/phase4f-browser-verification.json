@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-10-18T22:35:22.041Z",
+  "checks": [
+    "historical approved scope and actual local attendance remain available after cancellation",
+    "actual work materials weather blocker follow-up and private daily proof are explicit",
+    "lost committed response replays one daily record and source observations stay escaped",
+    "independent exception review accepts actual facts without closing blockers or reactivating plan",
+    "actual-versus-planned work private proof and immutable history fit mobile",
+    "pending correction preserves accepted daily facts and discard restores exact evidence",
+    "CSRF and signed-out daily field reads are denied"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

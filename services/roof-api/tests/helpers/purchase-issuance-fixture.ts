@@ -1,0 +1,36 @@
+import {randomUUID,createHmac,timingSafeEqual} from 'node:crypto';
+import type {Pool} from 'pg';
+import {completedEstimateSource} from './estimate-data.js';
+import {estimateCommand} from '../../src/estimates/service.js';
+import {createRecord} from '../../src/commands/receipt.js';
+import {purchasingCommand,purchasingRead} from '../../src/purchasing/service.js';
+import {issuanceCommand,issuanceWorkerGrants} from '../../src/purchasing/issuance.js';
+import {provisionMembership,operatingGrants} from '../../scripts/provision-identity.js';
+import {proposalHash} from '../../src/proposals/presentation.js';
+import {stableJSON} from '../../src/estimates/service.js';
+import {withScope} from '../../src/db/scope.js';
+import type {SupplierAdapter,SupplierReceipt,SupplierPayload,IssuanceOptions} from '../../src/purchasing/issuance-contract.js';
+import type {RequestContext} from '../../src/auth/context.js';
+export function syntheticSupplier(pool:Pool,ctx:RequestContext,key:string,options:{afterEffect?:()=>Promise<void>;lookupNull?:boolean;status?:'sent'|'acknowledged';lookupStatus?:'sent'|'acknowledged'}={}):SupplierAdapter {
+ const sign=(r:any)=>createHmac('sha256',key).update(stableJSON(r)).digest('hex');
+ async function gate(c:any){const r=(await c.query("SELECT current_database() AS name,shobj_description(oid,'pg_database') AS marker FROM pg_database WHERE datname=current_database()")).rows[0];if(!({roof_phase2a_test:'roof_phase2a_synthetic',roof_phase2a_restore:'roof_phase2a_synthetic_restore'} as any)[r.name]||({roof_phase2a_test:'roof_phase2a_synthetic',roof_phase2a_restore:'roof_phase2a_synthetic_restore'} as any)[r.name]!==r.marker)throw Error('Isolated synthetic supplier only');}
+ return {provider:'synthetic-supplier-v1',version:'1',mode:'synthetic',async submit(payload:SupplierPayload,signal:AbortSignal){signal.throwIfAborted();const receipt=await withScope(pool,ctx,async c=>{await gate(c);const unsigned={provider:'synthetic-supplier-v1',mode:'synthetic',reference:'synthetic:'+payload.issueId,identity:payload.identity,payloadSha256:proposalHash(payload),status:options.status??'acknowledged',occurredAt:new Date().toISOString()},receipt={...unsigned,signature:sign(unsigned)};
+  await c.query('INSERT INTO roof_ops.synthetic_purchase_effect(tenant_id,entity_id,identity,issue_id,payload_sha256,receipt) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING',[ctx.tenantId,ctx.entityId,payload.identity,payload.issueId,proposalHash(payload),receipt]);const row=(await c.query('SELECT * FROM roof_ops.synthetic_purchase_effect WHERE identity=$1',[payload.identity])).rows[0];if(!row||row.payload_sha256!==proposalHash(payload))throw Error('Identity conflict');return row.receipt as SupplierReceipt;});await options.afterEffect?.();return receipt;
+ },async lookup(payload,signal){signal.throwIfAborted();return withScope(pool,ctx,async c=>{await gate(c);if(options.lookupNull)return null;const r=(await c.query('SELECT * FROM roof_ops.synthetic_purchase_effect WHERE identity=$1',[payload.identity])).rows[0];if(r&&r.payload_sha256!==proposalHash(payload))throw Error('Identity conflict');if(r&&options.lookupStatus){const {signature,...unsigned}=r.receipt;const updated={...unsigned,status:options.lookupStatus,occurredAt:new Date().toISOString()};return {...updated,signature:sign(updated)};}return r?.receipt??null;});},verify(payload,receipt){const {signature,...unsigned}=receipt,expected=sign(unsigned);return typeof signature==='string'&&signature.length===64&&/^[a-f0-9]{64}$/.test(signature)&&receipt.payloadSha256===proposalHash(payload)&&receipt.identity===payload.identity&&timingSafeEqual(Buffer.from(signature),Buffer.from(expected));}};
+}
+export async function purchaseIssuanceFixture(db:{pool:Pool;owner:Pool}){
+ const f=await completedEstimateSource(db),reviewer={...f.ctx,subject:'purchase-independent-reviewer'};
+ const e=(await estimateCommand(db.pool,f.ctx,'create',{title:'Issuance approved estimate',inspectionId:f.inspection.id,sourceRevision:3,commercial:f.commercial},'issue-est')).result.record;
+ await estimateCommand(db.pool,f.ctx,'submit',{reason:'Reviewed'},'issue-est-submit',e.id,1);await estimateCommand(db.pool,reviewer,'approve',{notes:'Approved',acknowledgeLoss:false},'issue-est-approve',e.id,2);
+ const jobRequest={kind:'jobs' as const,key:'issue-job',payload:{branchId:f.ctx.branchIds[0]!,customerId:f.customer.id,propertyId:f.property.id,number:'ISSUE-TEST',name:'Synthetic supplier issue job'}},job=(await createRecord(db.pool,f.ctx,jobRequest)).result.record;
+ const vendor=(await purchasingCommand(db.pool,f.ctx,'vendor','create',{branchId:job.branchId,vendor:{name:'Synthetic materials supplier',contact:'Test supplier',email:'supplier@example.invalid',phone:'',address:'Synthetic warehouse',terms:'Synthetic quote; no real supplier order',state:'active'}},'issue-vendor')).result.record;
+ const input={jobId:job.id,jobRevision:1,vendorId:vendor.id,vendorRevision:1,estimateId:e.id,sourceRevision:3,terms:{title:'Synthetic roof materials',destination:'20 Synthetic Inspection Lane, Austin TX',neededBy:'2026-11-01',lineKeys:['roof'],taxCents:'9075',chargeCents:'2500',chargeReason:'Explicit synthetic numerical tax and delivery assumptions'}};
+ const order=(await purchasingCommand(db.pool,f.ctx,'order','create',input,'issue-po')).result.record;await purchasingCommand(db.pool,f.ctx,'order','submit',{reason:'Purchasing review'},'issue-po-submit',order.id,1);const submitted:any=await purchasingRead(db.pool,f.ctx,'order','get',{id:order.id});await purchasingCommand(db.pool,reviewer,'order','prepare',{reason:'Independent quantities and costs review',sha256:submitted.sha256},'issue-po-prepare',order.id,2);const prepared:any=await purchasingRead(db.pool,f.ctx,'order','get',{id:order.id});
+ async function member(subject:string,grants:string[]){const m=await provisionMembership(db.owner,{issuer:'https://synthetic.invalid',subject,tenantId:f.ctx.tenantId,entityId:f.ctx.entityId,branchIds:[...f.ctx.branchIds],grants,operator:'issuance-test',reason:'Explicit synthetic purchasing assignment'});return {...f.ctx,subject:m.id,grants} as RequestContext;}
+ const authorizer=await member('test-purchase-authorizer',[...operatingGrants]),worker=await member('test-purchase-worker',[...issuanceWorkerGrants]);
+ const authorityId=randomUUID();await withScope(db.owner,f.ctx,c=>c.query("INSERT INTO roof_ops.purchase_authority(tenant_id,entity_id,id,member_id,branch_id,limit_cents,currency,synthetic,granted_by,reason) VALUES($1,$2,$3,$4,$5,200000,'USD',true,'synthetic-test-operator','Synthetic $2,000 per-order limit; no real purchasing authority')",[f.ctx.tenantId,f.ctx.entityId,authorityId,authorizer.subject,job.branchId]));
+ const key='synthetic-supplier-secret-for-isolated-tests',options:IssuanceOptions={syntheticAuthorization:true,adapter:syntheticSupplier(db.pool,f.ctx,key)};
+ const authInput={reason:'Review exact supplier destination, prepared terms and spending limit',sha256:prepared.sha256,acknowledgeSynthetic:true};
+ const authorize=(commandKey='authorize')=>issuanceCommand(db.pool,authorizer,options,'authorize',order.id,3,authInput,commandKey);
+ return {...f,reviewer,job,jobRequest,vendor,input,prepared,authorizer,worker,authorityId,options,key,authInput,authorize};
+}

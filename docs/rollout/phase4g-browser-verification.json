@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-10-18T23:49:09.055Z",
+  "checks": [
+    "explicit target reviewed quantity basis and exact accepted daily observations survive lost response replay",
+    "independent exact hash review accepts progress while self review is disabled",
+    "accountable punch owner location blocker reference actual resolution and independent private proof are explicit",
+    "closeout scope daily coverage safety resolution criteria and documented exceptions reviewed independently",
+    "private closeout and immutable history fit mobile",
+    "correction preserves accepted closeout and discard retains immutable history",
+    "CSRF signed-out reads and browser errors checked"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-10-18T22:00:32.495Z",
+  "checks": [
+    "accepted physical discrepancy and held return limit are explicit",
+    "lost committed response replays one case and observations are escaped",
+    "separate reviewer accepts request with the discrepancy still fully open",
+    "actual supplier return stages retain separately dated private evidence",
+    "independent resolution leaves original physical allocation unchanged",
+    "private proof, exact quantities and immutable history fit mobile",
+    "reopen and discard retain prior independently resolved facts",
+    "CSRF and signed-out case reads are denied"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

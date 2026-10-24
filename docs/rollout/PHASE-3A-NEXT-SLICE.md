@@ -1,0 +1,11 @@
+# Phase 3A — takeoff intake and reviewed measurement foundation
+
+Original approved scope for the first master-plan Phase 3 increment. Delivered October 18, 2026 in synthetic development; not production released. See [implementation](PHASE-3A-IMPLEMENTATION.md) and [verification](phase3a-verification.json). Phase 2A–2F synthetic foundations remain delivered, while live provider/legal/company policies and complete pilot acceptance remain open. Next proposed increment: [Phase 3B estimating quantity bindings](PHASE-3B-NEXT-SLICE.md).
+
+Create a protected takeoff workspace linked to canonical property/job and a specific private source-document version. Freeze file hash, page/source identity, unit/scale assumptions, method, limitations and provenance. Quarantined or unsupported documents must not become trusted measured geometry; external scanning/storage deployment remains its own acceptance gate.
+
+Establish versioned takeoff packages and reviewable measurement/quantity results with explicit units, measurement basis and confidence/limitations. Distinguish manually entered/reviewed measurements, calculations from supported geometry and future automated suggestions. Do not label guessed dimensions, unsupported extraction or AI output field-verified. New source files or reviewed geometry require explicit new revisions rather than changing historical estimates/contracts.
+
+Define intake/preflight/processing/review/failed states and a bounded, retryable worker boundary where processing is needed. Retain source/result versions and failures; never invent quantities after extraction failure. The first useful slice should capture real private intake, structured reviewed quantities and traceability, with supported arithmetic/unit rules and no claim of automatic roof reconstruction.
+
+Prepare an explicit reviewed handoff to estimating; never silently reprice an approved estimate, accepted contract or job baseline. Test private access/quarantine, document-version changes, duplicate/failed processing, stale reviews, unit/scale errors, quantity provenance, concurrency, browser/mobile, coherent recovery and accounting preservation. Later Phase 3 increments can add supported geometry extraction and provider/AI measurement integrations after evaluated acceptance criteria exist.

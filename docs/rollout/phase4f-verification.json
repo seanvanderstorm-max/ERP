@@ -1,0 +1,109 @@
+{
+  "verifiedAt": "2026-10-18T22:39:48.907Z",
+  "scope": "Phase 4F field execution and daily production records",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiRegression": {
+    "log": "services/roof-api/.local/phase4f-api-tests.log",
+    "passed": 208,
+    "failed": 0
+  },
+  "focusedField": {
+    "passed": 19,
+    "failed": 0,
+    "includes": [
+      "Exact approved historical source after plan cancellation",
+      "Actual elapsed intervals and exact work/material observations",
+      "Zero-work genuine blocker reports and unresolved blocker acknowledgment",
+      "Supervisor independence, exact hash and current exception authority",
+      "Real concurrent duplicate daily capture and stable command replay",
+      "Pending accepted corrections and frozen daily identity",
+      "Current clean private field evidence",
+      "Open arrivals remain drafts and strictly future actual attendance rejected",
+      "Excess/unplanned material observations remain explicit",
+      "Archived-job/inactive-crew actual historical facts",
+      "Atomic rollback, no-op authorship and corrupt effective history failure",
+      "Coherent pending-correction dump/restore, replay and independent restored correction acceptance"
+    ]
+  },
+  "totalTests": 236,
+  "browser": {
+    "workflowChecks": 7,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "preCaptureApprovedScopeVisible": true,
+    "historicalCancelledPlanCapture": true,
+    "actualTexasLocalAttendance": true,
+    "openSafetyBlockerRemainsOpen": true,
+    "planRemainsCancelled": true,
+    "lostResponseRetry": true,
+    "escapedObservations": true,
+    "independentExceptionReview": true,
+    "pendingCorrectionPreservesEffectiveFacts": true,
+    "csrfLogoutDenied": true
+  },
+  "build": {
+    "uiModules": 1618,
+    "apiPassed": true,
+    "uiPassed": true
+  },
+  "recovery": {
+    "fieldMatch": true,
+    "fieldRecords": 1,
+    "fieldVersions": 5,
+    "coherentSnapshot": true,
+    "pendingCorrectionOriginalFactsRetained": true,
+    "originalCommandReplay": true,
+    "independentRestoredCorrectionAccepted": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "eabb248d3764719b964b2b25a48e44997c857ce14ad0023503a3b69a1dcefe0b",
+    "businessRecordsInserted": 0,
+    "fieldRecords": 0,
+    "noFieldFixturesInserted": true,
+    "supplierAdapterConfigured": false,
+    "spendingLimitsConfigured": false
+  },
+  "publicBuild": {
+    "filesScanned": 46,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "findings": 2,
+    "resolved": 2,
+    "remaining": 0,
+    "minorSuggestions": 1,
+    "minorSuggestionsImplemented": 1,
+    "scope": "Read-only actual-event/replay/source/permission/recovery and UI review; fixes and pre-capture scope guidance rechecked"
+  },
+  "runtimeScopedTables": 67,
+  "jobCompletionEffects": 0,
+  "planStateChangesFromFieldAcceptance": 0,
+  "crewBookingEffects": 0,
+  "crewNotifications": 0,
+  "inventoryEffects": 0,
+  "payrollEffects": 0,
+  "jobActualCostEffects": 0,
+  "financialEffects": 0,
+  "liveSupplierCalls": 0,
+  "providerQualified": false,
+  "realSourceBenchmarkExecuted": false,
+  "remaining": [
+    "Production progress, punch lists and closeout review",
+    "Accepted stock/cost, employee/payroll and financial contracts",
+    "Production identity/scanner/company authority and complete pilot acceptance",
+    "Deferred provider/real-source qualification"
+  ],
+  "nextSlice": "P4G production progress, punch lists and closeout review"
+}

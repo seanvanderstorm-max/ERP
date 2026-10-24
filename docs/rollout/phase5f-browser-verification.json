@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-10-21T17:39:04.923Z",
+  "checks": [
+    "unconfigured preparation treatment blocks submission and preparer cannot self-accept",
+    "different controller independently accepts explicit bank AR and preparation-only policy",
+    "lost committed receipt save replays once and private export distinguishes observed reference from cleared funds",
+    "reviewed partial receipt proposal reserves exact receipt and invoice capacity without application",
+    "linked credit proposal shares invoice capacity while AR journals and unapplied status remain unchanged",
+    "cash capacity and lazy immutable history fit mobile without browser errors",
+    "pending receipt corrections retain claims and block dependent export; discard restores original reviewed source",
+    "cash preparation mutations require CSRF and signed-out reads are denied"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

@@ -1,0 +1,7 @@
+{
+ "flat-feet":{"unit":"ft","width":"20","height":"10","rise":"0","run":"12","realDistance":"1","edge":["30","0"]},
+ "pitch-five-twelve":{"unit":"ft","width":"40","height":"25","rise":"5","run":"12","realDistance":"1","edge":["30","40"]},
+ "metric-flat":{"unit":"m","width":"10","height":"10","rise":"0","run":"12","realDistance":"1","edge":["10","0"]},
+ "half-scale":{"unit":"ft","width":"80","height":"50","rise":"5","run":"12","realDistance":"0.5","edge":["60","80"]},
+ "inch-flat":{"unit":"in","width":"120","height":"120","rise":"0","run":"12","realDistance":"1","edge":["120","0"]}
+}

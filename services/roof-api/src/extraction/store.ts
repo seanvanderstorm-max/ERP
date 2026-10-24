@@ -1,0 +1,12 @@
+import {randomUUID} from 'node:crypto';
+import type {PoolClient} from 'pg';
+import type {RequestContext} from '../auth/context.js';
+import {uuidPattern} from '../auth/context.js';
+import {ApiError} from '../domain/errors.js';
+import {mapRow} from '../records/repository.js';
+import {proposalHash} from '../proposals/presentation.js';
+import type {V} from './contract.js';
+export async function extractionRow(c:PoolClient,ctx:RequestContext,id:string,lock=false):Promise<V>{if(typeof id!=='string'||!uuidPattern.test(id))throw new ApiError('INVALID_REQUEST',400,'Extraction UUID required');const row=(await c.query(`SELECT t.* FROM roof_ops.extraction_task t JOIN roof_ops.branch b ON b.tenant_id=t.tenant_id AND b.entity_id=t.entity_id AND b.id=t.branch_id WHERE t.id=$1 AND t.branch_id=ANY($2::uuid[]) AND b.disabled_at IS NULL${lock?' FOR UPDATE OF t':''}`,[id,ctx.branchIds])).rows[0];if(!row)throw new ApiError('NOT_FOUND',404,'Extraction request not found');return mapRow(row);}
+export async function extractionEvent(c:PoolClient,ctx:RequestContext,id:string,action:string,reason:string){const task:V=mapRow((await c.query('SELECT * FROM roof_ops.extraction_task WHERE id=$1',[id])).rows[0]),eventId=randomUUID();await c.query('INSERT INTO roof_ops.extraction_event(tenant_id,entity_id,id,task_id,number,action,reason,actor,request_id,snapshot,snapshot_sha256) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',[ctx.tenantId,ctx.entityId,eventId,id,task.revision,action,reason,ctx.subject,ctx.requestId,task,proposalHash(task)]);return {task,eventId};}
+export async function changeExtraction(c:PoolClient,ctx:RequestContext,id:string,changes:V,action:string,reason:string){const entries=Object.entries(changes);await c.query('UPDATE roof_ops.extraction_task SET '+entries.map(([k],i)=>k+'=$'+(i+2)).join(',')+',revision=revision+1,updated_at=clock_timestamp() WHERE id=$1',[id,...entries.map(([,v])=>v instanceof Date?v:v!==null&&typeof v==='object'?JSON.stringify(v):v)]);return extractionEvent(c,ctx,id,action,reason);}
+export async function cancelPendingExtraction(c:PoolClient,ctx:RequestContext,id:string){const tasks=(await c.query("SELECT * FROM roof_ops.extraction_task WHERE takeoff_id=$1 AND state IN('queued','processing','uncertain') ORDER BY id FOR UPDATE",[id])).rows;for(const t of tasks)await changeExtraction(c,ctx,t.id,{state:'cancelled',settled:!t.dispatched,retryable:false,error_code:'INPUT_REVISED',lease_id:null,lease_until:null},'cancel','Explicit takeoff revision fenced extraction; retained provider effects may only reconcile');}

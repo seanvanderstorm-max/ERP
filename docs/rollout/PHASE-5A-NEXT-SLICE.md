@@ -1,0 +1,9 @@
+# Phase 5A — financial authority, chart and period foundation
+
+Implemented in local synthetic development; production unreleased. See [execution ledger](PHASE-5A-EXECUTION-LEDGER.md). Original slice scope follows. Keep QuickBooks authoritative and preserve all existing operational evidence. Build a provider-neutral financial preparation foundation before any AP/GL posting or exchange.
+
+Create versioned controller-approved accounting profiles: legal entity, USD functional currency, declared fiscal calendar and period policy, chart accounts with account type/control designation, and explicit operational cost-code mappings. Validate account references against the accepted chart and dated policy; existing Phase 4I mappings remain proposed until validated. Distinguish local declared profiles from an authenticated QuickBooks chart import. Do not infer edition, tax treatment, accounting basis, opening balances or book authority.
+
+Implement period creation/review and controlled open/close/reopen preparation with independent authority, reasons, immutable history and stale-policy checks. A declared period is not proof of a reconciled accounting close. Retain exact accepted policy/period/chart versions in a financial-readiness review of prepared packages; expose unknown or incompatible mappings/dates and pending corrections. Do not turn an operational package into a posted bill or journal in this slice.
+
+Use current tenant/entity/branch authority, CSRF, exact hashes, independent review, idempotency, real concurrency checks, private evidence and coherent restore/replay. Preserve prior preview records and accounting navigation. Add no fake operational records to the preserved preview. Production integration, AP/GL posting, opening-balance migration and posting contracts remain later accepted slices. No external connector writes, payments, payroll, deployment or real-data import is authorized by this proposal.

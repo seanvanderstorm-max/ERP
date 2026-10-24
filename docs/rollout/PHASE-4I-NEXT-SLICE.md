@@ -1,0 +1,9 @@
+# Phase 4I — cost reconciliation and accounting handoff preparation
+
+Implemented in local synthetic development; production unreleased. See [execution ledger](PHASE-4I-EXECUTION-LEDGER.md) for delivered behavior and verification. Original slice scope follows. Preserve Phase 4H reviewed cost candidates and original budget/contract/receipt/production evidence. Prepare a controlled bridge to Phase 5 financial accounting without treating an operational cost candidate as a posted payable.
+
+Match accepted cost source lines against authorized purchase lines, actual accepted receipt/discrepancy facts and explicit partial allocations. Surface quantity, unit, price, tax/freight/discount, supplier credit/return, duplicate source and timing differences. Independently review matching exceptions with current private proof and accepted company thresholds; no silent tolerance, automatic tax decision, supplier promise settlement or payroll inference.
+
+Create versioned accounting-handoff packages that pin exact accepted candidate allocations, resolved/explicitly disputed matching facts, proposed cost-code/account mappings and accounting dates. Prevent duplicate handoff/release across packages, retain pending effective corrections and expose source changes before release. Explicitly label proposed mappings and unconnected ledger status. Controller acceptance prepares the package; AP/GL posting and QuickBooks exchange require Phase 5 accounting contracts, period policies and edition/access acceptance.
+
+Require current scope/branch authority, independent exact-hash review, idempotency, concurrency, immutable history, real private evidence and coherent recovery/replay. Keep prior preview records and accounting screens. No external sending, deployment, financial posting, payment, stock or payroll effect is authorized by this proposed slice.

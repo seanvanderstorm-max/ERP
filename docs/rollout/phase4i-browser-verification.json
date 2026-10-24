@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-10-19T15:50:10.983Z",
+  "checks": [
+    "explicit policy authority and tolerances survive a lost committed response without duplication",
+    "policy acceptance requires a different permitted controller and exact submitted evidence",
+    "actual receipt quantities, price components and unresolved delivery differences remain visible",
+    "individual private exceptions require independent exact matching review",
+    "private prepared JSON pins exact allocations and proposed mappings without a ledger release",
+    "matching and immutable prepared history fit mobile",
+    "pending corrections retain prepared claims, freeze membership and disable export",
+    "CSRF signed-out reads and browser errors verified"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

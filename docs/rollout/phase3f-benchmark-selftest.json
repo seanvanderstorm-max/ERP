@@ -1,0 +1,98 @@
+{
+  "schema": "roof-provider-benchmark-report-v1",
+  "datasetId": "method-selftest",
+  "provider": {
+    "id": "method-selftest",
+    "version": "1",
+    "workflow": "blueprint-extraction",
+    "synthetic": true
+  },
+  "mode": "offline evidence-file evaluation",
+  "synthetic": true,
+  "providerQualified": false,
+  "activationEnabled": false,
+  "realBenchmarkExecuted": false,
+  "policySha256": "466e971e8f3fac96ddeafc4de82643f4ec96037a0e86486d5d504d2a5338ac0a",
+  "manifestSha256": "240fc65c7d35a6874eba633d82b37cebf52c5dc69ae6e1638faceeb7acd886ae",
+  "allCaseThresholdsMet": true,
+  "coverageMinimumMet": true,
+  "numericalAcceptance": true,
+  "totalCases": 2,
+  "positiveCases": 1,
+  "negativeCases": 1,
+  "unsafeNegativeAcceptances": 0,
+  "observedFeatureKinds": [
+    "plane",
+    "ridge"
+  ],
+  "requiredFeatureCoverageMet": true,
+  "missingRequiredFeatureKinds": [
+    "eave",
+    "rake",
+    "hip",
+    "valley"
+  ],
+  "latency": {
+    "completedCases": 2,
+    "totalCases": 2,
+    "p50Ms": 5000,
+    "p95Ms": 5000,
+    "maximumMs": 5000
+  },
+  "cases": [
+    {
+      "id": "positive",
+      "expectedOutcome": "candidate",
+      "groundTruthBasis": "synthetic",
+      "status": "candidate",
+      "passed": true,
+      "reasons": [],
+      "durationMs": 5000,
+      "errors": [
+        {
+          "key": "plane-a",
+          "kind": "plane",
+          "quantityRelativeError": 0.01,
+          "signedQuantityRelativeError": 0.01,
+          "pitchRatioAbsoluteError": 0
+        },
+        {
+          "key": "ridge-a",
+          "kind": "ridge",
+          "quantityRelativeError": 0,
+          "signedQuantityRelativeError": 0,
+          "pitchRatioAbsoluteError": null
+        }
+      ],
+      "hashes": {
+        "source": "f556f4451dff4d9a182e7298a5b70eeb780997fc2fa31a8c825c5453979af474",
+        "raw": "477c35020c4b8c588b6cadd94f149e10544df1344e6d695ea202586114050705",
+        "truth": "45c7cf347d2ec351530cec9f43b9ee5895403a17d4f8706f4454fdc4036281cb",
+        "observation": "d98bcf61675e53c41bcba0052c0c3566cb6ccc6b17656fd64b39dc507cae7673"
+      }
+    },
+    {
+      "id": "negative",
+      "expectedOutcome": "rejected",
+      "groundTruthBasis": "synthetic",
+      "status": "rejected",
+      "passed": true,
+      "reasons": [],
+      "durationMs": 5000,
+      "errors": [],
+      "hashes": {
+        "source": "004744545d354ef1b3d6ce69c109a4275238924c97387372e0d61f438433f559",
+        "raw": "dd5dbacd9442153dc8250e08f7414b0727534e95d303bc5dcebb67eeb008d496",
+        "truth": "6e3ee6c91d074317bd365e71454c4bf88bc87132cae32aafabc0e0833d37eb1c",
+        "observation": "6710b368fe82c1313d114a18794230bdc942b1ba393001b97007b905ba903030"
+      }
+    }
+  ],
+  "limits": [
+    "Files and declarations were checked locally; provider access, raw-to-normalized mapping correctness and field evidence still require independent acceptance",
+    "No provider request was executed by this evaluator",
+    "Numerical acceptance cannot activate or qualify a provider"
+  ],
+  "reportSha256": "0be73b2f0dee56e6e6e920f7bdd5fd4cede564c0b202da8f093b2ddead88419e",
+  "purpose": "Synthetic method self-test only; no provider was called and no real accuracy was established"
+}

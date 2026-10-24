@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoofLedger — QuickBooks integration</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#08111A}
+*{box-sizing:border-box}
+a{color:#60A5FA;text-decoration:none}a:hover{color:#93C5FD}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icf{fill:currentColor;stroke:none;flex:none}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.btn-p{transition:filter .15s ease,transform .1s ease}.btn-p:hover{filter:brightness(1.1)}.btn-p:active{transform:scale(.97)}
+.ghost{transition:background .15s ease,color .15s ease}.ghost:hover{background:rgba(148,163,184,.1);color:#FFFFFF}
+.nav-i{transition:background .15s ease,color .15s ease}.nav-i:hover{background:rgba(148,163,184,.08);color:#FFFFFF}
+.row-h{transition:background .15s ease}.row-h:hover{background:rgba(148,163,184,.05)}
+.knob{transition:transform .2s ease}
+.bar{transition:width .2s linear}
+.pop{animation:pop .25s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none} }
+@keyframes spin{to{transform:rotate(360deg)} }
+.spin{animation:spin 1s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important} }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; color: #E6EDF5; font-family: 'Manrope', system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: radial-gradient(900px 500px at 20% 0%, rgba(44,160,28,.10), transparent 60%), #08111A; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+
+  <main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 18px; border-bottom: 1px solid #1B2C38">
+      <div style="display: flex; align-items: center; gap: 8px; margin-right: auto">
+        <a class="ghost" href="Settings.dc.html" aria-label="Account settings" style="width: 36px; height: 36px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+        <div style="text-align: right; line-height: 1.2"><div style="font-weight: 600; font-size: 15px; color: #FFFFFF">Austin G.</div><div style="font-size: 12px; color: #94A3B8">Admin</div></div>
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #2C4A5A, #1A2E3A); border: 2px solid #2B4252; color: #CDE7F0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-left: 4px">AG</span>
+        <a class="ghost" href="PurchaseOrders.dc.html" aria-label="Notifications" style="position: relative; width: 40px; height: 40px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center; margin-left: 6px"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span style="position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span></a>
+        <button class="ghost" type="button" aria-label="Messages" onClick="{{chat}}" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></button>
+      </div>
+      <label style="flex: 0 1 380px; min-width: 220px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 14px; border: 1px solid #1F3340; border-radius: 9px; background: rgba(15,27,36,.8); color: #94A3B8">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search sync log</span>
+        <input type="search" placeholder="Search sync log..." value="{{q}}" onChange="{{onSearch}}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #E6EDF5; font-size: 14px; text-align: right">
+        <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+      </label>
+    </div>
+
+    <div style="padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <sc-if value="{{connected}}" hint-placeholder-val="{{ true }}">
+          <button class="btn-p" type="button" onClick="{{syncNow}}" disabled="{{syncing}}" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid #3FB52E; border-radius: 7px; background: #2CA01C; color: #FFFFFF; font-weight: 700; font-size: 14px">
+            <svg class="ic {{spinClass}}" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"></path></svg>{{syncLabel}}
+          </button>
+        </sc-if>
+        <h1 style="margin: 0 0 0 auto; font-size: 24px; font-weight: 700; color: #FFFFFF; display: flex; align-items: center; gap: 10px">QuickBooks <span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #2CA01C; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">qb</span></h1>
+      </div>
+
+      <!-- connection -->
+      <section style="border: 1px solid #1F3A3A; border-radius: 6px; background: linear-gradient(170deg, #12322E 0%, #0E2226 55%, #0D1B23 100%); padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+        <div style="display: flex; gap: 8px">
+          <sc-if value="{{connected}}" hint-placeholder-val="{{ true }}">
+            <button class="ghost" type="button" onClick="{{disconnect}}" style="height: 38px; padding: 0 14px; border: 1px solid #5A2A2E; border-radius: 7px; background: transparent; color: #FCA5A5; font-weight: 600; font-size: 13px">Disconnect</button>
+          </sc-if>
+          <sc-if value="{{disconnected}}" hint-placeholder-val="{{ false }}">
+            <button class="btn-p" type="button" onClick="{{connect}}" style="height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: #2CA01C; color: #FFFFFF; font-weight: 700; font-size: 13px">Connect QuickBooks</button>
+          </sc-if>
+        </div>
+        <div style="flex: 1 1 300px; text-align: right">
+          <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; {{statusStyle}}"><span style="{{dotStyle}}"></span>{{statusText}}</div>
+          <div style="font-size: 18px; font-weight: 800; color: #FFFFFF; margin-top: 2px">[Your company] · QuickBooks Online</div>
+          <div class="num" style="font-size: 13px; color: #A3B1C4">Last sync: {{lastSync}} · {{recordCount}} records synced this month</div>
+        </div>
+        <sc-if value="{{syncing}}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1 1 100%; height: 6px; border-radius: 6px; background: rgba(148,163,184,.16); overflow: hidden; display: flex; justify-content: flex-end"><span class="bar" style="{{progressStyle}}"></span></div>
+        </sc-if>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+        <!-- settings -->
+        <section style="flex: 1 1 300px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); padding: 14px 16px">
+          <h2 style="margin: 0 0 8px; text-align: right; font-size: 15px; font-weight: 700; color: #FFFFFF">What syncs</h2>
+          <sc-for list="{{toggles}}" as="t" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #16252F">
+              <button type="button" role="switch" aria-checked="{{t.on}}" aria-label="{{t.label}}" onClick="{{t.toggle}}" style="{{t.track}}"><span class="knob" style="{{t.knob}}"></span></button>
+              <div style="text-align: right"><div style="font-size: 14px; color: #E6EDF5">{{t.label}}</div><div style="font-size: 12px; color: #8696AA">{{t.desc}}</div></div>
+            </div>
+          </sc-for>
+          <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 2px; border-top: 1px solid #16252F; font-size: 14px">
+            <select value="{{freq}}" onChange="{{onFreq}}" style="height: 38px; padding: 0 10px; border-radius: 7px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 13px">
+              <option value="realtime">Real time</option><option value="hourly">Every hour</option><option value="daily">Once a day</option>
+            </select>
+            <span>Sync frequency</span>
+          </label>
+        </section>
+
+        <!-- mapping -->
+        <section style="flex: 2 1 420px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); overflow-x: auto">
+          <div style="padding: 14px 16px 6px; text-align: right">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 700; color: #FFFFFF">Account mapping</h2>
+            <div style="font-size: 12px; color: #8696AA">Where each RoofLedger category posts in your chart of accounts</div>
+          </div>
+          <table style="width: 100%; min-width: 440px; border-collapse: collapse; font-size: 14px">
+            <tbody>
+              <sc-for list="{{mapping}}" as="m" hint-placeholder-count="6">
+                <tr style="border-top: 1px solid #16252F">
+                  <td style="padding: 9px 16px">
+                    <select value="{{m.value}}" onChange="{{m.onChange}}" aria-label="{{m.aria}}" style="width: 100%; max-width: 260px; height: 36px; padding: 0 10px; border-radius: 7px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 13px">
+                      <sc-for list="{{accounts}}" as="a" hint-placeholder-count="8"><option value="{{a}}">{{a}}</option></sc-for>
+                    </select>
+                  </td>
+                  <td style="padding: 9px 4px; color: #8696AA; text-align: center" aria-hidden="true">←</td>
+                  <td style="padding: 9px 16px; text-align: right; color: #E6EDF5; font-weight: 600">{{m.label}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <div style="display: flex; justify-content: flex-start; padding: 12px 16px">
+            <button class="btn-p" type="button" onClick="{{saveMap}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: #1E7BE0; color: #FFFFFF; font-weight: 700; font-size: 13px">Save mapping</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- log -->
+      <section style="border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); overflow-x: auto">
+        <h2 style="margin: 0; padding: 14px 16px 6px; text-align: right; font-size: 15px; font-weight: 700; color: #FFFFFF">Sync log</h2>
+        <table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px">
+          <thead>
+            <tr style="color: #94A3B8; font-size: 12px; text-align: right">
+              <th style="padding: 9px 16px; font-weight: 600; text-align: left">Result</th>
+              <th style="padding: 9px 16px; font-weight: 600">Amount</th>
+              <th style="padding: 9px 16px; font-weight: 600">Record</th>
+              <th style="padding: 9px 16px; font-weight: 600">Type</th>
+              <th style="padding: 9px 16px; font-weight: 600">When</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{log}}" as="l" hint-placeholder-count="6">
+              <tr class="row-h" style="border-top: 1px solid #16252F; text-align: right">
+                <td style="padding: 9px 16px; text-align: left"><span style="{{l.badge}}">{{l.result}}</span></td>
+                <td class="num" style="padding: 9px 16px">{{l.amt}}</td>
+                <td style="padding: 9px 16px; color: #FFFFFF">{{l.record}}</td>
+                <td style="padding: 9px 16px; color: #CBD5E1">{{l.type}}</td>
+                <td style="padding: 9px 16px; color: #8696AA">{{l.when}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <sc-if value="{{noLog}}" hint-placeholder-val="{{ false }}"><div style="padding: 20px; text-align: center; color: #94A3B8">No log entries match.</div></sc-if>
+      </section>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <nav aria-label="Main" style="flex: 1 1 230px; max-width: 100%; border-left: 1px solid #1B2C38; background: rgba(9,18,25,.92); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 8px 18px; color: #FFFFFF">
+      <span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em">RoofLedger</span>
+      <svg class="ic" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" style="color: #2DD4A4; stroke-width: 2.2"><path d="M2 14 15 3l8 7"></path><path d="M6 11v16h7"></path><path d="M17 27V19M22 27V14M27 27V9M32 27V5"></path><path d="M25 8l7-5"></path></svg>
+    </a>
+    <a class="nav-i" href="Main.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Dashboard<svg class="icf" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"></path></svg></a>
+    <a class="nav-i" href="Jobs.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Jobs<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"></path></svg></a>
+    <a class="nav-i" href="Estimating.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Estimating</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l5-4 5 4v10zM14 20V4h6v16zM8 20v-4h2v4"></path></svg></a>
+    <a class="nav-i" href="Financials.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Financials</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M15 9.5c0-1.2-1.3-2-3-2s-3 .8-3 2 1.3 1.7 3 2 3 .9 3 2.2-1.3 2-3 2-3-.8-3-2M12 6v1.5M12 16.5V18"></path></svg></a>
+    <a class="nav-i" href="Invoices.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Invoices<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg></a>
+    <a class="nav-i" href="PurchaseOrders.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Purchase Orders<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H7M10 20h.01M17 20h.01"></path></svg></a>
+    <div style="height: 1px; background: #1B2C38; margin: 10px 6px"></div>
+    <div style="text-align: center; font-size: 14px; color: #8696AA; padding: 2px 0 6px">Integrations</div>
+    <a class="nav-i" href="QuickBooks.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #FFFFFF; font-size: 15px; background: linear-gradient(90deg, #1A2A36, #22333F); box-shadow: inset 0 0 0 1px #2A3D4B">QuickBooks<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #2CA01C; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">qb</span></a>
+    <a class="nav-i" href="Beacon.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Beacon<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #1E5BB8; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"></path></svg></span></a>
+    <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid #1B2C38">
+      <a class="nav-i" href="Settings.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 44px; padding: 0 14px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Settings<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg></a>
+    </div>
+  </nav>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 10px; border: 1px solid #1F4D3E; background: #0F1F1A; color: #D1FAE5; font-size: 14px; font-weight: 600">
+      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M5 12l5 5L20 7"></path></svg>{{toast}}
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  accounts() {
+    return ['Roofing Revenue', 'Service Revenue', 'Cost of Goods Sold:Materials', 'Cost of Goods Sold:Labor', 'Cost of Goods Sold:Subcontractors', 'Equipment Rental', 'Office & Administrative', 'Undeposited Funds', 'Accounts Receivable (A/R)'];
+  }
+  baseLog() {
+    return [
+      { when: 'Today 9:12 AM', type: 'Payment', record: 'Invoice #1092 · 412 Maple Rd', amt: '$24,600', result: 'Synced' },
+      { when: 'Today 9:12 AM', type: 'Bill', record: 'PO #92842 · SRS', amt: '$3,980', result: 'Synced' },
+      { when: 'Today 9:12 AM', type: 'Bill', record: 'PO #92843 · ABC Supply', amt: '$5,115', result: 'Synced' },
+      { when: 'Yesterday 4:40 PM', type: 'Invoice', record: 'Invoice #1094 · 44 Spruce Ln', amt: '$19,350', result: 'Synced' },
+      { when: 'Yesterday 4:40 PM', type: 'Customer', record: 'Nguyen', amt: '—', result: 'Synced' },
+      { when: 'Oct 14 11:05 AM', type: 'Invoice', record: 'Invoice #1093 · 124 Elm St', amt: '$18,400', result: 'Needs review' }
+    ];
+  }
+  s() {
+    const st = this.state || {};
+    return {
+      connected: st.connected === undefined ? true : st.connected,
+      syncing: !!st.syncing, progress: st.progress || 0,
+      lastSync: st.lastSync || 'Today, 9:12 AM', records: st.records || 148,
+      tg: st.tg || { invoices: true, payments: true, bills: true, customers: true, classes: false },
+      freq: st.freq || 'realtime',
+      map: st.map || { revenue: 'Roofing Revenue', materials: 'Cost of Goods Sold:Materials', labor: 'Cost of Goods Sold:Labor', equipment: 'Equipment Rental', overhead: 'Office & Administrative', deposits: 'Undeposited Funds' },
+      log: st.log || this.baseLog(), q: st.q || '', toast: st.toast || ''
+    };
+  }
+  flash(patch, msg) {
+    patch.toast = msg;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+    this.setState(patch);
+  }
+  componentWillUnmount() { clearTimeout(this._t); clearInterval(this._iv); }
+  runSync() {
+    clearInterval(this._iv);
+    this.setState({ syncing: true, progress: 0 });
+    this._iv = setInterval(() => {
+      const s = this.s();
+      const p = Math.min(s.progress + 12, 100);
+      if (p >= 100) {
+        clearInterval(this._iv);
+        const add = [
+          { when: 'Just now', type: 'Invoice', record: 'Open invoices (6)', amt: '$84,320', result: 'Synced' },
+          { when: 'Just now', type: 'Bill', record: 'PO #92841 · Beacon', amt: '$6,420', result: 'Synced' }
+        ];
+        this.flash({ syncing: false, progress: 100, lastSync: 'Just now', records: s.records + 8, log: add.concat(s.log).slice(0, 12) }, 'Sync complete · 8 records updated');
+      } else {
+        this.setState({ progress: p });
+      }
+    }, 220);
+  }
+
+  renderVals() {
+    const s = this.s();
+    const TG = [
+      ['invoices', 'Invoices', 'Push RoofLedger invoices as QuickBooks invoices'],
+      ['payments', 'Payments', 'Record client payments and deposits'],
+      ['bills', 'Purchase orders → bills', 'Approved POs post as vendor bills'],
+      ['customers', 'Customers', 'Keep client records in both places'],
+      ['classes', 'Job classes', 'Tag every transaction with its job as a class']
+    ];
+    const toggles = TG.map((t) => {
+      const on = !!s.tg[t[0]];
+      return {
+        label: t[1], desc: t[2], on: on,
+        track: 'position: relative; flex: none; width: 46px; height: 26px; border-radius: 26px; border: 0; padding: 0; background: ' + (on ? '#22C55E' : '#2A3A48'),
+        knob: 'position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; transform: translateX(' + (on ? 20 : 0) + 'px)',
+        toggle: () => {
+          const tg = Object.assign({}, s.tg); tg[t[0]] = !on;
+          this.flash({ tg: tg }, t[1] + ' sync ' + (on ? 'off' : 'on'));
+        }
+      };
+    });
+    const MAP = [['revenue', 'Contract revenue'], ['deposits', 'Client deposits'], ['materials', 'Materials'], ['labor', 'Crew labor'], ['equipment', 'Equipment'], ['overhead', 'Overhead']];
+    const mapping = MAP.map((m) => ({
+      label: m[1], value: s.map[m[0]], aria: m[1] + ' maps to',
+      onChange: (e) => { const mp = Object.assign({}, s.map); mp[m[0]] = e.target.value; this.setState({ map: mp }); }
+    }));
+    const q = s.q.trim().toLowerCase();
+    const log = s.log.filter((l) => !q || (l.type + ' ' + l.record + ' ' + l.result).toLowerCase().indexOf(q) >= 0).map((l) => Object.assign({}, l, {
+      badge: 'display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; ' + (l.result === 'Synced' ? 'background: rgba(16,185,129,.14); color: #6EE7B7' : 'background: rgba(245,207,74,.14); color: #F5CF4A')
+    }));
+
+    return {
+      q: s.q, onSearch: (e) => this.setState({ q: e.target.value }),
+      chat: () => this.flash({}, 'No new messages'),
+      connected: s.connected, disconnected: !s.connected, syncing: s.syncing,
+      statusText: !s.connected ? 'Not connected' : s.syncing ? 'Syncing… ' + s.progress + '%' : 'Connected',
+      statusStyle: 'color: ' + (!s.connected ? '#FCA5A5' : '#6EE7B7'),
+      dotStyle: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (!s.connected ? '#F05252' : '#22C55E'),
+      lastSync: s.connected ? s.lastSync : '—', recordCount: String(s.records),
+      progressStyle: 'display: block; height: 100%; border-radius: 6px; background: #22C55E; width: ' + s.progress + '%',
+      syncLabel: s.syncing ? 'Syncing…' : 'Sync now', spinClass: s.syncing ? 'spin' : '',
+      syncNow: () => { if (!s.syncing) this.runSync(); },
+      disconnect: () => { clearInterval(this._iv); this.flash({ connected: false, syncing: false }, 'QuickBooks disconnected'); },
+      connect: () => { this.flash({ connected: true }, 'QuickBooks connected'); this.runSync(); },
+      toggles: toggles, freq: s.freq,
+      onFreq: (e) => this.flash({ freq: e.target.value }, 'Sync frequency updated'),
+      accounts: this.accounts(), mapping: mapping,
+      saveMap: () => this.flash({}, 'Account mapping saved'),
+      log: log, noLog: log.length === 0,
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

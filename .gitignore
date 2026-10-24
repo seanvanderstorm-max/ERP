@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.netlify/
+.private/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+artifacts/browser/
+tools/rea/evidence.raw.json
+public/docs/
+public/db/
+deploy/.local/

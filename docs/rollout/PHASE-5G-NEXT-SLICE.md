@@ -1,0 +1,9 @@
+# Phase 5G — controlled cash shadow posting and reversal contracts
+
+Implemented locally following sponsor instruction. See [execution ledger](PHASE-5G-EXECUTION-LEDGER.md) and [implementation contract](PHASE-5G-IMPLEMENTATION-CONTRACT.md). Keep QuickBooks authoritative and preserve existing receipt evidence, proposed application claims, billing and AP/AR shadow journals.
+
+Define separately accepted synthetic contracts for receipt recognition and invoice/credit application posting. Distinguish observed reference, unapplied received funds, cleared bank reconciliation and actual settlement. Require explicit company/controller declarations of bank, AR and unapplied-funds treatment; do not infer deposits, earned revenue or cleared cash from Phase5F evidence. Unsupported classifications must remain blocked.
+
+Posting requires current exact accepted source versions, separately reviewed posting policy, current open period, active customer/job/branch/private proof, exact-hash independent approval and a separate explicit synthetic post. Retain immutable journal dimensions and source application links, serialize source admission and amount capacity, and prevent repeat posting across commands/versions. Define linked reversal/replacement without releasing retained preparation claims or corrupting historical invoice/credit relationships.
+
+Report unapplied versus allocated synthetic movement, customer/source control tie-outs and correction status; continue disclosing unknown openings and unreconciled statements. Define how source invoice replacements and existing application reservations constrain reversal. Verify concurrency, current authority, private boundaries, coherent restore/replay, browser/mobile and unchanged preview accounting. No real collection, bank/payment API, customer message, production posting, QuickBooks write or book cutover is authorized by this proposal.

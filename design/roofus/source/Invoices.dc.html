@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoofLedger — Invoices</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#08111A}
+*{box-sizing:border-box}
+a{color:#60A5FA;text-decoration:none}a:hover{color:#93C5FD}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icf{fill:currentColor;stroke:none;flex:none}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.btn-p{transition:filter .15s ease,transform .1s ease}.btn-p:hover{filter:brightness(1.1)}.btn-p:active{transform:scale(.97)}
+.ghost{transition:background .15s ease,color .15s ease}.ghost:hover{background:rgba(148,163,184,.1);color:#FFFFFF}
+.nav-i{transition:background .15s ease,color .15s ease}.nav-i:hover{background:rgba(148,163,184,.08);color:#FFFFFF}
+.row-h{transition:background .15s ease;cursor:pointer}.row-h:hover{background:rgba(148,163,184,.05)}
+.pop{animation:pop .25s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important} }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; color: #E6EDF5; font-family: 'Manrope', system-ui, sans-serif; font-size: 15px; line-height: 1.45; background: radial-gradient(900px 500px at 20% 0%, rgba(16,185,129,.10), transparent 60%), #08111A; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+
+  <main style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 18px; border-bottom: 1px solid #1B2C38">
+      <div style="display: flex; align-items: center; gap: 8px; margin-right: auto">
+        <a class="ghost" href="Settings.dc.html" aria-label="Account settings" style="width: 36px; height: 36px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+        <div style="text-align: right; line-height: 1.2"><div style="font-weight: 600; font-size: 15px; color: #FFFFFF">Austin G.</div><div style="font-size: 12px; color: #94A3B8">Admin</div></div>
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #2C4A5A, #1A2E3A); border: 2px solid #2B4252; color: #CDE7F0; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-left: 4px">AG</span>
+        <a class="ghost" href="PurchaseOrders.dc.html" aria-label="Notifications" style="position: relative; width: 40px; height: 40px; border-radius: 8px; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center; margin-left: 6px"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span style="position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span></a>
+        <button class="ghost" type="button" aria-label="Messages" onClick="{{chat}}" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg></button>
+      </div>
+      <label style="flex: 0 1 380px; min-width: 220px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 14px; border: 1px solid #1F3340; border-radius: 9px; background: rgba(15,27,36,.8); color: #94A3B8">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search invoices</span>
+        <input type="search" placeholder="Search invoices or clients..." value="{{q}}" onChange="{{onSearch}}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #E6EDF5; font-size: 14px; text-align: right">
+        <svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg>
+      </label>
+    </div>
+
+    <div style="padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <button class="btn-p" type="button" onClick="{{openNew}}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid #3B8EE8; border-radius: 7px; background: #1E7BE0; color: #FFFFFF; font-weight: 600; font-size: 14px"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New Invoice</button>
+        <button class="ghost" type="button" onClick="{{remindAll}}" style="height: 38px; padding: 0 14px; border: 1px solid #1F3340; border-radius: 7px; background: transparent; color: #CBD5E1; font-weight: 600; font-size: 13px">Remind all overdue</button>
+        <h1 style="margin: 0 0 0 auto; font-size: 24px; font-weight: 700; color: #FFFFFF">Invoices</h1>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+        <sc-for list="{{summary}}" as="k" hint-placeholder-count="4">
+          <div style="{{k.cardStyle}}">
+            <div style="font-size: 13px; color: #CBD5E1">{{k.label}}</div>
+            <div class="num" style="font-size: 24px; font-weight: 700; color: #FFFFFF">{{k.value}}</div>
+            <div style="font-size: 12px; color: #94A3B8">{{k.sub}}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div role="tablist" aria-label="Invoice status" style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}} <span class="num" style="opacity: .7">{{t.count}}</span></button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+        <section style="flex: 2 1 520px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); overflow-x: auto">
+          <table style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 14px">
+            <thead>
+              <tr style="color: #94A3B8; font-size: 12px; text-align: right">
+                <th style="padding: 11px 14px; font-weight: 600; text-align: left">Status</th>
+                <th style="padding: 11px 14px; font-weight: 600">Amount</th>
+                <th style="padding: 11px 14px; font-weight: 600">Due</th>
+                <th style="padding: 11px 14px; font-weight: 600">Job / client</th>
+                <th style="padding: 11px 14px; font-weight: 600">Invoice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+                <tr class="row-h" onClick="{{r.pick}}" style="{{r.rowStyle}}">
+                  <td style="padding: 11px 14px"><span style="{{r.badge}}">{{r.statusLabel}}</span></td>
+                  <td class="num" style="padding: 11px 14px; text-align: right; color: #FFFFFF; font-weight: 600">{{r.amtFmt}}</td>
+                  <td style="padding: 11px 14px; text-align: right; color: #CBD5E1">{{r.due}}</td>
+                  <td style="padding: 11px 14px; text-align: right"><div style="color: #FFFFFF">{{r.addr}}</div><div style="font-size: 12px; color: #94A3B8">{{r.client}} · {{r.type}}</div></td>
+                  <td style="padding: 11px 14px; text-align: right"><button type="button" onClick="{{r.pick}}" class="num" style="border: 0; padding: 0; background: none; color: #60A5FA; font-weight: 700; font-size: 14px">#{{r.id}}</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; color: #94A3B8">No invoices here.</div></sc-if>
+        </section>
+
+        <!-- preview -->
+        <section aria-label="Invoice preview" style="flex: 1 1 320px; min-width: 0; border: 1px solid #1F3340; border-radius: 6px; background: rgba(14,26,35,.85); padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+            <span style="{{p.badge}}">{{p.statusLabel}}</span>
+            <div style="text-align: right">
+              <div class="num" style="font-size: 22px; font-weight: 800; color: #FFFFFF">Invoice #{{p.id}}</div>
+              <div style="font-size: 12px; color: #94A3B8">Issued {{p.issued}} · Due {{p.due}}</div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid #1B2C38; border-bottom: 1px solid #1B2C38; font-size: 13px">
+            <div><div style="color: #94A3B8">From</div><div style="color: #E6EDF5">[Your company]</div></div>
+            <div style="text-align: right"><div style="color: #94A3B8">Bill to</div><div style="color: #E6EDF5">{{p.client}}</div><div style="color: #CBD5E1">{{p.addr}}</div></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px"><span class="num">{{p.amtFmt}}</span><span>{{p.line}}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #94A3B8"><span class="num">{{p.paidFmt}}</span><span>Payments received</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid #1B2C38"><span class="num" style="font-size: 22px; font-weight: 800; color: #FFFFFF">{{p.balanceFmt}}</span><span style="font-weight: 700">Balance due</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+            <sc-if value="{{p.isDraft}}" hint-placeholder-val="{{ false }}">
+              <button class="btn-p" type="button" onClick="{{send}}" style="height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: #1E7BE0; color: #FFFFFF; font-weight: 700; font-size: 13px">Send to client</button>
+            </sc-if>
+            <sc-if value="{{p.isOverdue}}" hint-placeholder-val="{{ false }}">
+              <button class="ghost" type="button" onClick="{{remind}}" style="height: 38px; padding: 0 14px; border: 1px solid #5A3A22; border-radius: 7px; background: transparent; color: #FDBA74; font-weight: 600; font-size: 13px">Send reminder</button>
+            </sc-if>
+            <sc-if value="{{p.isOpen}}" hint-placeholder-val="{{ true }}">
+              <button class="btn-p" type="button" onClick="{{markPaid}}" style="height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: #15A872; color: #FFFFFF; font-weight: 700; font-size: 13px">Record payment</button>
+            </sc-if>
+            <button class="ghost" type="button" onClick="{{download}}" style="height: 38px; padding: 0 14px; border: 1px solid #2A3D4B; border-radius: 7px; background: transparent; color: #E6EDF5; font-weight: 600; font-size: 13px">Download PDF</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <nav aria-label="Main" style="flex: 1 1 230px; max-width: 100%; border-left: 1px solid #1B2C38; background: rgba(9,18,25,.92); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 8px 18px; color: #FFFFFF">
+      <span style="font-size: 21px; font-weight: 800; letter-spacing: -0.02em">RoofLedger</span>
+      <svg class="ic" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" style="color: #2DD4A4; stroke-width: 2.2"><path d="M2 14 15 3l8 7"></path><path d="M6 11v16h7"></path><path d="M17 27V19M22 27V14M27 27V9M32 27V5"></path><path d="M25 8l7-5"></path></svg>
+    </a>
+    <a class="nav-i" href="Main.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Dashboard<svg class="icf" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"></path></svg></a>
+    <a class="nav-i" href="Jobs.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Jobs<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"></path></svg></a>
+    <a class="nav-i" href="Estimating.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Estimating</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l5-4 5 4v10zM14 20V4h6v16zM8 20v-4h2v4"></path></svg></a>
+    <a class="nav-i" href="Financials.dc.html" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="color: #94A3B8"><path d="M6 9l6 6 6-6"></path></svg><span style="flex: 1; text-align: right">Financials</span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path><path d="M15 9.5c0-1.2-1.3-2-3-2s-3 .8-3 2 1.3 1.7 3 2 3 .9 3 2.2-1.3 2-3 2-3-.8-3-2M12 6v1.5M12 16.5V18"></path></svg></a>
+    <a class="nav-i" href="Invoices.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #FFFFFF; background: linear-gradient(90deg, #1A2A36, #22333F); box-shadow: inset 0 0 0 1px #2A3D4B">Invoices<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg></a>
+    <a class="nav-i" href="PurchaseOrders.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 42px; padding: 0 14px; border-radius: 8px; font-size: 15px; color: #E6EDF5">Purchase Orders<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H7M10 20h.01M17 20h.01"></path></svg></a>
+    <div style="height: 1px; background: #1B2C38; margin: 10px 6px"></div>
+    <div style="text-align: center; font-size: 14px; color: #8696AA; padding: 2px 0 6px">Integrations</div>
+    <a class="nav-i" href="QuickBooks.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">QuickBooks<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #2CA01C; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">qb</span></a>
+    <a class="nav-i" href="Beacon.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Beacon<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #1E5BB8; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M6 14l6-6 6 6M6 20l6-6 6 6"></path></svg></span></a>
+    <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid #1B2C38">
+      <a class="nav-i" href="Settings.dc.html" style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 44px; padding: 0 14px; border-radius: 8px; color: #E6EDF5; font-size: 15px">Settings<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg></a>
+    </div>
+  </nav>
+
+  <!-- NEW INVOICE MODAL -->
+  <sc-if value="{{modal}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{closeModal}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(4,9,14,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px">
+      <div class="pop" role="dialog" aria-modal="true" aria-label="New invoice" onClick="{{stop}}" style="width: 100%; max-width: 460px; border: 1px solid #1F3340; border-radius: 12px; background: #0E1A24; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #FFFFFF">New invoice</h2>
+          <button class="ghost" type="button" aria-label="Close" onClick="{{closeModal}}" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #A3B1C4; display: inline-flex; align-items: center; justify-content: center"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Job
+          <select value="{{fJob}}" onChange="{{onJob}}" style="height: 42px; padding: 0 10px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+            <sc-for list="{{jobOptions}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}">{{o.label}}</option></sc-for>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Billing type
+          <select value="{{fType}}" onChange="{{onType}}" style="height: 42px; padding: 0 10px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+            <option value="Deposit">Deposit (30%)</option>
+            <option value="Progress">Progress billing (50%)</option>
+            <option value="Final">Final balance (20%)</option>
+          </select>
+        </label>
+        <div style="display: flex; gap: 10px">
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Amount ($)
+            <input type="number" min="0" value="{{fAmt}}" onChange="{{onAmt}}" style="height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+          </label>
+          <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #CBD5E1">Terms
+            <select value="{{fTerms}}" onChange="{{onTerms}}" style="height: 42px; padding: 0 10px; border-radius: 8px; border: 1px solid #263A49; background: #0A141C; color: #E6EDF5; font-size: 14px">
+              <option value="0">Due on receipt</option><option value="15">Net 15</option><option value="30">Net 30</option>
+            </select>
+          </label>
+        </div>
+        <sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #FCA5A5">{{err}}</div></sc-if>
+        <button class="btn-p" type="button" onClick="{{create}}" style="height: 44px; border: 0; border-radius: 8px; background: #1E7BE0; color: #FFFFFF; font-weight: 700; font-size: 14px">Save as draft</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 10px; border: 1px solid #1F4D3E; background: #0F1F1A; color: #D1FAE5; font-size: 14px; font-weight: 600">
+      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: #34D399"><path d="M5 12l5 5L20 7"></path></svg>{{toast}}
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  jobs() {
+    return [
+      { addr: '124 Elm St', client: 'Hendricks', price: 31200 },
+      { addr: '882 Oak Dr', client: 'Patel', price: 15600 },
+      { addr: '44 Spruce Ln', client: 'Nguyen', price: 34800 },
+      { addr: '17 Birch Ct', client: 'Alvarez', price: 26400 },
+      { addr: '9 Cedar Way', client: 'Brooks', price: 22100 },
+      { addr: '412 Maple Rd', client: 'Okafor', price: 24600 },
+      { addr: '312 Pine St', client: 'Lindqvist', price: 18750 }
+    ];
+  }
+  baseInv() {
+    return [
+      { id: 1094, addr: '44 Spruce Ln', client: 'Nguyen', type: 'Progress', amt: 19350, issued: 'Oct 9', due: 'Oct 24', bucket: 0, status: 'open' },
+      { id: 1093, addr: '124 Elm St', client: 'Hendricks', type: 'Progress', amt: 18400, issued: 'Oct 6', due: 'Oct 21', bucket: 0, status: 'open' },
+      { id: 1092, addr: '412 Maple Rd', client: 'Okafor', type: 'Final', amt: 24600, issued: 'Sep 30', due: 'Oct 15', bucket: 0, status: 'paid' },
+      { id: 1089, addr: '17 Birch Ct', client: 'Alvarez', type: 'Progress', amt: 19840, issued: 'Sep 22', due: 'Oct 7', bucket: 1, status: 'open' },
+      { id: 1088, addr: '882 Oak Dr', client: 'Patel', type: 'Final', amt: 9200, issued: 'Sep 18', due: 'Oct 3', bucket: 1, status: 'open' },
+      { id: 1084, addr: '9 Cedar Way', client: 'Brooks', type: 'Deposit', amt: 12390, issued: 'Aug 28', due: 'Sep 12', bucket: 2, status: 'open' },
+      { id: 1079, addr: '312 Pine St', client: 'Lindqvist', type: 'Deposit', amt: 5140, issued: 'Jul 30', due: 'Aug 14', bucket: 3, status: 'open' }
+    ];
+  }
+  s() {
+    const st = this.state || {};
+    return {
+      inv: st.inv || this.baseInv(), sel: st.sel === undefined ? 3 : st.sel, tab: st.tab || 'all', q: st.q || '',
+      modal: !!st.modal, fJob: st.fJob || '0', fType: st.fType || 'Progress', fAmt: st.fAmt === undefined ? '15600' : st.fAmt, fTerms: st.fTerms || '15',
+      err: st.err || '', toast: st.toast || ''
+    };
+  }
+  fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  pct(t) { return t === 'Deposit' ? 0.3 : t === 'Final' ? 0.2 : 0.5; }
+  flash(patch, msg) {
+    patch.toast = msg;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+    this.setState(patch);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  renderVals() {
+    const s = this.s();
+    const fmt = (n) => this.fmt(n);
+    const overdue = (i) => i.status === 'open' && i.bucket >= 1;
+    const labelOf = (i) => (i.status === 'paid' ? 'Paid' : i.status === 'draft' ? 'Draft' : overdue(i) ? (i.bucket >= 2 ? (i.bucket === 3 ? '60+ days late' : '31-60 days late') : '1-30 days late') : 'Open');
+    const badgeOf = (i) => 'display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; ' + (i.status === 'paid' ? 'background: rgba(16,185,129,.14); color: #6EE7B7' : i.status === 'draft' ? 'background: rgba(148,163,184,.14); color: #CBD5E1' : i.bucket >= 2 ? 'background: rgba(240,82,82,.15); color: #FCA5A5' : i.bucket === 1 ? 'background: rgba(245,207,74,.14); color: #F5CF4A' : 'background: rgba(96,165,250,.14); color: #93C5FD');
+
+    const q = s.q.trim().toLowerCase();
+    const match = (i) => {
+      if (s.tab === 'draft' && i.status !== 'draft') return false;
+      if (s.tab === 'open' && i.status !== 'open') return false;
+      if (s.tab === 'overdue' && !overdue(i)) return false;
+      if (s.tab === 'paid' && i.status !== 'paid') return false;
+      if (q && ('#' + i.id + ' ' + i.addr + ' ' + i.client).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    };
+    const rows = s.inv.map((i, ii) => ({ i: i, ii: ii })).filter((x) => match(x.i)).map((x) => ({
+      id: x.i.id, addr: x.i.addr, client: x.i.client, type: x.i.type,
+      due: x.i.status === 'draft' ? '—' : x.i.due,
+      amtFmt: fmt(x.i.amt), statusLabel: labelOf(x.i), badge: badgeOf(x.i),
+      rowStyle: 'border-top: 1px solid #1B2C38; ' + (x.ii === s.sel ? 'background: rgba(96,165,250,.07); box-shadow: inset -3px 0 0 #22C55E' : ''),
+      pick: () => this.setState({ sel: x.ii })
+    }));
+
+    const counts = {
+      all: s.inv.length,
+      draft: s.inv.filter((i) => i.status === 'draft').length,
+      open: s.inv.filter((i) => i.status === 'open').length,
+      overdue: s.inv.filter(overdue).length,
+      paid: s.inv.filter((i) => i.status === 'paid').length
+    };
+    const tabs = [['all', 'All'], ['draft', 'Drafts'], ['open', 'Open'], ['overdue', 'Overdue'], ['paid', 'Paid']].map((t) => ({
+      label: t[1], count: String(counts[t[0]]), on: s.tab === t[0],
+      style: 'height: 36px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600; ' + (s.tab === t[0] ? 'border: 1px solid #2A3D4B; background: #1A2A36; color: #FFFFFF' : 'border: 1px solid #1F3340; background: transparent; color: #A3B1C4'),
+      pick: () => this.setState({ tab: t[0] })
+    }));
+
+    const ar = s.inv.filter((i) => i.status === 'open').reduce((a, i) => a + i.amt, 0);
+    const od = s.inv.filter(overdue).reduce((a, i) => a + i.amt, 0);
+    const paid = s.inv.filter((i) => i.status === 'paid').reduce((a, i) => a + i.amt, 0);
+    const card = 'padding: 14px 16px; border-radius: 6px; text-align: right; ';
+    const green = card + 'border: 1px solid #1F3A3A; background: linear-gradient(170deg, #12322E 0%, #0E2226 55%, #0D1B23 100%)';
+    const warm = card + 'border: 1px solid #5A3A22; background: radial-gradient(120% 140% at 0% 50%, rgba(234,120,40,.2), transparent 55%), #10171C';
+    const summary = [
+      { label: 'Outstanding', value: fmt(ar), sub: counts.open + ' open invoices', cardStyle: green },
+      { label: 'Overdue', value: fmt(od), sub: counts.overdue + ' past due', cardStyle: warm },
+      { label: 'Collected', value: fmt(paid), sub: 'This month', cardStyle: green },
+      { label: 'Drafts', value: String(counts.draft), sub: 'Not yet sent', cardStyle: green }
+    ];
+
+    const cur = s.inv[s.sel] || s.inv[0];
+    const isPaid = cur.status === 'paid';
+    const p = {
+      id: cur.id, addr: cur.addr, client: cur.client,
+      issued: cur.status === 'draft' ? 'not yet' : cur.issued, due: cur.status === 'draft' ? '—' : cur.due,
+      statusLabel: labelOf(cur), badge: badgeOf(cur),
+      line: cur.type === 'Deposit' ? 'Deposit — 30% of contract' : cur.type === 'Final' ? 'Final balance on completion' : 'Progress billing — 50% of contract',
+      amtFmt: fmt(cur.amt), paidFmt: isPaid ? '−' + fmt(cur.amt) : '$0', balanceFmt: isPaid ? '$0' : fmt(cur.amt),
+      isDraft: cur.status === 'draft', isOpen: cur.status === 'open', isOverdue: overdue(cur)
+    };
+    const setCur = (patch) => s.inv.map((x, xi) => (xi === s.sel ? Object.assign({}, x, patch) : x));
+
+    const J = this.jobs();
+    const amtFor = (ji, t) => String(Math.round((J[Number(ji)] || J[0]).price * this.pct(t)));
+
+    return {
+      q: s.q, onSearch: (e) => this.setState({ q: e.target.value }),
+      chat: () => this.flash({}, 'No new messages'),
+      summary: summary, tabs: tabs, rows: rows, noRows: rows.length === 0, p: p,
+      send: () => this.flash({ inv: setCur({ status: 'open', bucket: 0, issued: 'Oct 16' }) }, 'Invoice #' + cur.id + ' sent to ' + cur.client),
+      markPaid: () => this.flash({ inv: setCur({ status: 'paid' }) }, 'Payment of ' + fmt(cur.amt) + ' recorded on #' + cur.id),
+      remind: () => this.flash({}, 'Reminder sent to ' + cur.client + ' for #' + cur.id),
+      remindAll: () => this.flash({}, counts.overdue ? 'Reminders sent for ' + counts.overdue + ' overdue invoices' : 'Nothing overdue'),
+      download: () => this.flash({}, 'Invoice #' + cur.id + ' PDF downloaded (demo)'),
+      modal: s.modal,
+      openNew: () => this.setState({ modal: true, err: '', fJob: '0', fType: 'Progress', fAmt: amtFor('0', 'Progress'), fTerms: '15' }),
+      closeModal: () => this.setState({ modal: false }),
+      stop: (e) => e.stopPropagation(),
+      jobOptions: J.map((j, ji) => ({ value: String(ji), label: j.addr + ' · ' + j.client })),
+      fJob: s.fJob, fType: s.fType, fAmt: s.fAmt, fTerms: s.fTerms,
+      onJob: (e) => this.setState({ fJob: e.target.value, fAmt: amtFor(e.target.value, s.fType) }),
+      onType: (e) => this.setState({ fType: e.target.value, fAmt: amtFor(s.fJob, e.target.value) }),
+      onAmt: (e) => this.setState({ fAmt: e.target.value }),
+      onTerms: (e) => this.setState({ fTerms: e.target.value }),
+      create: () => {
+        const amt = Number(s.fAmt);
+        if (!(amt > 0)) { this.setState({ err: 'Enter an amount greater than $0.' }); return; }
+        const j = J[Number(s.fJob)] || J[0];
+        const id = s.inv.reduce((m, i) => Math.max(m, i.id), 0) + 1;
+        const due = s.fTerms === '0' ? 'Oct 16' : s.fTerms === '15' ? 'Oct 31' : 'Nov 15';
+        const ni = { id: id, addr: j.addr, client: j.client, type: s.fType, amt: amt, issued: 'Oct 16', due: due, bucket: 0, status: 'draft' };
+        this.flash({ inv: [ni].concat(s.inv), sel: 0, tab: 'all', modal: false, err: '' }, 'Draft #' + id + ' saved for ' + j.addr);
+      },
+      err: s.err,
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "verifiedAt": "2026-10-18T14:34:34.326Z",
+  "scope": "Synthetic controlled estimating quantity bindings",
+  "implemented": true,
+  "released": false,
+  "rootTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "apiTests": {
+    "passed": 70,
+    "failed": 0
+  },
+  "totalTests": 98,
+  "browserChecks": {
+    "passed": 12,
+    "failed": 0,
+    "pageErrors": 0
+  },
+  "build": {
+    "passed": true,
+    "modules": 1608,
+    "splitQuantityBindingWorkspace": true
+  },
+  "independentReview": {
+    "completed": true,
+    "materialFindings": 0,
+    "remainingMaterialFindings": 0
+  },
+  "recovery": {
+    "coherentSnapshot": true,
+    "estimateBindingsReproduced": true,
+    "boundEstimateLines": 2,
+    "takeoffsMatch": true,
+    "estimateVersions": 5,
+    "reviewedSourceRetained": true,
+    "bindingReceiptReplayed": true
+  },
+  "preview": {
+    "recordsPreserved": true,
+    "fixtureReset": false,
+    "adminLoginPassed": true,
+    "sourceScanGate": true,
+    "priorWorkspacesRetained": true,
+    "accountingRetained": true,
+    "readyStatus": 200
+  },
+  "financialPostings": 0,
+  "externalProviderCalls": 0,
+  "automaticRoofExtraction": false,
+  "fieldVerificationClaimed": false,
+  "productionAcceptance": false,
+  "nextSlice": "P3C reviewed roof geometry and slope-aware quantities"
+}

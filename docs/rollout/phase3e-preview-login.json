@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-10-18T17:08:35.171Z",
+  "workspaceUrl": "http://127.0.0.1:8787/workspace",
+  "accountingUrl": "http://127.0.0.1:8787/demo",
+  "adminLoginPassed": true,
+  "extractionAvailable": false,
+  "offlineAdapterInjected": false,
+  "takeoffsAvailable": true,
+  "controlledEstimatingBindingsAvailable": true,
+  "roofGeometryEditorAvailable": true,
+  "existingCustomers": 1,
+  "existingJobs": 1,
+  "sourceScanGate": true,
+  "healthPhase": "P3E",
+  "readyStatus": 200,
+  "priorWorkspacesRetained": true,
+  "logoutPassed": true,
+  "accountingScreensRetained": true,
+  "previewBusinessFixturesInserted": 0,
+  "pageErrors": []
+}

@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "protected contract workspace starts empty and enables only synthetic evidence capture",
+    "lost evidence capture replays once, freezes $1,488.44 price/$1,100 planned cost and blocks self acceptance",
+    "independent exact-evidence acceptance survives a dropped response with matching retry only",
+    "lost conversion response confirms one canonical draft job and one immutable conversion",
+    "converted job opens its retained handoff; later job-name edits preserve original contractual scope and budget",
+    "restart retains acceptance history, conversion identity and mobile contract layout",
+    "explicit existing-job linking rejects stale review, then preserves the selected draft fields and revision",
+    "revoked accepted evidence blocks job creation and can be voided without erasing its history",
+    "contract search and lifecycle filters use retained records",
+    "revoked contract authority removes acceptance/conversion controls",
+    "partial commercial permissions do not request the handoff or eject users from job editing and documents",
+    "branch reassignment clears contracts and denies direct history",
+    "session expiry clears contract evidence and pending conversions without browser persistence",
+    "accounting Financials remain available"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false,
+  "passed": true,
+  "verifiedAt": "2026-10-17T17:36:30.166Z"
+}

@@ -1,0 +1,13 @@
+# Phase 3E execution contract
+
+October 18, 2026. Authorized by user: extraction adapter contracts and accuracy fixtures.
+
+Deliver a provider-neutral extraction request/result contract with strict source hash/version/format/byte/page/pixel limits, canonical geometry and explicit scale/pitch/confidence/limitations. Default configuration has no adapter and cannot fabricate extraction success. An explicit synthetic offline collaborator is restricted to marker-checked isolated fixtures; it is not injected into the preserving preview or production.
+
+Retain extraction requests and candidate evidence in a scoped durable ledger, with stable provider identity, bounded fenced leases, timeout/cancel contracts and lookup-only reconciliation of uncertain/closed effects. Adapter work happens outside database transactions. Current worker/requestor authority and pinned source/input remain checked at dispatch and publication. No provider output becomes reviewed quantity directly.
+
+Expose adapter availability, request/cancel/reconciliation status, candidate/source comparison and explicit candidate adoption to a new intake revision. Adoption is atomic, idempotent, source-checked and retains provenance/history; existing process plus independent review is still required before estimating. Newer input, cancellation, stale leases, changed/retired sources and revoked authority cannot adopt an old candidate. Existing estimates/accounting remain unchanged.
+
+Create a separately specified accuracy corpus, known dimensions/calibration/slopes, negative and ambiguous cases, scorer thresholds and labelled synthetic metrics. Test contract violations, source limits, identity/candidate forgery, uncertain effect/restart/reconciliation, races, rollback, scoped access, actual Chrome/mobile, coherent restore and preview preservation. No real provider, network extraction, real accuracy claim, production/pilot release or new example preview business records.
+
+Completion evidence: 106 API tests and 28 root tests pass; 12 actual Chrome checks cover unavailable/synthetic modes, lost enqueue/recovery/adoption/cancellation responses, candidate comparison/source download/mobile, independent review, explicit estimating rebind, scoped access, logout and accounting. Independent review resolved three findings and confirmed no remaining actionable issues. Restore retains three extraction tasks/fourteen events/three offline effects, fences an unexpired extraction lease, confirms lookup without resubmit and replays an adopted intake receipt. Preview business hashes and private bytes remain unchanged. No real extraction provider, financial effects or production release.

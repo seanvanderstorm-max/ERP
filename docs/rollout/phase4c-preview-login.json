@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-10-18T21:38:53.927Z",
+  "adminLoginPassed": true,
+  "materialReceiptsAvailable": true,
+  "acknowledgedOrders": 0,
+  "createBlockedWithoutAcknowledgedOrder": true,
+  "liveSupplierSending": false,
+  "mobileOverflow": false,
+  "healthPhase": "P4C",
+  "readyStatus": 200,
+  "priorWorkspacesRetained": true,
+  "logoutPassed": true,
+  "accountingScreensRetained": true,
+  "previewBusinessFixturesInserted": 0,
+  "pageErrors": []
+}

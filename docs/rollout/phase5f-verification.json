@@ -1,0 +1,100 @@
+{
+  "verifiedAt": "2026-10-21T18:01:55.250Z",
+  "scope": "Phase5F controlled cash receipt and application preparation",
+  "implemented": true,
+  "developmentVerified": true,
+  "released": false,
+  "rootTests": {
+    "passed": 29,
+    "failed": 0,
+    "log": "artifacts/phase5f-app-tests.log"
+  },
+  "apiRegression": {
+    "status": "passed",
+    "passed": 335,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMilliseconds": 1260876.5259,
+    "log": "services/roof-api/.local/phase5f-api-tests.log"
+  },
+  "focusedCash": {
+    "passed": 14,
+    "failed": 0,
+    "log": "artifacts/phase5f-focused.log"
+  },
+  "browser": {
+    "workflowChecks": 8,
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "lostResponseRetry": true,
+    "independentReview": true,
+    "privatePreparedDownload": true,
+    "partialReceiptProposal": true,
+    "linkedCreditProposal": true,
+    "pendingCorrectionClaimsRetained": true,
+    "csrfLogoutDenied": true
+  },
+  "historyRendering": {
+    "retainedVersions": 250,
+    "rowsPerVersion": 100,
+    "passed": true,
+    "log": "artifacts/phase5f-history-browser.log"
+  },
+  "build": {
+    "apiPassed": true,
+    "uiPassed": true,
+    "uiModules": 1628
+  },
+  "recovery": {
+    "cashMatch": true,
+    "cashRecords": 3,
+    "cashVersions": 10,
+    "coherentSnapshot": true,
+    "pendingApplicationRetained": true,
+    "originalCommandReplay": true,
+    "restoredDiscardRetainsClaims": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:8787/workspace",
+    "adminLoginPassed": true,
+    "readyStatus": 200,
+    "accountingRetained": true,
+    "recordsUnchanged": true,
+    "preservationSha256": "abc4ff9dae884d2e1c0afb6f7f935b12fc0cb2481fdcff6a6ed99a5f5dbe4bca",
+    "businessRecordsInserted": 0,
+    "cashRecords": 0,
+    "arJournals": 0
+  },
+  "publicBuild": {
+    "filesScanned": 56,
+    "privateDataPublished": false,
+    "internalRolloutPublished": false
+  },
+  "independentReview": {
+    "importantFindings": 0,
+    "finalRecheck": "No important actionable issues; historical invoice eligibility, retained claims, current policy and UI explicit method selection rechecked read-only"
+  },
+  "migrations": [
+    "031_cash_preparation.sql"
+  ],
+  "runtimeScopedTables": 96,
+  "bookAuthority": "quickbooks",
+  "purpose": "application_preparation_only",
+  "collectionVerified": false,
+  "bankClearanceVerified": false,
+  "cashPostingEnabled": false,
+  "creditApplicationEnabled": false,
+  "billingAndArEffects": 0,
+  "bankCalls": 0,
+  "quickbooksEffects": 0,
+  "externalMessages": 0,
+  "remaining": [
+    "Separate cash recognition/application posting and reversal contract",
+    "Actual company/controller policy acceptance, opening balances and reconciled statements",
+    "Production identity/scanner/provider and pilot acceptance",
+    "Unsupported deposit/revenue/clearance treatments"
+  ],
+  "nextSlice": "P5G controlled cash shadow posting and reversal contracts",
+  "totalUniqueTests": 364
+}

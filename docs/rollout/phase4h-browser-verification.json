@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-10-19T00:22:20.417Z",
+  "checks": [
+    "money fields remain synchronized after removing a preceding source row",
+    "lost committed response retries one private cost document and entered descriptions remain escaped",
+    "exact-hash review is independent from source preparer",
+    "source quantity tax freight and discount allocate exactly with explicit original budget mapping",
+    "budget change preserves original approved baseline and independent authority",
+    "variance separates current budget commitments cost candidates disputed and unallocated evidence without invented accounting",
+    "cost review and immutable money history fit mobile",
+    "pending variance correction retains effective accepted evidence and frozen baseline",
+    "CSRF session logout and browser errors verified"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

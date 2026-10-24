@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-10-17T16:29:31.674Z",
+  "workspaceUrl": "http://127.0.0.1:8787/workspace",
+  "accountingUrl": "http://127.0.0.1:8787/demo",
+  "adminLoginPassed": true,
+  "proposalsAvailable": true,
+  "creationRequiresApprovedEstimate": true,
+  "existingCustomers": 1,
+  "healthPhase": "P2D",
+  "readyStatus": 200,
+  "logoutPassed": true,
+  "accountingScreensRetained": true,
+  "previewBusinessFixturesInserted": 0
+}
