@@ -39,7 +39,7 @@
     },
     {
       "id": "P5",
-      "status": "P5A financial foundation, P5B supplier preparation, P5C AP shadow ledger, P5D customer billing, P5E customer AR shadow posting, P5F cash preparation P5G controlled synthetic cash posting/reversals verified locally; P5H customer balance reconciliation/statement preparation implemented and verified on Linux (361 API tests after independent review fixes, 8 browser groups, coherent restore, public scan); Windows preview preservation pending; production ledger, provider reconciliation, migration and full pilot acceptance open",
+      "status": "P5A financial foundation, P5B supplier preparation, P5C AP shadow ledger, P5D customer billing, P5E customer AR shadow posting, P5F cash preparation P5G controlled synthetic cash posting/reversals verified locally; P5H customer balance reconciliation/statement preparation implemented and verified on Linux (361 API tests after independent review fixes, 8 browser groups, coherent restore, public scan); P5I declared opening balances with control tie-out implemented and verified on Linux (380 API tests after independent review fixes, 9 browser checks, coherent restore, public scan; declaration only, not posted, not used by statements); Windows preview preservation pending; production ledger, provider reconciliation, migration and full pilot acceptance open",
       "released": false
     },
     {
@@ -164,16 +164,17 @@
     "P5D: 311 API + 29 application tests = 340 passing, including ten billing checks; eight Chrome workflow groups, 250-version payable history, coherent restore/replay, unchanged preview accounting/private bytes/audit, 89 forced-RLS tables and 54-file public scan; independent findings fixed/rechecked",
     "P5E: 321 API cases + 29 application tests = 350 verified; full API run320pass/1 older date-fixture failure resolved by explicit outside-plan test date, complete field19+AR10 recheck29passed; nine Chrome workflow groups, 250-version payable history, coherent AR restore/post replay, unchanged preview records/accounting/private bytes, 93 forced-RLS tables and55-file public scan; independent source/recovery/test-delta review found no important issues",
     "P5F: full API335 + application29 = 364 tests passed, zero failures; eight Chrome workflow groups, 250-version payable history, coherent cash restore/replay with three records and ten versions, unchanged preview records/private bytes/accounting, 96 forced-RLS tables and56-file public boundary scan; independent review found no important issues; preparation only",
-    "P5G: complete API346 + application29 = 375 tests passed, zero failures; eight Chrome workflow groups, 250-version lazy history, coherent four-request/thirteen-version/two-journal recovery with pending reversal and exact post replay; preview unchanged including cash preparation, 100 forced-RLS tables, 57-file public scan; independent selector finding fixed and rechecked"
+    "P5G: complete API346 + application29 = 375 tests passed, zero failures; eight Chrome workflow groups, 250-version lazy history, coherent four-request/thirteen-version/two-journal recovery with pending reversal and exact post replay; preview unchanged including cash preparation, 100 forced-RLS tables, 57-file public scan; independent selector finding fixed and rechecked",
+    "P5I: full API 380 tests passed (361 prior + 16 opening + 3 overlap), zero failures, after independent review fixes; nine Chrome checks, coherent restore with accepted and pending declarations, 106 forced-RLS tables, public build scan; declared openings are evidence only: not posted to any ledger, not verified against QuickBooks and not used by statements"
   ],
   "next_slice": {
-    "id": "P5H",
-    "status": "Customer balance reconciliation and statement preparation proposed",
+    "id": "P5J",
+    "status": "Proposed: statements consume the accepted opening declaration, or JobNimbus data extraction",
     "recommended_execution": "direct in current chat",
     "prerequisites": [
-      "QuickBooks remains authoritative; preserve billing, cash preparation claims and AP/AR/cash shadow history",
-      "Reproduce customer/source movement across exact ledger links without double-counting credits",
-      "Explicit cutoff, unknown openings, independent reconciliation and private statement preparation only; no customer delivery or bank reconciliation inferred"
+      "QuickBooks remains authoritative; the accepted declaration stays declared-only until a separate contract says otherwise",
+      "Any statement use of openings must keep exact cutoffs, disclose the declared basis and keep the overlap guard",
+      "JobNimbus extraction needs a separate evidence and cutover contract"
     ],
     "live_data_permitted": false
   },
@@ -612,6 +613,17 @@
       "bank_clearance_verified": false,
       "financial_effects": "synthetic_cash_only",
       "live_data_permitted": false
+    },
+    {
+      "id": "P5I",
+      "status": "Synthetic development implemented and verified; production financial release pending",
+      "implemented": true,
+      "verified": true,
+      "released": false,
+      "scope": "Declared customer receivable opening balances (open invoices, unapplied credits, unapplied receipts) from QuickBooks evidence, exact-cent control tie-out, single accepted declaration, overlap guard against retained shadow activity, independent review, private export",
+      "verification": "phase5i-verification.json",
+      "execution_ledger": "PHASE-5I-EXECUTION-LEDGER.md",
+      "browser": "phase5i-browser-verification.json"
     }
   ],
   "local_development_database": {

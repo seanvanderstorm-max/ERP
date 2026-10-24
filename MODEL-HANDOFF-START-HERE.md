@@ -8,7 +8,7 @@ Build a phased roofing-company ERP with deep accounting controls, using the supp
 
 ## Current status
 
-- Development has progressed through **Phase 5G — controlled cash shadow posting and reversals**. Phase 5H is proposed, not implemented.
+- Development has progressed through **Phase 5I — declared opening balances with control tie-out** (after 5H customer statements and 5G cash shadow posting). The next phase is proposed in `docs/rollout/rollout-status.json` (`next_slice`).
 - The protected operational application is a React UI plus `services/roof-api`, a TypeScript/Fastify/PostgreSQL service with 32 ordered migrations and 100 scoped forced-RLS runtime tables at the last checkpoint.
 - The separate public sample accounting demo runs at **https://erp.seanharris.net/demo**. The Netlify root redirects there; `roof.seanharris.net` remains an alias. The sponsor explicitly confirmed **website assets only**, with no hosted operational API yet.
 - The protected API/database are local. The previously verified local preview was `http://127.0.0.1:8787/workspace`; its availability is machine/session dependent. The synthetic preview uses the sponsor-requested admin/admin login. That is not production authentication.
@@ -100,6 +100,7 @@ The full API suite previously took about 23 minutes and must run serially agains
 ## Update — October 23, 2026
 
 - Phase 5H (customer balance reconciliation and private statement preparation) is implemented and verified on a Linux workspace: 361 API tests pass after independent-review fixes, eight browser workflow groups pass, coherent restore and public bundle scan recorded. See `docs/rollout/PHASE-5H-EXECUTION-LEDGER.md`. The Windows preserved-preview check has not been rerun.
+- Phase 5I (declared opening balances) is implemented and verified on the same Linux workspace: 380 API tests pass after independent-review fixes, nine browser checks pass, coherent restore and public scan recorded. See `docs/rollout/PHASE-5I-EXECUTION-LEDGER.md`.
 - The project now runs on Linux/macOS as well: `services/roof-api/scripts/setup-local-postgres.sh`, `ROOF_PG_BIN` support in `verify-restore.ts`. The pinned `typescript@7` package has platform binaries; compile with a TypeScript 6 `tsc` elsewhere.
 - Hosting package H1 (`deploy/`, `docs/rollout/HOSTING-H1-CONTRACT.md`, `deploy/DEPLOY.md`) is written and config-validated but not yet deployed: Caddy + Dex OIDC + PostgreSQL + the API on the sponsor's Netcup host, DNS move of erp.seanharris.net, laptop launcher `Run RoofUs Locally.cmd`.
 - The sponsor intends to create a private GitHub repository for this project; as of this update the workspace is still an untracked snapshot.

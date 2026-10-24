@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-10-24T02:59:29.461Z",
+  "acceptedOpeningId": "97c4a285-01a7-4359-9a3d-53ae82de4155",
+  "checks": [
+    "entity view states that no declaration is accepted and nothing is posted or used by statements",
+    "frozen declaration ties exact cents to the declared control; self-acceptance denied",
+    "independent exact-hash acceptance",
+    "private export carries disclosures and exact opening totals",
+    "entity view shows the accepted declaration and per-customer openings",
+    "lost committed submit replays once without a duplicate record",
+    "a declaration whose openings do not tie to the control cannot be accepted",
+    "mobile immutable history has no overflow or page errors",
+    "CSRF and signed-out read boundaries"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

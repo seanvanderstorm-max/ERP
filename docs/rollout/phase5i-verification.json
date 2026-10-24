@@ -1,0 +1,43 @@
+{
+  "phase": "P5I",
+  "verifiedAt": "2026-10-24T03:20:00+00:00",
+  "platform": {
+    "os": "linux",
+    "node": "22.22.0",
+    "postgres": "16.15",
+    "typescript": "6.0.2"
+  },
+  "apiSuite": {
+    "command": "node --env-file-if-exists=.local/development.env --env-file=.local/test.env --test --test-concurrency=1 dist/tests/*.test.js",
+    "tests": 380,
+    "pass": 380,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 1457445.14935,
+    "phase5iTests": 16,
+    "overlapTests": 3,
+    "baselineBeforePhase5i": {
+      "tests": 361,
+      "pass": 361,
+      "fail": 0
+    },
+    "afterIndependentReview": true
+  },
+  "applicationTests": {
+    "centsHelper": 2
+  },
+  "browserFile": "phase5i-browser-verification.json",
+  "restoreFile": "phase5i-restore-verification.json",
+  "publicBuildScanFile": "phase5i-public-build-scan.json",
+  "independentReview": {
+    "important": 1,
+    "minor": 6,
+    "allFixedOrRecorded": true
+  },
+  "notRun": [
+    "Windows preserved-preview preservation check",
+    "Windows full-suite run",
+    "Production data of any kind"
+  ]
+}

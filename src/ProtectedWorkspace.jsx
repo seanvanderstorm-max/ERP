@@ -1,5 +1,6 @@
 const CashShadowWorkspace=React.lazy(()=>import('./CashShadowWorkspace.jsx'));
 const CustomerStatementsWorkspace=React.lazy(()=>import('./CustomerStatementsWorkspace.jsx'));
+const OpeningBalancesWorkspace=React.lazy(()=>import('./OpeningBalancesWorkspace.jsx'));
 const CashPreparationWorkspace=React.lazy(()=>import('./CashPreparationWorkspace.jsx'));
 const CustomerArWorkspace=React.lazy(()=>import('./CustomerArWorkspace.jsx'));
 const CustomerBillingWorkspace=React.lazy(()=>import('./CustomerBillingWorkspace.jsx'));
@@ -127,6 +128,7 @@ function Workspace(){
       selected?<><button className="text-button" onClick={()=>setSelected(null)}><ArrowLeft size={15}/>Back to jobs</button>{['contracts:read','jobs:read','deliveries:read','proposals:read','estimates:read','inspections:read','customers:read','properties:read'].every(g=>can(ctx,g))&&<React.Suspense fallback={<p>Loading contract handoff…</p>}><JobContractHandoff job={selected} {...{api,ctx,onFailure}}/></React.Suspense>}<JobEditor key={selected.id+'-'+selected.revision} job={selected} ctx={ctx} api={api} onSaved={load} onFailure={onFailure}/>{can(ctx,'documents:read')?<Documents key={selected.id+'-'+selected.revision} owner={selected} uploadAllowed={selected.state!=="archived"} ctx={ctx} api={api} onFailure={onFailure}/>:<Notice>This session does not permit private document access.</Notice>}</>:
       page==='Takeoffs'?<React.Suspense fallback={<p>Loading takeoffs…</p>}><TakeoffsWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Purchasing'?<React.Suspense fallback={<p>Loading purchasing…</p>}><PurchasingWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
+      page==='Opening balances'?<React.Suspense fallback={<p>Loading opening balances…</p>}><OpeningBalancesWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Customer statements'?<React.Suspense fallback={<p>Loading customer statements…</p>}><CustomerStatementsWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Cash shadow ledger'?<React.Suspense fallback={<p>Loading cash ledger…</p>}><CashShadowWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Cash preparation'?<React.Suspense fallback={<p>Loading cash preparation…</p>}><CashPreparationWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
