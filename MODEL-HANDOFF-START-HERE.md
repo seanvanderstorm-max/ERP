@@ -8,7 +8,7 @@ Build a phased roofing-company ERP with deep accounting controls, using the supp
 
 ## Current status
 
-- Development has progressed through **Phase 5J — statements use the accepted opening declaration** (after 5I declared opening balances, 5H customer statements and 5G cash shadow posting). The next phase is proposed in `docs/rollout/rollout-status.json` (`next_slice`).
+- Development has progressed through **Phase 5L — supplier (A/P) opening declaration** (after 5K JobNimbus read-only extractor, 5J statements using the customer declaration, 5I declared opening balances, 5H customer statements and 5G cash shadow posting). The next phase is proposed in `docs/rollout/rollout-status.json` (`next_slice`).
 - The protected operational application is a React UI plus `services/roof-api`, a TypeScript/Fastify/PostgreSQL service with 32 ordered migrations and 100 scoped forced-RLS runtime tables at the last checkpoint.
 - The separate public sample accounting demo runs at **https://erp.seanharris.net/demo**. The Netlify root redirects there; `roof.seanharris.net` remains an alias. The sponsor explicitly confirmed **website assets only**, with no hosted operational API yet.
 - The protected API/database are local. The previously verified local preview was `http://127.0.0.1:8787/workspace`; its availability is machine/session dependent. The synthetic preview uses the sponsor-requested admin/admin login. That is not production authentication.

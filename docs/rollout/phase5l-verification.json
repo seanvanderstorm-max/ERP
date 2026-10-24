@@ -1,0 +1,35 @@
+{
+  "phase": "P5L",
+  "verifiedAt": "2026-10-24T17:10:00+00:00",
+  "platform": {
+    "os": "linux",
+    "node": "22.22.0",
+    "postgres": "16.15",
+    "typescript": "6.0.2"
+  },
+  "apiSuite": {
+    "tests": 394,
+    "pass": 394,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 1108240.858126,
+    "phase5lTests": 7,
+    "baselineBeforePhase5l": {
+      "tests": 387,
+      "pass": 387,
+      "fail": 0
+    },
+    "afterIndependentReview": true
+  },
+  "browserFile": "phase5l-browser-verification.json",
+  "independentReview": {
+    "important": 1,
+    "minor": 5
+  },
+  "notRun": [
+    "Windows preserved-preview check",
+    "Windows full-suite run",
+    "Production data of any kind"
+  ]
+}

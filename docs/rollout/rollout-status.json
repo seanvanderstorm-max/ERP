@@ -39,7 +39,7 @@
     },
     {
       "id": "P5",
-      "status": "P5A financial foundation, P5B supplier preparation, P5C AP shadow ledger, P5D customer billing, P5E customer AR shadow posting, P5F cash preparation P5G controlled synthetic cash posting/reversals verified locally; P5H customer balance reconciliation/statement preparation implemented and verified on Linux (361 API tests after independent review fixes, 8 browser groups, coherent restore, public scan); P5I declared opening balances with control tie-out implemented and verified on Linux (380 API tests after independent review fixes, 9 browser checks, coherent restore, public scan; declaration only, not posted); P5J customer statements show the accepted declaration beside movement (387 API tests after independent review fixes, 6 browser checks, pinned-declaration recovery); Windows preview preservation pending; production ledger, provider reconciliation, migration and full pilot acceptance open",
+      "status": "P5A financial foundation, P5B supplier preparation, P5C AP shadow ledger, P5D customer billing, P5E customer AR shadow posting, P5F cash preparation P5G controlled synthetic cash posting/reversals verified locally; P5H customer balance reconciliation/statement preparation implemented and verified on Linux (361 API tests after independent review fixes, 8 browser groups, coherent restore, public scan); P5I declared opening balances with control tie-out implemented and verified on Linux (380 API tests after independent review fixes, 9 browser checks, coherent restore, public scan; declaration only, not posted); P5J customer statements show the accepted declaration beside movement (387 API tests after independent review fixes, 6 browser checks, pinned-declaration recovery); P5K JobNimbus read-only extraction harness built (awaiting operator API key); P5L supplier (A/P) opening declaration implemented and verified on Linux (394 API tests after independent review fixes); Windows preview preservation pending; production ledger, provider reconciliation, migration and full pilot acceptance open",
       "released": false
     },
     {
@@ -166,15 +166,17 @@
     "P5F: full API335 + application29 = 364 tests passed, zero failures; eight Chrome workflow groups, 250-version payable history, coherent cash restore/replay with three records and ten versions, unchanged preview records/private bytes/accounting, 96 forced-RLS tables and56-file public boundary scan; independent review found no important issues; preparation only",
     "P5G: complete API346 + application29 = 375 tests passed, zero failures; eight Chrome workflow groups, 250-version lazy history, coherent four-request/thirteen-version/two-journal recovery with pending reversal and exact post replay; preview unchanged including cash preparation, 100 forced-RLS tables, 57-file public scan; independent selector finding fixed and rechecked",
     "P5I: full API 380 tests passed (361 prior + 16 opening + 3 overlap), zero failures, after independent review fixes; nine Chrome checks, coherent restore with accepted and pending declarations, 106 forced-RLS tables, public build scan; declared openings are evidence only: not posted to any ledger, not verified against QuickBooks and not used by statements",
-    "P5J: full API 387 tests passed (380 prior + 7), zero failures, after independent review fixes; browser checks for statement preparation with a declared opening, acceptance and export; statements pin the declaration version and hash and recovery recomputes from the immutable declaration; declared opening is shown beside movement, never merged into allocations, not posted, verified or delivered"
+    "P5J: full API 387 tests passed (380 prior + 7), zero failures, after independent review fixes; browser checks for statement preparation with a declared opening, acceptance and export; statements pin the declaration version and hash and recovery recomputes from the immutable declaration; declared opening is shown beside movement, never merged into allocations, not posted, verified or delivered",
+    "P5K: JobNimbus read-only extractor (GET-only, confirmed endpoints, private local key, raw pages with SHA-256 manifest, resumable, explicit per-area status); 6 tests; not yet run against the real account",
+    "P5L: full API 394 tests passed (387 prior + 7 supplier), zero failures, after independent review fixes; supplier opening declaration with exact-cent A/P control tie-out, AP shadow overlap guard, one accepted per kind (migration 035), A/P-gated visibility; customer packet unchanged"
   ],
   "next_slice": {
-    "id": "P5K",
-    "status": "Proposed: JobNimbus data extraction, or AP/vendor opening declaration",
+    "id": "P5M",
+    "status": "Proposed: JobNimbus inventory analysis once the key is in place, or supplier statements using the accepted A/P declaration",
     "recommended_execution": "direct in current chat",
     "prerequisites": [
-      "QuickBooks remains authoritative; declared openings stay declared-only until a separate contract says otherwise",
-      "JobNimbus extraction needs a separate evidence and cutover contract"
+      "QuickBooks remains authoritative",
+      "Declared openings stay declared-only until a separate contract says otherwise"
     ],
     "live_data_permitted": false
   },
@@ -635,6 +637,26 @@
       "verification": "phase5j-verification.json",
       "execution_ledger": "PHASE-5J-EXECUTION-LEDGER.md",
       "browser": "phase5j-browser-verification.json"
+    },
+    {
+      "id": "P5K",
+      "status": "Harness implemented and tested; extraction awaits the operator's view-only API key",
+      "implemented": true,
+      "verified": false,
+      "released": false,
+      "scope": "Read-only JobNimbus account extraction to private local files",
+      "runbook": "PHASE-5K-JOBNIMBUS-RUNBOOK.md"
+    },
+    {
+      "id": "P5L",
+      "status": "Synthetic development implemented and verified; production financial release pending",
+      "implemented": true,
+      "verified": true,
+      "released": false,
+      "scope": "Supplier (A/P) opening declaration beside customer openings",
+      "verification": "phase5l-verification.json",
+      "execution_ledger": "PHASE-5L-EXECUTION-LEDGER.md",
+      "browser": "phase5l-browser-verification.json"
     }
   ],
   "local_development_database": {

@@ -1,0 +1,16 @@
+import type {PoolClient} from 'pg';
+import type {V} from '../material-receipts/calculation.js';
+import {proposalHash} from '../proposals/presentation.js';
+import {fail} from '../purchasing/issuance-contract.js';
+const n=(v:unknown)=>BigInt(String(v??'0')),s=(v:bigint)=>v.toString();
+/** Pure: per-vendor figures, totals and the control tie. AP opening = open bills minus unapplied vendor credits; prepayments stay separate. */
+export function supplierFigures(lines:V[],controlCents:string,names:Map<string,{name:string;revision:number}>){const by=new Map<string,{bill:bigint;cr:bigint;pre:bigint;count:number}>();for(const l of lines){const x=by.get(l.vendorId)??{bill:0n,cr:0n,pre:0n,count:0};const v=n(l.cents);if(l.kind==='bill_open')x.bill+=v;else if(l.kind==='vendor_credit')x.cr+=v;else x.pre+=v;x.count++;by.set(l.vendorId,x);}
+ const vendors=[...by.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([id,x])=>({vendorId:id,name:names.get(id)?.name??null,revision:names.get(id)?.revision??null,lineCount:x.count,billsOpenCents:s(x.bill),vendorCreditsCents:s(x.cr),prepaymentsCents:s(x.pre),apOpeningCents:s(x.bill-x.cr)}));
+ const t=vendors.reduce((a,c)=>({bill:a.bill+n(c.billsOpenCents),cr:a.cr+n(c.vendorCreditsCents),pre:a.pre+n(c.prepaymentsCents),ap:a.ap+n(c.apOpeningCents)}),{bill:0n,cr:0n,pre:0n,ap:0n}),diff=t.ap-n(controlCents);
+ return {vendors,totals:{billsOpenCents:s(t.bill),vendorCreditsCents:s(t.cr),prepaymentsCents:s(t.pre),apOpeningCents:s(t.ap)},control:{declaredCents:controlCents,apOpeningCents:s(t.ap),differenceCents:s(diff),matched:diff===0n}};}
+/** Retained supplier (AP) shadow journals, oldest first. */
+export async function apJournals(c:PoolClient){const rows=(await c.query('SELECT id,kind,target_id,payload,sha256,created_at FROM roof_ops.shadow_journal ORDER BY created_at,id')).rows as V[];for(const j of rows)if(proposalHash(j.payload)!==j.sha256)fail('OPENING_INTEGRITY',503,'Supplier ledger journal hash mismatch');return {rows};}
+/** Vendors a journal touches: its own line vendors, or for a reversal without them, the vendors of the journal it reverses. */
+function journalVendors(j:V,byId:Map<string,V>,seen=new Set<string>()):string[]{const own=[...new Set<string>((j.payload?.rows??[]).map((r:V)=>r.vendorId).filter(Boolean))];if(own.length||!j.target_id||seen.has(j.id))return own;seen.add(j.id);const t=byId.get(j.target_id);return t?journalVendors(t,byId,seen):[];}
+/** AP shadow journals dated on or before the as-of date for declared vendors would be double-counted against a supplier opening. */
+export function supplierOverlap(vendorIds:Set<string>,asOf:string,ap:{rows:V[]}){const byId=new Map(ap.rows.map(j=>[j.id,j])),out:V[]=[];for(const j of ap.rows){if(!(j.payload?.accountingDate<=asOf))continue;const vids=journalVendors(j,byId);if(!vids.length){out.push({ledger:'ap',id:j.id,vendorId:null,kind:j.kind,accountingDate:j.payload.accountingDate,sha256:j.sha256,unresolvedVendor:true});continue;}for(const vid of vids)if(vendorIds.has(vid))out.push({ledger:'ap',id:j.id,vendorId:vid,kind:j.kind,accountingDate:j.payload.accountingDate,sha256:j.sha256});}return out.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:String(a.vendorId)<String(b.vendorId)?-1:String(a.vendorId)>String(b.vendorId)?1:0);}

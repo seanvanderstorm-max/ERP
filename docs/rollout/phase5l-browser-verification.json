@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-10-24T17:30:28.217Z",
+  "checks": [
+    "supplier tab is separate and states that nothing is accepted",
+    "supplier declaration ties exact cents: AP opening = bills − vendor credits, prepayments separate; self-acceptance denied",
+    "independent exact-hash acceptance of the supplier declaration",
+    "private supplier export carries supplier disclosures and exact totals",
+    "accepting a supplier declaration leaves the customer side untouched",
+    "mobile supplier view has no overflow or page errors"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

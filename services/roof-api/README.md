@@ -296,6 +296,10 @@ Exact active AR source versions are required; historical posted invoice periods 
 
 Phase 5G adds the protected **Cash shadow ledger**: separate independently reviewed bank/unapplied/AR posting contracts, explicit synthetic posts, exact linked reversals/replacements, zero-net existing-credit transfers and source/control tie-outs. QuickBooks remains authoritative; collection and bank clearance are unverified. See ../../docs/rollout/PHASE-5G-EXECUTION-LEDGER.md for verification and remaining gates.
 
+## Phase 5L supplier opening declarations
+
+`/v1/openings` accepts kind `supplier_opening` (lines `bill_open`, `vendor_credit`, `vendor_prepayment` keyed by `vendorId`). AP opening = bills − vendor credits; prepayments separate; overlap guard against `shadow_journal`; one accepted declaration per kind (migration 035). Supplier records need `payables:read` + `shadow:read`.
+
 ## Phase 5J statements use the declaration
 
 Statement packets carry an `opening` block pinned to the accepted declaration version and hash; it applies only for a declared customer with the declaration date on or before the cutoff and no retained activity on or before that date. Reads of applied declared figures need `openings:read`. No migration.
