@@ -1,0 +1,3 @@
+import type {V} from '../material-receipts/calculation.js';
+/** Shadow journals dated on or before the as-of date for declared customers would be double-counted against an opening. */
+export function openingOverlap(customerIds:Set<string>,asOf:string,ar:{rows:V[]},cash:{rows:V[]}){const out:V[]=[];for(const [ledger,rows] of [['ar',ar.rows],['cash',cash.rows]] as const)for(const j of rows){const cid=j.payload?.customer?.id;if(cid&&customerIds.has(cid)&&j.payload.accountingDate<=asOf)out.push({ledger,id:j.id,customerId:cid,kind:j.kind,accountingDate:j.payload.accountingDate,sha256:j.sha256});}return out.sort((a,b)=>a.ledger<b.ledger?-1:a.ledger>b.ledger?1:a.id<b.id?-1:a.id>b.id?1:0);}

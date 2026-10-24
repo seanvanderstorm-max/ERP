@@ -39,7 +39,7 @@
     },
     {
       "id": "P5",
-      "status": "P5A financial foundation, P5B supplier preparation, P5C AP shadow ledger, P5D customer billing, P5E customer AR shadow posting, P5F cash preparation P5G controlled synthetic cash posting/reversals verified locally; P5H customer balance reconciliation/statement preparation implemented and verified on Linux (361 API tests after independent review fixes, 8 browser groups, coherent restore, public scan); P5I declared opening balances with control tie-out implemented and verified on Linux (380 API tests after independent review fixes, 9 browser checks, coherent restore, public scan; declaration only, not posted, not used by statements); Windows preview preservation pending; production ledger, provider reconciliation, migration and full pilot acceptance open",
+      "status": "P5A financial foundation, P5B supplier preparation, P5C AP shadow ledger, P5D customer billing, P5E customer AR shadow posting, P5F cash preparation P5G controlled synthetic cash posting/reversals verified locally; P5H customer balance reconciliation/statement preparation implemented and verified on Linux (361 API tests after independent review fixes, 8 browser groups, coherent restore, public scan); P5I declared opening balances with control tie-out implemented and verified on Linux (380 API tests after independent review fixes, 9 browser checks, coherent restore, public scan; declaration only, not posted); P5J customer statements show the accepted declaration beside movement (387 API tests after independent review fixes, 6 browser checks, pinned-declaration recovery); Windows preview preservation pending; production ledger, provider reconciliation, migration and full pilot acceptance open",
       "released": false
     },
     {
@@ -165,15 +165,15 @@
     "P5E: 321 API cases + 29 application tests = 350 verified; full API run320pass/1 older date-fixture failure resolved by explicit outside-plan test date, complete field19+AR10 recheck29passed; nine Chrome workflow groups, 250-version payable history, coherent AR restore/post replay, unchanged preview records/accounting/private bytes, 93 forced-RLS tables and55-file public scan; independent source/recovery/test-delta review found no important issues",
     "P5F: full API335 + application29 = 364 tests passed, zero failures; eight Chrome workflow groups, 250-version payable history, coherent cash restore/replay with three records and ten versions, unchanged preview records/private bytes/accounting, 96 forced-RLS tables and56-file public boundary scan; independent review found no important issues; preparation only",
     "P5G: complete API346 + application29 = 375 tests passed, zero failures; eight Chrome workflow groups, 250-version lazy history, coherent four-request/thirteen-version/two-journal recovery with pending reversal and exact post replay; preview unchanged including cash preparation, 100 forced-RLS tables, 57-file public scan; independent selector finding fixed and rechecked",
-    "P5I: full API 380 tests passed (361 prior + 16 opening + 3 overlap), zero failures, after independent review fixes; nine Chrome checks, coherent restore with accepted and pending declarations, 106 forced-RLS tables, public build scan; declared openings are evidence only: not posted to any ledger, not verified against QuickBooks and not used by statements"
+    "P5I: full API 380 tests passed (361 prior + 16 opening + 3 overlap), zero failures, after independent review fixes; nine Chrome checks, coherent restore with accepted and pending declarations, 106 forced-RLS tables, public build scan; declared openings are evidence only: not posted to any ledger, not verified against QuickBooks and not used by statements",
+    "P5J: full API 387 tests passed (380 prior + 7), zero failures, after independent review fixes; browser checks for statement preparation with a declared opening, acceptance and export; statements pin the declaration version and hash and recovery recomputes from the immutable declaration; declared opening is shown beside movement, never merged into allocations, not posted, verified or delivered"
   ],
   "next_slice": {
-    "id": "P5J",
-    "status": "Proposed: statements consume the accepted opening declaration, or JobNimbus data extraction",
+    "id": "P5K",
+    "status": "Proposed: JobNimbus data extraction, or AP/vendor opening declaration",
     "recommended_execution": "direct in current chat",
     "prerequisites": [
-      "QuickBooks remains authoritative; the accepted declaration stays declared-only until a separate contract says otherwise",
-      "Any statement use of openings must keep exact cutoffs, disclose the declared basis and keep the overlap guard",
+      "QuickBooks remains authoritative; declared openings stay declared-only until a separate contract says otherwise",
       "JobNimbus extraction needs a separate evidence and cutover contract"
     ],
     "live_data_permitted": false
@@ -624,6 +624,17 @@
       "verification": "phase5i-verification.json",
       "execution_ledger": "PHASE-5I-EXECUTION-LEDGER.md",
       "browser": "phase5i-browser-verification.json"
+    },
+    {
+      "id": "P5J",
+      "status": "Synthetic development implemented and verified; production financial release pending",
+      "implemented": true,
+      "verified": true,
+      "released": false,
+      "scope": "Customer statements and reconciliations show the independently accepted opening declaration beside retained movement with exact closing AR; pinned and recoverable",
+      "verification": "phase5j-verification.json",
+      "execution_ledger": "PHASE-5J-EXECUTION-LEDGER.md",
+      "browser": "phase5j-browser-verification.json"
     }
   ],
   "local_development_database": {

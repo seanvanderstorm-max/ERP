@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-10-24T15:02:14.940Z",
+  "checks": [
+    "live customer balances load with an accepted declaration present",
+    "statement preparation shows the declared opening beside movement and the exact closing AR",
+    "independent acceptance of a statement that uses the declaration",
+    "private export carries the pinned declaration, declared opening and closing AR",
+    "mobile statement with opening has no overflow",
+    "no page errors"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

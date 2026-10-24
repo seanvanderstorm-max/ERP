@@ -296,6 +296,10 @@ Exact active AR source versions are required; historical posted invoice periods 
 
 Phase 5G adds the protected **Cash shadow ledger**: separate independently reviewed bank/unapplied/AR posting contracts, explicit synthetic posts, exact linked reversals/replacements, zero-net existing-credit transfers and source/control tie-outs. QuickBooks remains authoritative; collection and bank clearance are unverified. See ../../docs/rollout/PHASE-5G-EXECUTION-LEDGER.md for verification and remaining gates.
 
+## Phase 5J statements use the declaration
+
+Statement packets carry an `opening` block pinned to the accepted declaration version and hash; it applies only for a declared customer with the declaration date on or before the cutoff and no retained activity on or before that date. Reads of applied declared figures need `openings:read`. No migration.
+
 ## Phase 5I declared opening balances
 
 `/v1/openings` records (`opening_balance`) freeze a declared AR opening per customer at an explicit as-of date with an exact-cent control tie-out. Acceptance needs a matching control, no retained AR/cash shadow activity on or before the as-of date for declared customers, and an independent reviewer on the exact hash; only one declaration may be accepted. Nothing is posted to a ledger and statements do not use it. Migration 034; grants `openings:read/write/review/export`; module in `src/openings/`.

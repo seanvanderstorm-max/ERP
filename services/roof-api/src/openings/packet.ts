@@ -8,6 +8,7 @@ import {fail} from '../purchasing/issuance-contract.js';
 import {billingProof} from '../billing/packet.js';
 import {cashShadowJournals} from '../cash-shadow/packet.js';
 import {arJournals} from '../statements/packet.js';
+import {openingOverlap} from './overlap.js';
 export const kinds=['opening_balance'];
 export const lineKinds=['invoice_open','unapplied_credit','unapplied_receipt'];
 export const engine='opening-balance-v1';
@@ -32,12 +33,11 @@ export function openingFigures(lines:V[],controlCents:string,names:Map<string,{n
  const customers=[...by.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([id,x])=>({customerId:id,name:names.get(id)?.name??null,revision:names.get(id)?.revision??null,lineCount:x.count,invoicesOpenCents:s(x.inv),unappliedCreditsCents:s(x.cr),unappliedReceiptsCents:s(x.rc),arOpeningCents:s(x.inv-x.cr)}));
  const t=customers.reduce((a,c)=>({inv:a.inv+n(c.invoicesOpenCents),cr:a.cr+n(c.unappliedCreditsCents),rc:a.rc+n(c.unappliedReceiptsCents),ar:a.ar+n(c.arOpeningCents)}),{inv:0n,cr:0n,rc:0n,ar:0n}),diff=t.ar-n(controlCents);
  return {customers,totals:{invoicesOpenCents:s(t.inv),unappliedCreditsCents:s(t.cr),unappliedReceiptsCents:s(t.rc),arOpeningCents:s(t.ar)},control:{declaredCents:controlCents,arOpeningCents:s(t.ar),differenceCents:s(diff),matched:diff===0n}};}
-/** Shadow journals dated on or before the as-of date for declared customers would be double-counted against an opening. */
-export function openingOverlap(customerIds:Set<string>,asOf:string,ar:{rows:V[]},cash:{rows:V[]}){const out:V[]=[];for(const [ledger,rows] of [['ar',ar.rows],['cash',cash.rows]] as const)for(const j of rows){const cid=j.payload?.customer?.id;if(cid&&customerIds.has(cid)&&j.payload.accountingDate<=asOf)out.push({ledger,id:j.id,customerId:cid,kind:j.kind,accountingDate:j.payload.accountingDate,sha256:j.sha256});}return out.sort((a,b)=>a.ledger<b.ledger?-1:a.ledger>b.ledger?1:a.id<b.id?-1:a.id>b.id?1:0);}
+export {openingOverlap};
 export async function openingPacket(c:PoolClient,ctx:RequestContext,kind:string,data:V,clean=false):Promise<V>{const documents=[];for(const d of data.documents)documents.push(await billingProof(c,ctx,d,clean));
  const ids=[...new Set<string>(data.lines.map((l:V)=>l.customerId))],rows=(await c.query('SELECT id,display_name,revision FROM roof_ops.customer WHERE id=ANY($1::uuid[]) AND disabled_at IS NULL ORDER BY id FOR SHARE',[ids])).rows;if(rows.length!==ids.length)fail('OPENING_CUSTOMER',422,'Every declared line needs a current enabled customer');
  const names=new Map<string,{name:string;revision:number}>(rows.map((r:V)=>[r.id,{name:r.display_name,revision:r.revision}])),figures=openingFigures(data.lines,data.controlCents,names),ar=await arJournals(c),cash=await cashShadowJournals(c),overlap=openingOverlap(new Set(ids),data.asOf,ar,cash);
- const basis={engine,kind,entityId:ctx.entityId,currency:'USD',purpose:'synthetic_opening_balance_declaration',bookAuthority:'quickbooks',externalRelease:false,productionBalance:false,declaredOnly:true,verified:false,postedToLedger:false,externallyReconciled:false,statementsUseOpenings:false,delivered:false,asOf:data.asOf,documents,lines:data.lines,...figures,overlap};return {...basis,basisSha256:proposalHash(basis)};}
+ const basis={engine,kind,entityId:ctx.entityId,currency:'USD',purpose:'synthetic_opening_balance_declaration',bookAuthority:'quickbooks',externalRelease:false,productionBalance:false,declaredOnly:true,verified:false,postedToLedger:false,externallyReconciled:false,statementsUseOpenings:true,delivered:false,asOf:data.asOf,documents,lines:data.lines,...figures,overlap};return {...basis,basisSha256:proposalHash(basis)};}
 /** Acceptance gates: an opening that does not tie to its own control, or that overlaps retained shadow activity, is not accepted. */
 export function assertOpeningAcceptable(p:V){if(!p.control.matched)fail('OPENING_CONTROL_DIFFERENCE',422,'Declared openings do not tie to the declared QuickBooks A/R control; correct the declaration');if(p.overlap.length)fail('OPENING_OVERLAP',422,'Shadow ledger activity exists on or before the as-of date for a declared customer; choose an earlier as-of date or exclude the customer');}
 export function assertOpeningReview(data:V,fresh:V){if(fresh.asOf!==data.asOf||fresh.control.declaredCents!==data.controlCents)fail('OPENING_INTEGRITY',503,'Opening basis identity mismatch');}

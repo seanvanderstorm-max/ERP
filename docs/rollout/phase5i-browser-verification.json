@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-10-24T02:59:29.461Z",
-  "acceptedOpeningId": "97c4a285-01a7-4359-9a3d-53ae82de4155",
+  "verifiedAt": "2026-10-24T15:01:50.466Z",
+  "acceptedOpeningId": "b231b868-9b25-44b4-8c3c-883ce85976fb",
   "checks": [
     "entity view states that no declaration is accepted and nothing is posted or used by statements",
     "frozen declaration ties exact cents to the declared control; self-acceptance denied",
