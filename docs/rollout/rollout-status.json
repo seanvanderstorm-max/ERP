@@ -44,7 +44,7 @@
     },
     {
       "id": "P6",
-      "status": "planned",
+      "status": "P6A supplier payment preparation (policy, observed payment, proposed allocation to AP-posted bills; nothing paid or posted) implemented and verified on Linux (402 API tests, 7 browser checks, independent review fixes); bank, payroll, commissions and payment posting/reconciliation planned",
       "released": false
     },
     {
@@ -168,15 +168,16 @@
     "P5I: full API 380 tests passed (361 prior + 16 opening + 3 overlap), zero failures, after independent review fixes; nine Chrome checks, coherent restore with accepted and pending declarations, 106 forced-RLS tables, public build scan; declared openings are evidence only: not posted to any ledger, not verified against QuickBooks and not used by statements",
     "P5J: full API 387 tests passed (380 prior + 7), zero failures, after independent review fixes; browser checks for statement preparation with a declared opening, acceptance and export; statements pin the declaration version and hash and recovery recomputes from the immutable declaration; declared opening is shown beside movement, never merged into allocations, not posted, verified or delivered",
     "P5K: JobNimbus read-only extractor (GET-only, confirmed endpoints, private local key, raw pages with SHA-256 manifest, resumable, explicit per-area status); 6 tests; not yet run against the real account",
-    "P5L: full API 394 tests passed (387 prior + 7 supplier), zero failures, after independent review fixes; supplier opening declaration with exact-cent A/P control tie-out, AP shadow overlap guard, one accepted per kind (migration 035), A/P-gated visibility; customer packet unchanged"
+    "P5L: full API 394 tests passed (387 prior + 7 supplier), zero failures, after independent review fixes; supplier opening declaration with exact-cent A/P control tie-out, AP shadow overlap guard, one accepted per kind (migration 035), A/P-gated visibility; customer packet unchanged",
+    "P6A: full API 402 tests passed (394 prior + 8), zero failures, after independent review fixes; supplier payment policy/payment/application preparation against AP-posted bills, exact-cent capacity, claim retention, payables correction guard, coherent restore; 7 browser checks; nothing paid, posted or sent"
   ],
   "next_slice": {
-    "id": "P5M",
-    "status": "Proposed: JobNimbus inventory analysis once the key is in place, or supplier statements using the accepted A/P declaration",
+    "id": "P6B",
+    "status": "Proposed: supplier payment posting/reversal to a separate synthetic shadow ledger (mirrors P5G), or JobNimbus inventory analysis once the key is in place",
     "recommended_execution": "direct in current chat",
     "prerequisites": [
       "QuickBooks remains authoritative",
-      "Declared openings stay declared-only until a separate contract says otherwise"
+      "No bank call or real payment; posting stays synthetic and independently reviewed"
     ],
     "live_data_permitted": false
   },
@@ -657,6 +658,17 @@
       "verification": "phase5l-verification.json",
       "execution_ledger": "PHASE-5L-EXECUTION-LEDGER.md",
       "browser": "phase5l-browser-verification.json"
+    },
+    {
+      "id": "P6A",
+      "status": "Synthetic development implemented and verified; production financial release pending",
+      "implemented": true,
+      "verified": true,
+      "released": false,
+      "scope": "Supplier payment preparation: reviewed policies, observed vendor payments and proposed allocations to AP-posted bills; no bank call, posting or settlement",
+      "verification": "phase6a-verification.json",
+      "execution_ledger": "PHASE-6A-EXECUTION-LEDGER.md",
+      "browser": "phase6a-browser-verification.json"
     }
   ],
   "local_development_database": {

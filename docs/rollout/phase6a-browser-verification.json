@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-10-25T02:48:23.240Z",
+  "checks": [
+    "policy with declared bank asset and A/P liability control is prepared and independently accepted",
+    "lost committed save replays once without a duplicate payment",
+    "observed payment reference is accepted by a separate reviewer without asserting cleared funds",
+    "proposed allocation to a posted bill is independently accepted; self-acceptance denied",
+    "capacity reserves exact payment and bill cents; nothing is paid or settled",
+    "private prepared export is preparation only",
+    "mobile view, CSRF and signed-out boundaries"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

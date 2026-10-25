@@ -91,6 +91,8 @@ Phase5F adds **Cash preparation**: reviewed bank/AR policies, observed receipt e
 
 Phase 5G adds the protected **Cash shadow ledger**: separate independently reviewed bank/unapplied/AR posting contracts, explicit synthetic posts, exact linked reversals/replacements, zero-net existing-credit transfers and source/control tie-outs. QuickBooks remains authoritative; collection and bank clearance are unverified. See docs/rollout/PHASE-5G-EXECUTION-LEDGER.md for verification and remaining gates.
 
+Phase 6A adds the protected **Supplier payments** workspace: reviewed payment policies, observed vendor payments and proposed exact-cent allocations to AP-posted bills, with capacity and claim retention. Nothing is paid, posted, settled or sent. See docs/rollout/PHASE-6A-EXECUTION-LEDGER.md.
+
 Phase 5L adds supplier (A/P) opening declarations beside customer ones: open bills, vendor credits and prepayments per vendor with an exact-cent A/P control tie-out and an AP-ledger overlap guard; one accepted declaration per kind. Phase 5K adds a read-only JobNimbus extractor (tools/jobnimbus) that runs on the operator's laptop. See docs/rollout/PHASE-5L-EXECUTION-LEDGER.md and PHASE-5K-JOBNIMBUS-RUNBOOK.md.
 
 Phase 5J makes customer statements show the accepted opening declaration beside retained movement (declared opening + movement = closing AR), pinned by hash and recoverable; still declared only, not posted or delivered. See docs/rollout/PHASE-5J-EXECUTION-LEDGER.md.

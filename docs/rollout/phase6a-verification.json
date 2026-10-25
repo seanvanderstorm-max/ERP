@@ -1,0 +1,37 @@
+{
+  "phase": "P6A",
+  "verifiedAt": "2026-10-25T02:50:00+00:00",
+  "platform": {
+    "os": "linux",
+    "node": "22.22.0",
+    "postgres": "16.15",
+    "typescript": "6.0.2"
+  },
+  "apiSuite": {
+    "tests": 402,
+    "pass": 402,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 1966483.746758,
+    "phase6aTests": 8,
+    "baselineBeforePhase6a": {
+      "tests": 394,
+      "pass": 394,
+      "fail": 0
+    },
+    "afterIndependentReview": true
+  },
+  "browserFile": "phase6a-browser-verification.json",
+  "browserChecks": 7,
+  "independentReview": {
+    "important": 1,
+    "minor": 9
+  },
+  "notRun": [
+    "End-to-end downward bill correction against accepted claims (fixture limitation; rule unit-tested)",
+    "End-to-end vendor-credit funding (pure probes only)",
+    "Windows preserved-preview check",
+    "Windows full-suite run"
+  ]
+}

@@ -58,6 +58,14 @@ export class WorkspaceApi {
   async cashVersions(recordId){const records=[];let after=0;for(let i=0;i<100;i++){const r=await this.request('/v1/cash-preparation/'+id(recordId)+'/versions?limit=100&afterVersion='+after);records.push(...r.records);if(!r.nextVersion)return records;after=r.nextVersion;}throw new WorkspaceError(503,'Cash history is too large to load.');}
   cashCommand(action,payload,key,record){if(!['create','update','submit','accept','reject','revise','discard','void'].includes(action))throw new WorkspaceError(400,'Invalid cash action');return this.mutate('/v1/cash-preparation'+(action==='create'?'':'/'+id(record.id)+(action==='update'?'':'/'+action)),{method:action==='update'?'PATCH':'POST',payload,headers:{'idempotency-key':key,...(record?{'if-match':String(record.revision)}:{})}});}
   cashPrepared(recordId){return this.request('/v1/cash-preparation/'+id(recordId)+'/prepared');}
+  supplierPaymentRecords(){return this.all('/v1/supplier-payments');}
+  supplierPaymentRecord(recordId){return this.request('/v1/supplier-payments/'+id(recordId));}
+  supplierPaymentSources(){return this.request('/v1/supplier-payments/sources');}
+  supplierPaymentReport(){return this.request('/v1/supplier-payments/report');}
+  supplierPaymentChecks(recordId){return this.request('/v1/supplier-payments/'+id(recordId)+'/checks');}
+  async supplierPaymentVersions(recordId){const records=[];let after=0;for(let i=0;i<100;i++){const r=await this.request('/v1/supplier-payments/'+id(recordId)+'/versions?limit=100&afterVersion='+after);records.push(...r.records);if(!r.nextVersion)return records;after=r.nextVersion;}throw new WorkspaceError(503,'Cash history is too large to load.');}
+  supplierPaymentCommand(action,payload,key,record){if(!['create','update','submit','accept','reject','revise','discard','void'].includes(action))throw new WorkspaceError(400,'Invalid supplier payment action');return this.mutate('/v1/supplier-payments'+(action==='create'?'':'/'+id(record.id)+(action==='update'?'':'/'+action)),{method:action==='update'?'PATCH':'POST',payload,headers:{'idempotency-key':key,...(record?{'if-match':String(record.revision)}:{})}});}
+  supplierPaymentPrepared(recordId){return this.request('/v1/supplier-payments/'+id(recordId)+'/prepared');}
   billingRecords(){return this.all('/v1/customer-billing');}
   billingRecord(recordId){return this.request('/v1/customer-billing/'+id(recordId));}
   billingSources(){return this.request('/v1/customer-billing/sources');}
