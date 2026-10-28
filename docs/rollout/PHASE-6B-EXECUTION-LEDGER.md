@@ -40,7 +40,7 @@ Browser checks used the real UI, rebuilt on the laptop, with two OIDC identities
 - mobile layout with no overflow or page errors
 - CSRF and signed-out read boundaries
 
-See `phase6b-verification.json` for the full-suite figures.
+Full API suite on the final code: **411 tests, 411 passed, 0 failed, 0 cancelled, 0 skipped, in 2,305,599 ms** (402 prior + 9). Details in `phase6b-verification.json`.
 
 ## Independent review
 
