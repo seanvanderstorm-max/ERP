@@ -296,6 +296,10 @@ Exact active AR source versions are required; historical posted invoice periods 
 
 Phase 5G adds the protected **Cash shadow ledger**: separate independently reviewed bank/unapplied/AR posting contracts, explicit synthetic posts, exact linked reversals/replacements, zero-net existing-credit transfers and source/control tie-outs. QuickBooks remains authoritative; collection and bank clearance are unverified. See ../../docs/rollout/PHASE-5G-EXECUTION-LEDGER.md for verification and remaining gates.
 
+## Phase 6B supplier payment shadow ledger
+
+`/v1/supplier-payment-shadow` records (`policy` | `entry` | `reversal` | `replacement`, migration 037, grants `disbursement-shadow:read/write/submit/review/post/export`) post accepted 6A payments and applications to a separate synthetic ledger. A policy declares distinct bank (asset/bank), unapplied payments (asset, no control) and A/P (liability/ap) codes plus `bank_to_unapplied` and `unapplied_to_ap_and_credit_transfer` treatments. Posting needs `ROOF_DISBURSEMENT_SHADOW_POSTING=synthetic_only` on the marked loopback database. Applications post only after their exact funding payment version is posted; payments cannot be reversed while funded applications stay active (`DISBURSEMENT_SHADOW_DEPENDENCY`); the AP shadow refuses to reverse a bill or credit journal still referenced by a posted application (`SHADOW_DISBURSEMENT_DEPENDENCY`). Report fields: `bankMovementCreditCents`, `unappliedMovementDebitCents`, `apMovementDebitCents`, `paymentRecognitionCents`, `paymentApplicationCents`, `creditAllocationCents`, `tieOut`. Module in `src/disbursement-shadow/`. Browser runner: `tests/browser/verify-supplier-payment-shadow.mjs` with `ROOF_BROWSER_SYNTHETIC=roof_phase6b_synthetic`.
+
 ## Phase 6A supplier payment preparation
 
 `/v1/supplier-payments` records (`policy` | `payment` | `application`, migration 036, grants `disbursements:*`) prepare vendor payments and proposed allocations to accepted bills with an active exact-version AP shadow posting. Payables refuse a correction below accepted claims (`PAYABLE_DISBURSEMENT_CLAIMS`). Module in `src/disbursements/`.

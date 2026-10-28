@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-10-28T14:07:06.772Z",
+  "checks": [
+    "separate supplier payment posting policy and self-approval denial",
+    "independent exact policy acceptance",
+    "lost committed post response replays once without duplicate payment recognition",
+    "payment recognition and partial bill allocation tie out while A/P books and preparation stay unchanged",
+    "private immutable posting audit download",
+    "linked reversal restores synthetic unapplied payments while preparation reservations remain",
+    "mobile immutable history has no overflow or page errors",
+    "CSRF and signed-out read boundaries"
+  ],
+  "pageErrors": [],
+  "previewDatabaseReset": false
+}

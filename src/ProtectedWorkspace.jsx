@@ -3,6 +3,7 @@ const CustomerStatementsWorkspace=React.lazy(()=>import('./CustomerStatementsWor
 const OpeningBalancesWorkspace=React.lazy(()=>import('./OpeningBalancesWorkspace.jsx'));
 const CashPreparationWorkspace=React.lazy(()=>import('./CashPreparationWorkspace.jsx'));
 const SupplierPaymentsWorkspace=React.lazy(()=>import('./SupplierPaymentsWorkspace.jsx'));
+const SupplierPaymentShadowWorkspace=React.lazy(()=>import('./SupplierPaymentShadowWorkspace.jsx'));
 const CustomerArWorkspace=React.lazy(()=>import('./CustomerArWorkspace.jsx'));
 const CustomerBillingWorkspace=React.lazy(()=>import('./CustomerBillingWorkspace.jsx'));
 const ShadowLedgerWorkspace=React.lazy(()=>import('./ShadowLedgerWorkspace.jsx'));
@@ -133,6 +134,7 @@ function Workspace(){
       page==='Customer statements'?<React.Suspense fallback={<p>Loading customer statements…</p>}><CustomerStatementsWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Cash shadow ledger'?<React.Suspense fallback={<p>Loading cash ledger…</p>}><CashShadowWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Supplier payments'?<React.Suspense fallback={<p>Loading supplier payments…</p>}><SupplierPaymentsWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
+      page==='Supplier payment ledger'?<React.Suspense fallback={<p>Loading supplier payment ledger…</p>}><SupplierPaymentShadowWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Cash preparation'?<React.Suspense fallback={<p>Loading cash preparation…</p>}><CashPreparationWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Customer AR ledger'?<React.Suspense fallback={<p>Loading customer AR ledger…</p>}><CustomerArWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:
       page==='Customer billing'?<React.Suspense fallback={<p>Loading customer billing…</p>}><CustomerBillingWorkspace {...{api,ctx,onFailure}}/></React.Suspense>:

@@ -31,7 +31,7 @@ try{
   const keyFile='.local/delivery-adapter-key.json';let adapterKey;try{adapterKey=JSON.parse(await fs.readFile(keyFile,'utf8')).key;}catch(e){if(e.code!=='ENOENT')throw e;adapterKey=randomBytes(32).toString('hex');await fs.writeFile(keyFile,JSON.stringify({key:adapterKey}),{flag:'wx'});}if(!/^[a-f0-9]{64}$/.test(adapterKey))throw Error('Invalid local delivery key');
   process.env.ROOF_SHADOW_POSTING='synthetic_only';
   process.env.ROOF_AR_SHADOW_POSTING='synthetic_only';
-  process.env.ROOF_CASH_SHADOW_POSTING='synthetic_only';
+  process.env.ROOF_CASH_SHADOW_POSTING='synthetic_only';process.env.ROOF_DISBURSEMENT_SHADOW_POSTING='synthetic_only';
   const adapter=syntheticDeliveryAdapter(pool,adapterKey);
   app=createApp({pool,identity,deliveries:{adapter},contracts:{syntheticConversions:true,verifier:adapter}});await registerWeb(app,path.resolve('../../dist'));await app.listen({host:'127.0.0.1',port:8787});
   worker=startProcessingWorker(pool,workerMember.id);

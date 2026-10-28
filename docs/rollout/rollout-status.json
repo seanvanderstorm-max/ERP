@@ -1,5 +1,5 @@
 {
-  "updated_on": "2026-10-23",
+  "updated_on": "2026-10-28",
   "pilot": {
     "market": "US",
     "state": "Texas",
@@ -29,12 +29,12 @@
     },
     {
       "id": "P3",
-      "status": "P3A\u2013P3E foundations and P3F provider comparison/benchmark tooling development-verified; actual vendor qualification, real-source accuracy and complete pilot acceptance remain open/deferred",
+      "status": "P3A–P3E foundations and P3F provider comparison/benchmark tooling development-verified; actual vendor qualification, real-source accuracy and complete pilot acceptance remain open/deferred",
       "released": false
     },
     {
       "id": "P4",
-      "status": "P4A\u2013P4I operational foundations implemented through cost reconciliation and prepared accounting handoff; live company/provider authority, financial release and pilot acceptance open",
+      "status": "P4A–P4I operational foundations implemented through cost reconciliation and prepared accounting handoff; live company/provider authority, financial release and pilot acceptance open",
       "released": false
     },
     {
@@ -44,7 +44,7 @@
     },
     {
       "id": "P6",
-      "status": "P6A supplier payment preparation (policy, observed payment, proposed allocation to AP-posted bills; nothing paid or posted) implemented and verified on Linux (402 API tests, 7 browser checks, independent review fixes); bank, payroll, commissions and payment posting/reconciliation planned",
+      "status": "P6A supplier payment preparation (policy, observed payment, proposed allocation to AP-posted bills; nothing paid or posted) implemented and verified on Linux (402 API tests, 7 browser checks, independent review fixes); P6B supplier payment shadow ledger (synthetic posting of accepted payments and applications to bank/unapplied/A/P with linked reversals, replacements, tie-outs and a cross-module AP reversal guard) implemented and verified on Linux (see phase6b-verification.json); bank, payroll, commissions and bank reconciliation planned",
       "released": false
     },
     {
@@ -172,12 +172,12 @@
     "P6A: full API 402 tests passed (394 prior + 8), zero failures, after independent review fixes; supplier payment policy/payment/application preparation against AP-posted bills, exact-cent capacity, claim retention, payables correction guard, coherent restore; 7 browser checks; nothing paid, posted or sent"
   ],
   "next_slice": {
-    "id": "P6B",
-    "status": "Proposed: supplier payment posting/reversal to a separate synthetic shadow ledger (mirrors P5G), or JobNimbus inventory analysis once the key is in place",
+    "id": "P6C",
+    "status": "Proposed: supplier payment statements/vendor balance reconciliation combining supplier openings (5L), AP shadow (5C) and supplier payment shadow (6B), mirroring P5H for vendors; or JobNimbus inventory analysis once the key is in place",
     "recommended_execution": "direct in current chat",
     "prerequisites": [
       "QuickBooks remains authoritative",
-      "No bank call or real payment; posting stays synthetic and independently reviewed"
+      "No bank call or real payment; everything stays synthetic and independently reviewed"
     ],
     "live_data_permitted": false
   },
@@ -669,6 +669,17 @@
       "verification": "phase6a-verification.json",
       "execution_ledger": "PHASE-6A-EXECUTION-LEDGER.md",
       "browser": "phase6a-browser-verification.json"
+    },
+    {
+      "id": "P6B",
+      "status": "Synthetic development implemented and verified; production financial release pending",
+      "implemented": true,
+      "verified": true,
+      "released": false,
+      "scope": "Supplier payment shadow ledger: reviewed bank/unapplied-payments/A/P posting policies, explicit synthetic posts of accepted 6A payments and applications, exact linked reversals/replacements, tie-outs, cross-module AP reversal guard; no money moves",
+      "verification": "phase6b-verification.json",
+      "execution_ledger": "PHASE-6B-EXECUTION-LEDGER.md",
+      "browser": "phase6b-browser-verification.json"
     }
   ],
   "local_development_database": {

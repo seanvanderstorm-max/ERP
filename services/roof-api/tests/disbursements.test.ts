@@ -7,27 +7,14 @@ import {createApp} from '../src/http/app.js';
 import {createRecord} from '../src/commands/receipt.js';
 import {databaseEnvironment} from '../src/config.js';
 import {verifyRestore} from '../scripts/verify-restore.js';
-import {shadowFixture} from './helpers/shadow-fixture.js';
-import {financeCommand} from '../src/finance/service.js';
+import {disbursementFixture} from './helpers/disbursement-fixture.js';
 import {disbursementCommand as command,disbursementRead as read} from '../src/disbursements/service.js';
 import {disbursementManifest} from '../src/disbursements/manifest.js';
 import {withScope} from '../src/db/scope.js';
 import {payableClaimsCents} from '../src/disbursements/calculation.js';
 process.env.ROOF_SHADOW_POSTING='synthetic_only';
 
-/** A posted supplier bill (5,450 cents) plus a chart that also declares a bank account. */
-async function fixture(db:any,post=true){const f=await shadowFixture(db),day=f.sourceData.accountingDate;
- if(post){const e=(await f.createShadow('entry',f.entryData,'ap-entry')).result.record;await f.approveShadow(e.id,1,'ap-entry');await f.postShadow(e.id);}
- const chart:any=await f.getFinance(f.foundation.chart.id),chartData={...chart.data,accounts:[...chart.data.accounts,{code:'1000-BANK',name:'Declared operating bank',type:'asset',control:'bank',active:true,postable:true,parentCode:null}]};
- await financeCommand(db.pool,f.writer,'revise',{reason:'Declare bank preparation control'},'d-chart-revise',chart.id,chart.revision);await financeCommand(db.pool,f.writer,'update',{data:chartData},'d-chart-update',chart.id,chart.revision+1);const ca=await f.acceptFinance(chart.id,chart.revision+2,'d-chart');
- const fd=f.foundation,policyData=(over:any={})=>({title:'Supplier payment preparation policy',documents:f.documents,profileId:fd.profile.id,profileVersionId:fd.profile.versionId,chartId:fd.chart.id,chartVersionId:ca.result.versionId,periodId:fd.period.id,periodVersionId:fd.period.versionId,bankAccountCode:'1000-BANK',apAccountCode:'2000-AP',paymentTreatment:'unapplied_preparation',applicationTreatment:'preparation_only',authority:'Independent synthetic controller declares supplier payment preparation only; nothing is paid or posted',...over});
- const create=(kind:string,data:any,key=kind+'-'+crypto.randomUUID())=>command(db.pool,f.writer,'create',{kind,data},key),get=(id:string)=>read(db.pool,f.writer,'get',{id}) as Promise<any>;
- async function approve(id:string,revision=1){await command(db.pool,f.writer,'submit',{reason:'Exact supplier payment evidence ready'},'d-submit-'+id+'-'+revision,id,revision);const r=await get(id);return command(db.pool,f.reviewer,'accept',{reason:'Independent supplier payment preparation review',sha256:r.sha256},'d-accept-'+id+'-'+revision,id,r.revision);}
- async function policy(){const r=(await create('policy',policyData())).result.record,a=await approve(r.id);return {id:r.id,versionId:a.result.versionId};}
- const paymentData=(p:any,over:any={})=>({title:'Check to supplier',documents:f.documents,policyId:p.id,policyVersionId:p.versionId,vendorId:f.vendor.id,reference:'pay-1001',externalReference:'chk 5001',paymentDate:day,method:'check',amountCents:'6000',observation:'documented_reference',clearingStatus:'not_verified',notes:'Observed check stub only',...over});
- const applicationData=(p:any,funding:any,allocations:any[],over:any={})=>({title:'Apply payment to bill',documents:f.documents,policyId:p.id,policyVersionId:p.versionId,vendorId:f.vendor.id,reference:'app-'+crypto.randomUUID().slice(0,8),applicationDate:day,fundingKind:'payment',fundingId:funding.id,fundingVersionId:funding.versionId,allocations,notes:'Proposed only',...over});
- const billPin={billId:f.bill.id,billVersionId:f.entryData.payableVersionId};
- return {...f,day,policyData,create,get,approve,policy,paymentData,applicationData,billPin};}
+const fixture=(db:any,post=true)=>disbursementFixture(db,post);
 
 test('supplier payment routes are present behind authentication',async()=>{const db=await setupDatabase(),app=createApp({pool:db.pool,authenticate:authenticateTest});try{assert.notEqual((await app.inject('/v1/supplier-payments')).statusCode,404);assert.equal((await app.inject('/v1/supplier-payments')).statusCode,401);assert.equal((await app.inject('/v1/supplier-payments/report')).statusCode,401);}finally{await app.close();await db.close();}});
 
