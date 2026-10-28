@@ -1,0 +1,373 @@
+{
+  "tool": "REA — Reverse Engineer Anything",
+  "version": "6.4.0",
+  "generatedAt": "2026-10-21T19:20:58.883Z",
+  "target": "src",
+  "status": "partial",
+  "evidenceId": "ev_bf6896cd3af3dd1d21ce2edd4529758737499ac9f42d46021741f9ac18f6fcdb",
+  "artifactSha256": "dd5a2b8745829b0103ec37d5b2567f349333256bc62f7654266b406190402ebd",
+  "sourceUrl": "https://rea.tools",
+  "command": "npx --yes rea-agents@6.4.0 analyze-javascript-application src --json",
+  "statistics": {
+    "relevant_files": 38,
+    "nested_asar_containers": 0,
+    "text_bytes_read": 711846,
+    "invalid_utf8_files": 0,
+    "parsed_javascript_files": 38,
+    "visited_ast_nodes": 154698,
+    "findings": 470,
+    "modules": 0,
+    "parse_failures": 0
+  },
+  "coverage": {
+    "status": "partial",
+    "truncated": false,
+    "omitted_count": null,
+    "limits": [
+      {
+        "name": "javascript_analysis_parent_result_budget_bytes",
+        "value": 2073706544,
+        "unit": "bytes"
+      },
+      {
+        "name": "javascript_analysis_semantic_result_budget_bytes",
+        "value": 0,
+        "unit": "bytes"
+      },
+      {
+        "name": "javascript_analysis_semantic_result_budget_bytes",
+        "value": 85597,
+        "unit": "bytes"
+      },
+      {
+        "name": "javascript_analysis_worker_heap_limit_bytes",
+        "value": 1098907648,
+        "unit": "bytes"
+      },
+      {
+        "name": "javascript_analysis_worker_timeout_ms",
+        "value": 300000,
+        "unit": "milliseconds"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "path": "ContractsWorkspace.jsx",
+      "sha256": "4917b8885c158cbef9966dbc5924a379b0aca3dc6ddaa44f0548ef09669f10ea",
+      "currentAtSummary": true,
+      "exports": [
+        "JobContractHandoff",
+        "default"
+      ],
+      "importRelationships": 9
+    },
+    {
+      "path": "FieldWorkspace.jsx",
+      "sha256": "b574a84278a8675d486c77982d6784ec188aeef7f387676ac38a77d18e8f5fc3",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 8
+    },
+    {
+      "path": "DeliveryResolutionWorkspace.jsx",
+      "sha256": "15da9a04acc7daec8bc84c28a720d6c400990a2a7c0dc02aee280a5104d036b7",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 6
+    },
+    {
+      "path": "FinancialFoundationWorkspace.jsx",
+      "sha256": "a143b52104f4016105cdf127aa8ab9bfb234f2b65ef34cf454059a2c7d53e2c1",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 6
+    },
+    {
+      "path": "PayablesWorkspace.jsx",
+      "sha256": "420bf50faddd5fc6b476cc7822d7b651930eb42739b0cca2fb7f8f90fcc6d7e6",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 7
+    },
+    {
+      "path": "EstimateQuantityBindings.jsx",
+      "sha256": "c93fe6f8b5727b941207ea1336d54513d514cfe3f03a47e9f5ae8ef1401e98ff",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 4
+    },
+    {
+      "path": "DeliveriesWorkspace.jsx",
+      "sha256": "9140eabb56e4966c1add4ea088846f555362f1166d839b7700623f7460baa63c",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 9
+    },
+    {
+      "path": "CashPreparationWorkspace.jsx",
+      "sha256": "c831f98ac22335feaa2261821d0b2abdfaa31ddf53f4442c7b28792b353849f6",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 5
+    },
+    {
+      "path": "ProtectedWorkspace.jsx",
+      "sha256": "5a0926cef777ca18b528881a44f11b88a57c60d78fa43cc2be5b1a0e01c6fb0c",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 25
+    },
+    {
+      "path": "CompletionWorkspace.jsx",
+      "sha256": "0e802f37787c8f1ad0db0213fc99e9581e8cf798c15aace91f78da879aca8f09",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 6
+    },
+    {
+      "path": "LazyDetails.mjs",
+      "sha256": "5a01a0c39f1c59ebf6a9ac204d386c339a714b47c627e7233af8ce023713b975",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 2
+    },
+    {
+      "path": "main.jsx",
+      "sha256": "34e55d20b358ecf34ed1e9ad9f6c6290f4bd16bc8924967b55cdc40ce92a2a92",
+      "currentAtSummary": true,
+      "exports": [],
+      "importRelationships": 78
+    },
+    {
+      "path": "ProductionWorkspace.jsx",
+      "sha256": "635e28bebf6f0c331dc3e9919c6744d06e8069dcf11a2d1ea41c0abccc40914f",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 8
+    },
+    {
+      "path": "CustomerArWorkspace.jsx",
+      "sha256": "120f39327d9431714c51a9fd3f3fe36071015e9297d2fc8f9200cce2d702ae8a",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 5
+    },
+    {
+      "path": "MaterialReceiptsWorkspace.jsx",
+      "sha256": "cb7cdc063830adbc962f095239f9008a04abc3c6cc0fb90f8662f079554fed89",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 10
+    },
+    {
+      "path": "AccountingHandoffWorkspace.jsx",
+      "sha256": "6a992029a19dad4bedc316a2c45bbff657e2eff66727ed73862caf688ea0590e",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 7
+    },
+    {
+      "path": "CustomerBillingWorkspace.jsx",
+      "sha256": "38c6ca07d761b3c8d57f37414d3cf07414c94dac6cfb4b6726548b4a2becb981",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 5
+    },
+    {
+      "path": "EstimatesWorkspace.jsx",
+      "sha256": "ed96a19bef7d07e963861318fcafb95f4d3a49d5a45cd78c6be38b647e9aad4e",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 9
+    },
+    {
+      "path": "PrivateDocuments.jsx",
+      "sha256": "7eabf82296d1f113838fdade80f179049cbc8ea8953bb45b447daba2336149f3",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 6
+    },
+    {
+      "path": "JobCostsWorkspace.jsx",
+      "sha256": "70d9c75ac5a030e5771e565964ac5a5c0650b555d9a4429f7b8ff336d3d0f945",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 7
+    },
+    {
+      "path": "CommandDashboard.jsx",
+      "sha256": "c8a34009f5519f9c3ee893ae4f8d7d3600a97c24f55b36f827c85a02f5d256a5",
+      "currentAtSummary": true,
+      "exports": [
+        "ForecastPanel",
+        "default"
+      ],
+      "importRelationships": 18
+    },
+    {
+      "path": "lib/inspection-time.mjs",
+      "sha256": "2111a74806bb3cd853f0b6acbff326568f34427c02b3518962c6d68307af32dd",
+      "currentAtSummary": true,
+      "exports": [
+        "inspectionLocalTime",
+        "resolveInspectionTime"
+      ],
+      "importRelationships": 0
+    },
+    {
+      "path": "ProviderQualification.jsx",
+      "sha256": "4d673ebd2301aeab23d9be9e0a9f7d35f1d1d70e0cabc327e00b7ad42feca485",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 3
+    },
+    {
+      "path": "LeadsWorkspace.jsx",
+      "sha256": "b69b682d559967ef9c5eb4d2dd23c7c8566c44b934d54cfac042906bce592086",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 10
+    },
+    {
+      "path": "CashShadowWorkspace.jsx",
+      "sha256": "bf8a9fd0318360c3d8da3d2deb819fb0f6e2b79fb402bf0b242f46a90335d62c",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 5
+    },
+    {
+      "path": "ExtractionWorkspace.jsx",
+      "sha256": "49d391200294401dfbad0c647cd2ce4e494b31fefa6fe9386bfa026eedd2a9d5",
+      "currentAtSummary": true,
+      "exports": [
+        "ExtractionAvailability",
+        "default"
+      ],
+      "importRelationships": 5
+    },
+    {
+      "path": "ProposalsWorkspace.jsx",
+      "sha256": "4a58af9a2d4de2e6ee60c554061899f9d40e399dc7f33db6ff30c431d65de754",
+      "currentAtSummary": true,
+      "exports": [
+        "ProposalPreview",
+        "default"
+      ],
+      "importRelationships": 9
+    },
+    {
+      "path": "InspectionsWorkspace.jsx",
+      "sha256": "1dc710eea628ab039593a462ca1ef37d3912b4a9beac66894715b24c982c3038",
+      "currentAtSummary": true,
+      "exports": [
+        "default"
+      ],
+      "importRelationships": 14
+    }
+  ],
+  "findings": [
+    {
+      "title": "Real local REA analysis",
+      "detail": "REA parsed 38 JavaScript source file(s), visited 154698 AST nodes, and reported 0 parse failures."
+    },
+    {
+      "title": "Traceable source identity",
+      "detail": "Evidence ev_bf6896cd3af3dd1d21ce2edd4529758737499ac9f42d46021741f9ac18f6fcdb binds the inventoried artifact to SHA-256 dd5a2b8745829b0103ec37d5b2567f349333256bc62f7654266b406190402ebd."
+    },
+    {
+      "title": "Export relationships",
+      "detail": "Source-module exports: ContractsWorkspace.jsx: JobContractHandoff, default; FieldWorkspace.jsx: default; DeliveryResolutionWorkspace.jsx: default; FinancialFoundationWorkspace.jsx: default; PayablesWorkspace.jsx: default; EstimateQuantityBindings.jsx: default; DeliveriesWorkspace.jsx: default; CashPreparationWorkspace.jsx: default; ProtectedWorkspace.jsx: default; CompletionWorkspace.jsx: default; LazyDetails.mjs: default; main.jsx: (none); ProductionWorkspace.jsx: default; CustomerArWorkspace.jsx: default; MaterialReceiptsWorkspace.jsx: default; AccountingHandoffWorkspace.jsx: default; CustomerBillingWorkspace.jsx: default; EstimatesWorkspace.jsx: default; PrivateDocuments.jsx: default; JobCostsWorkspace.jsx: default; CommandDashboard.jsx: ForecastPanel, default; lib/inspection-time.mjs: inspectionLocalTime, resolveInspectionTime; ProviderQualification.jsx: default; LeadsWorkspace.jsx: default; CashShadowWorkspace.jsx: default; ExtractionWorkspace.jsx: ExtractionAvailability, default; ProposalsWorkspace.jsx: ProposalPreview, default; InspectionsWorkspace.jsx: default."
+    },
+    {
+      "title": "Source hashes checked",
+      "detail": "Every reported source module still matched its REA source digest when this summary was generated."
+    },
+    {
+      "title": "Static scope",
+      "detail": "This is developer inspection of owned code. It does not prove runtime correctness, database atomicity, financial authorization, or production security. Accounting tests provide separate evidence."
+    }
+  ],
+  "limitations": [
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "EstimatesWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for EstimatesWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "FieldWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for FieldWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "FinancialFoundationWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for FinancialFoundationWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "InspectionsWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for InspectionsWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "JobCostsWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for JobCostsWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "LeadsWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for LeadsWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "MaterialReceiptsWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for MaterialReceiptsWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "PayablesWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for PayablesWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "ProductionWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for ProductionWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "ProposalsWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for ProposalsWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "ProtectedWorkspace.jsx: Resource constraint during analyze_javascript_application: Semantic graph for ProtectedWorkspace.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "ProviderQualification.jsx: Resource constraint during analyze_javascript_application: Semantic graph for ProviderQualification.jsx exceeds the parent's remaining result budget; static and module facts were retained",
+    "PurchaseIssuance.jsx: Resource constraint during analyze_javascript_application: PurchaseIssuance.jsx: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of PurchaseIssuance.jsx was not started",
+    "PurchasingWorkspace.jsx: Resource constraint during analyze_javascript_application: PurchasingWorkspace.jsx: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of PurchasingWorkspace.jsx was not started",
+    "RecipientDelivery.jsx: Resource constraint during analyze_javascript_application: RecipientDelivery.jsx: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of RecipientDelivery.jsx was not started",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for PurchaseIssuance.jsx exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for PurchasingWorkspace.jsx exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for RecipientDelivery.jsx exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for RoofGeometry.jsx exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for RoofUsWorkspace.jsx exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for ShadowLedgerWorkspace.jsx exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for TakeoffProcessing.jsx exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for TakeoffsWorkspace.jsx exceed the parent's result budget; complete static facts were retained on the file node",
+    "Resource constraint during analyze_javascript_application: Expanded application relationships for lib/workspace-api.mjs exceed the parent's result budget; complete static facts were retained on the file node",
+    "RoofGeometry.jsx: Resource constraint during analyze_javascript_application: RoofGeometry.jsx: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of RoofGeometry.jsx was not started",
+    "RoofUsWorkspace.jsx: Resource constraint during analyze_javascript_application: RoofUsWorkspace.jsx: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of RoofUsWorkspace.jsx was not started",
+    "ShadowLedgerWorkspace.jsx: Resource constraint during analyze_javascript_application: ShadowLedgerWorkspace.jsx: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of ShadowLedgerWorkspace.jsx was not started",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "TakeoffProcessing.jsx: Resource constraint during analyze_javascript_application: TakeoffProcessing.jsx: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of TakeoffProcessing.jsx was not started",
+    "TakeoffsWorkspace.jsx: Resource constraint during analyze_javascript_application: TakeoffsWorkspace.jsx: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of TakeoffsWorkspace.jsx was not started",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+    "lib/inspection-time.mjs: Resource constraint during analyze_javascript_application: Semantic graph for lib/inspection-time.mjs exceeds the parent's remaining result budget; static and module facts were retained",
+    "lib/ledger.mjs: Resource constraint during analyze_javascript_application: lib/ledger.mjs: Resource constraint during analyze_javascript_application: Completed module facts for lib/ledger.mjs exceed the parent's offered result budget; static facts were retained",
+    "lib/workspace-api.mjs: Resource constraint during analyze_javascript_application: lib/workspace-api.mjs: Resource constraint during analyze_javascript_application: The parent reserved its remaining result capacity for static observations; semantic analysis of lib/workspace-api.mjs was not started"
+  ]
+}
