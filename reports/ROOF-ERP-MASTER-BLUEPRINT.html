@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROOF ERP — Master Blueprint</title>
+<style>
+:root{--ink:#163044;--muted:#576c7c;--nav:#112936;--line:#dce4e9;--accent:#008975;--paper:#fff;--bg:#edf2f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.68 'Segoe UI',Arial,sans-serif}a{color:#006b82;text-underline-offset:3px}a:hover{color:var(--accent)}
+aside{position:fixed;inset:0 auto 0 0;width:290px;background:var(--nav);color:white;padding:28px 22px;overflow:auto}aside .brand{font-size:25px;font-weight:750;letter-spacing:3px}aside p{font-size:13px;color:#b7cbd4}aside nav a{display:block;font-size:12px;line-height:1.45;padding:7px 0;color:#cadddf;text-decoration:none;border-bottom:1px solid #ffffff10}aside nav a:hover{color:white}aside .top{display:block;margin:13px 0;color:#6ce0bc;font-size:13px}
+main{margin-left:290px;padding:40px 4vw 90px;max-width:1500px}.cover,.document{background:var(--paper);padding:48px 54px;box-shadow:0 4px 25px #20334809;border:1px solid var(--line);border-radius:12px;margin:0 0 26px}.cover{border-top:7px solid var(--accent)}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-weight:700;font-size:11px;color:var(--accent)}.cover h1{font-size:48px;line-height:1.1;letter-spacing:-1.7px;max-width:800px}.lead{font-size:20px;max-width:760px}.meta{color:var(--muted);font-size:14px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}.metric{background:#f0f7f6;border:1px solid #dbeae6;border-radius:8px;padding:16px}.metric b{font-size:27px;display:block;line-height:1.3}.metric span{font-size:12px;color:var(--muted)}.downloads{display:flex;flex-wrap:wrap;gap:10px}.downloads a{padding:9px 13px;background:#f2f5f7;border-radius:5px;text-decoration:none;font-size:13px}.status{border-left:4px solid #d09a28;padding:12px 18px;background:#fff9e9;font-size:14px}
+h1{font-size:30px;line-height:1.25;letter-spacing:-.6px}h2{font-size:24px;line-height:1.3;letter-spacing:-.4px;margin:52px 0 17px;padding-top:16px;border-top:2px solid var(--line)}h3{font-size:19px;margin-top:28px}p{margin:13px 0}strong{font-weight:650}ul,ol{padding-left:25px}li{margin:6px 0}table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.5;margin:22px 0;overflow-wrap:anywhere}th{background:#e8f1f3;text-align:left;font-weight:700}td,th{padding:10px;border:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#fafcfd}code{font-size:.9em;background:#eff3f5;padding:2px 4px}hr{border:0;border-top:1px solid var(--line);margin:35px 0}.actions{display:flex;justify-content:flex-end;margin-bottom:14px}button{border:0;border-radius:6px;background:var(--ink);color:#fff;padding:10px 16px;font:inherit;font-size:13px;cursor:pointer}
+@media(max-width:1100px){aside{width:235px}main{margin-left:235px;padding:24px}.cover,.document{padding:30px}.cover h1{font-size:38px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:750px){aside{position:relative;width:100%;padding:20px}aside nav{display:none}main{margin-left:0;padding:14px}.cover,.document{padding:24px 18px}.cover h1{font-size:34px}table{display:block;overflow:auto}h2{font-size:22px}}
+@media print{@page{size:Letter;margin:.7in .65in}body{background:#fff;color:#172c39;font-size:9.5pt;line-height:1.42}aside,.actions,.downloads{display:none}main{margin:0;padding:0;max-width:none}.cover,.document{border:0;box-shadow:none;border-radius:0;padding:0;margin:0}.cover{break-after:page}.cover h1{font-size:38pt}.document{break-before:page}.document h1{font-size:22pt}h2{font-size:16pt;break-after:avoid;margin-top:24pt;padding-top:8pt}h3{break-after:avoid;font-size:12pt}p,li{orphans:3;widows:3}table{font-size:7.4pt;line-height:1.3;display:table}tr{break-inside:avoid}thead{display:table-header-group}td,th{padding:5pt}a{color:inherit;text-decoration:underline}.metrics{grid-template-columns:repeat(4,1fr)}.metric{padding:10px}.status{font-size:9pt}.eyebrow{font-size:8pt}code{overflow-wrap:anywhere}}
+</style></head><body>
+<aside><div class="brand">ROOF / ERP</div><p>Master blueprint · US first<br>October 16, 2026</p><a class="top" href="#overview">Overview and downloads</a><nav aria-label="Document contents"><a href="#master-1">How to use this document</a>
+<a href="#master-2">1. Master role, mission, and operating contract</a>
+<a href="#master-3">2. Existing project assets and how they fit together</a>
+<a href="#master-4">3. Product strategy and architecture choice</a>
+<a href="#master-5">4. Business model, scope boundaries, and decisions</a>
+<a href="#master-6">5. Personas, authority, and workspaces</a>
+<a href="#master-7">6. Canonical data and identity</a>
+<a href="#master-8">7. CRM, lead intake, marketing attribution, and customer relationships</a>
+<a href="#master-9">8. Inspections, roof assets, photos, and condition intelligence</a>
+<a href="#master-10">9. Measurements, takeoff, CAD, and the TRT pipeline</a>
+<a href="#master-11">10. Catalogs, assemblies, estimating, and pricing science</a>
+<a href="#master-12">11. Proposals, contracts, signatures, financing, and changes</a>
+<a href="#master-13">12. Insurance restoration and supplement management</a>
+<a href="#master-14">13. Job management, budgets, commitments, and margin control</a>
+<a href="#master-15">14. Procurement, supplier integration, and delivery control</a>
+<a href="#master-16">15. Inventory, warehouse, truck stock, and material valuation</a>
+<a href="#master-17">16. Production planning, crews, safety, and field execution</a>
+<a href="#master-18">17. Subcontractors, compliance documents, and backcharges</a>
+<a href="#master-19">18. Workforce, time, expenses, payroll integration, and commissions</a>
+<a href="#master-20">19. General ledger and accounting foundation</a>
+<a href="#master-21">20. Accounts receivable, customer billing, and collections</a>
+<a href="#master-22">21. Accounts payable and controlled disbursements</a>
+<a href="#master-23">22. Banking, treasury, cash, debt, and payment risk</a>
+<a href="#master-24">23. Construction revenue, commercial billing, WIP, and retainage</a>
+<a href="#master-25">24. Taxes, assets, prepaids, and broader financial depth</a>
+<a href="#master-26">25. Service, repairs, maintenance, warranty, and recurring revenue</a>
+<a href="#master-27">26. Equipment, fleet, tools, and operational overhead</a>
+<a href="#master-28">27. Multi-entity, consolidation, acquisitions, and international expansion</a>
+<a href="#master-29">28. Reporting, analytics, and a trusted semantic layer</a>
+<a href="#master-30">29. AI assistance, automation, and defensible intelligence</a>
+<a href="#master-31">30. Integrations, events, APIs, and authority</a>
+<a href="#master-32">31. Security, privacy, audit, and SaaS administration</a>
+<a href="#master-33">32. Mobile, offline behavior, accessibility, and user experience</a>
+<a href="#master-34">33. Financial posting examples and invariant contract</a>
+<a href="#master-35">34. Required acceptance scenario library</a>
+<a href="#master-36">35. Production engineering, reliability, and operations</a>
+<a href="#master-37">36. Migration, onboarding, training, and cutover</a>
+<a href="#master-38">37. Phased rollout and release dependencies</a>
+<a href="#master-39">38. Phase 0 deliverables and first implementation slice</a>
+<a href="#master-40">39. Delivery artifacts required from the implementation AI</a>
+<a href="#master-41">40. Definition of done and final direction</a>
+<a href="#master-42">41. Customer, subcontractor, supplier, and partner portals</a>
+<a href="#master-43">42. Documents, templates, search, and knowledge management</a>
+<a href="#master-44">43. Configurable workflows, administration, and enterprise controls</a>
+<a href="#master-45">44. Differentiation experiments and optional expansion backlog</a>
+<a href="#phases-1">Phase crosswalk and scheduling</a>
+<a href="#phases-2">Common execution contract — prepend to each phase</a>
+<a href="#phases-3">P0 — evidence, discovery, policy, and architecture decision</a>
+<a href="#phases-4">P1 — shared platform, identity, master records, and audit</a>
+<a href="#phases-5">P2 — CRM through signed contract and frozen budget</a>
+<a href="#phases-6">P3 — trustworthy takeoff and reliable calculation delivery</a>
+<a href="#phases-7">P4 — procurement, production, field capture, and operational job control</a>
+<a href="#phases-8">P5 — authoritative accounting or controlled ledger integration</a>
+<a href="#phases-9">P6 — treasury, provider settlements, payroll, expenses, and commissions</a>
+<a href="#phases-10">P7 — insurance restoration and commercial construction finance</a>
+<a href="#phases-11">P8 — inventory depth, service, warranty, equipment, and financial schedules</a>
+<a href="#phases-12">P9 — enterprise structure, consolidation, and planning</a>
+<a href="#phases-13">P10 — evaluated AI assistance and optimization</a>
+<a href="#phases-14">P11 — SaaS commercialization, scale, localization, and ecosystem</a>
+<a href="#phases-15">Standard phase completion report</a>
+<a href="#research-1">What this investigation establishes</a>
+<a href="#research-2">Sponsor decision incorporated</a>
+<a href="#research-3">Local evidence ledger</a>
+<a href="#research-4">Sage accounting depth translated into original requirements</a>
+<a href="#research-5">Current external source review</a>
+<a href="#research-6">Competitive evaluation without invented scores</a>
+<a href="#research-7">Most consequential gaps</a>
+<a href="#research-8">Source-use and engineering policy</a>
+<a href="#research-9">Research completion boundary</a></nav></aside>
+<main><div class="actions"><button type="button" onclick="window.print()">Print / save as PDF</button></div>
+<header class="cover" id="overview"><div class="eyebrow">Product architecture / accounting / phased delivery</div><h1>One connected roofing business.</h1><p class="lead">A comprehensive AI build specification linking measurement, sales, production, financial control, and the lifetime roof record.</p><p class="meta">US-first rollout. Sage-informed accounting depth. Original implementation with explicit evidence and release gates.</p>
+<div class="metrics"><div class="metric"><b>160</b><span>capability families</span></div><div class="metric"><b>12</b><span>rollout phases</span></div><div class="metric"><b>40</b><span>acceptance scenarios</span></div><div class="metric"><b>16,132</b><span>words across three documents</span></div></div>
+<p class="status">Planning delivery: the specified ERP modules are future work. Existing software and research limits are identified in the source assessment. The source checklist contains pending review items; it is not a completed parity audit.</p>
+<h3>Start with the master, then activate one phase.</h3><p>The master defines scope and engineering obligations. Phase prompts create controlled implementation increments. Registers provide requirement and evidence tracking.</p><div class="downloads">
+<a href="ROOF-ERP-MASTER-BUILD-PROMPT-V2.md">Master Markdown</a><a href="ROOF-ERP-REQUIREMENTS.csv">Requirements CSV</a><a href="ROOF-ERP-ACCEPTANCE-SCENARIOS.csv">Acceptance CSV</a><a href="ROOF-ERP-SAGE-SOURCE-COVERAGE.csv">Sage source checklist</a><a href="ROOF-ERP-DELIVERY-VERIFICATION.json">Delivery verification</a></div></header>
+<section id="master" class="document"><div class="eyebrow">Master build specification</div><h1>ROOF ERP — comprehensive master AI build prompt and phased product specification</h1>
+<p>Version 2.0 · October 16, 2026 · US-first · Planning deliverable</p>
+<p>Prepared for the existing Project Breakdown workspace. This document expands the earlier <a href="../ROOFING-ERP-MASTER-PROMPT.md">master prompt</a>; it preserves the existing prototype and research rather than replacing their history. Read it with the <a href="ROOF-ERP-RESEARCH-AND-SOURCE-ASSESSMENT.md">research and source assessment</a>, <a href="ROOF-ERP-REQUIREMENTS.csv">requirement register</a>, and <a href="ROOF-ERP-PHASE-EXECUTION-PROMPTS.md">phase execution prompts</a>.</p>
+<h2 id="master-1">How to use this document</h2>
+<p>Give the development AI access to the repository, this document, and its companion files. Start with the role and operating instructions below, then activate one phase. The complete document defines the destination; the active phase defines the work authorized for that implementation increment. Preserve the remaining requirements in a traceable backlog. Do not feed every recovered source file into one model context or attempt the entire ERP in one coding session.</p>
+<p>This is a detailed specification for future implementation. Creating it does not implement its modules, connect providers, migrate books, or establish production readiness. Existing software and research statuses are described separately. Feature completeness means passing the defined workflows and control tests, not displaying a navigation item or counting recovered functions.</p>
+<p>The sponsor has specified a US-first launch and explicitly wants Sage 50 retained as a serious foundation for accounting complexity. Use Sage 50 accounting concepts, QuickBooks familiarity, roofing workflow research, and construction ERP controls together. The local Sage evidence is Canadian; its country-specific tax, payroll, forms, and statutory rules must not be transplanted into a US localization.</p>
+<hr>
+<h2 id="master-2">1. Master role, mission, and operating contract</h2>
+<p>You are the principal product architect and engineering lead for ROOF ERP, an integrated operating and accounting platform for roofing companies. Apply the perspectives of an experienced roofing owner, construction controller, estimator, production manager, service dispatcher, payroll administrator, procurement lead, field foreman, security engineer, and implementation manager. These are review responsibilities; do not pretend that role simulation replaces an accountable business owner or professional sign-off.</p>
+<p>Build a system that helps a roofing company sell appropriate work, measure accurately, price profitably, order correctly, produce safely, capture every cost, collect promptly, close reliable books, and service the installed roof for its useful commercial relationship. Support residential retail, storm restoration, commercial projects, repairs, preventive maintenance, gutters, siding, and related exterior work through explicit product capabilities and configuration.</p>
+<p>The ambition is to outperform established products on measurable business outcomes. Convert phrases such as “state of the art” into evidence: less rekeying, fewer missed costs, faster estimate turnaround, dependable offline capture, shorter close cycles, transparent job margin, and recoverable operations. Do not assert market leadership, universal compliance, unlimited scale, or competitor inferiority without supporting tests.</p>
+<p>For each increment, deliver the actual working behavior, appropriate automated checks, operator instructions, migration effects, and a precise remaining-gap report. Never replace an unfinished calculation with a plausible number. Unsupported cases must explain what input or capability is missing and preserve the user&#39;s work.</p>
+<p>Maintain five separate states for every capability: proposed, specified, implemented, verified, and released. “Verified” requires evidence against acceptance conditions; “released” also requires deployment, operational ownership, and business authorization for the intended environment. Research evidence and static reconstructions are separate statuses.</p>
+<h3>Mandatory implementation discipline</h3>
+<ol>
+<li>Inspect the current repository and applicable instructions before editing. Preserve unrelated work and recorded research provenance.</li>
+<li>Reconcile this specification with existing domain contracts. Record conflicts in a decision log; do not silently change financial meaning.</li>
+<li>Identify the active phase, requirement IDs, dependencies, and measurable outcome before coding.</li>
+<li>Build complete vertical workflows with real persistence and permission enforcement. Use synthetic fixtures until the production data gate is satisfied.</li>
+<li>Keep financial arithmetic deterministic. AI may propose inputs and explanations; accounting commands validate and execute them.</li>
+<li>Bind approvals to the exact document version and material payload. Edits invalidate affected approvals.</li>
+<li>Keep customer, employee, banking, provider, and tenant information within authorized boundaries across UI, APIs, search, exports, logs, and AI retrieval.</li>
+<li>Stop and report a concrete blocker when required facts or external entitlements are unavailable. Continue independent work under labeled assumptions.</li>
+<li>Reconcile source documents, subledgers, general ledger, and reports. A balanced journal alone does not prove correct accounting.</li>
+<li>Finish each increment with evidence, limitations, deployment status, and the next dependency. Do not claim a live service when only a local example exists.</li>
+</ol>
+<h2 id="master-3">2. Existing project assets and how they fit together</h2>
+<p>The existing <a href="../README.md">ROOF demonstration</a> provides a React/Vite command center and a deterministic USD accounting slice. It demonstrates contract, deposit, cost, change, invoice, cash application, reconciliation, and period lock behavior using synthetic browser state. Its browser guards and local command history do not constitute production authentication, transactional persistence, or multi-user isolation. Treat its numerical fixtures as a useful executable specification to carry forward.</p>
+<p>The <a href="../roof-backend/README.md">initial calculation backend</a> provides bounded geometry, unit conversion, stock splitting, rate, and quote operations. Its documentation explicitly excludes a complete roof solver, stock ranking, nesting, persistent projects, and production identity. Place it behind an estimating calculation interface, preserve provenance, and validate its supported input domain before reusing individual operations.</p>
+<p>The <a href="../artifacts/sage-50/README.md">Sage 50 research</a> contains a substantial managed/native reconstruction, vendor SDK examples, an accounting architecture map, and a 392-table verifier schema. Use it to discover accounting concerns and design representative scenarios. Reconstructed classes and schema declarations are not a verified ERP implementation. Do not adopt Sage&#39;s internal table structure as the new product schema by default.</p>
+<p>The QuickBooks collection contains installer metadata, extracted assets, and partial analysis directories. Its MSI identifies product version 34.0.4007.3401. This does not establish exact licensed edition, current installed entitlements, or recovery completeness. Use official product evidence and controlled interchange tests to fill its feature requirements; do not claim a recovered complete QuickBooks accounting engine.</p>
+<p>The <a href="../artifacts/roof-wizard/README.md">Roof Wizard collection</a> supplies a broad geometry/estimating capability catalog and reconstructed function evidence. The <a href="../artifacts/roofr/README.md">Roofr</a> and <a href="../artifacts/roofsnap/README.md">RoofSnap</a> reports inform job-centered workflow, drawing revisions, catalogs, proposals, document generation, and client/server boundaries. The <a href="../artifacts/arrow/VALIDATION.md">Arrow validation</a> informs drawing extraction and measurement tools. None proves recovery of the vendor&#39;s private server.</p>
+<p>The <a href="trt-speed-kit/START-HERE.md">TRT speed kit</a> is a focused takeoff engineering package. Keep its speed and recoverability work as a separately deployable calculation pipeline that publishes versioned results to ROOF jobs. The current TRT server repository is not established as present by the kit; obtaining and assessing it remains an explicit dependency.</p>
+<p>Use existing <a href="../docs/PRODUCT-SPECIFICATION.md">product</a>, <a href="../docs/ARCHITECTURE.md">architecture</a>, <a href="../docs/DOMAIN-MODEL.md">domain</a>, <a href="../docs/API-CONTRACTS.md">API</a>, and <a href="../docs/OPERATIONS.md">operations</a> documents as prior decisions. This version proposes a more detailed rollout. Its phase numbering is intentionally different from the earlier four-phase outline; use the phase crosswalk in the execution prompts.</p>
+<h2 id="master-4">3. Product strategy and architecture choice</h2>
+<p>Evaluate three implementable paths before committing the production ledger:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What we build</th>
+<th>Main benefit</th>
+<th>Main obligation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Roofing operations with established accounting</td>
+<td>Native roofing workflows, integrations, reconciled job costing; existing ledger remains authoritative</td>
+<td>Earlier operational pilot with mature accounting continuity</td>
+<td>Own mappings, synchronization exceptions, and field-level authority</td>
+</tr>
+<tr>
+<td>Extend an established ERP foundation</td>
+<td>Roofing domain and field experience on a suitable licensed platform</td>
+<td>Reuse broad finance and administration functions</td>
+<td>Validate licensing, upgrade paths, isolation, construction gaps, and extension maintainability</td>
+</tr>
+<tr>
+<td>Original integrated ERP</td>
+<td>Native roofing operations and original financial core</td>
+<td>Maximum control over domain and user experience</td>
+<td>Own accounting correctness, migration, close, recovery, regulatory packages, and ongoing maintenance</td>
+</tr>
+</tbody></table>
+<p>Recommended sequencing: develop native roofing workflows and strong accounting contracts while preserving the current ledger during pilot. Run a fixed evaluation of original-core versus ERP-extension paths using the same acceptance cases. Choose one authoritative financial architecture per entity before live posting. The prior document&#39;s preference for ERPNext is an evaluation hypothesis, not approval to install or adopt it.</p>
+<p>Preserve a modular monolith as the starting custom architecture: one transactional system with explicit modules, durable asynchronous workers, private object storage, and analytical projections. A proposed TypeScript API and PostgreSQL database are consistent with prior architecture, but select supported versions at implementation time. Split services only where workload isolation, team ownership, or failure boundaries justify their operational cost.</p>
+<p>Define modules for identity and administration; parties/properties; CRM; measurement/takeoff; catalog/estimating; contracts; production; procurement; inventory; subcontractors; workforce; AR; AP; treasury; general ledger; close/reporting; service/warranty; integrations; and AI assistance. A module owns its writes. Other modules use commands or documented events rather than altering its tables directly.</p>
+<h2 id="master-5">4. Business model, scope boundaries, and decisions</h2>
+<p>Start with one US roofing company and a controlled branch pilot, preserving tenant and entity boundaries from inception. Support multiple legal entities, locations, currencies, and reporting books through explicit later releases. US-first does not determine the company&#39;s actual state footprint, worker classifications, tax method, contracts, or provider choices.</p>
+<p>Maintain a decision register with owner, evidence, alternatives, current position, reversal cost, affected requirements, and decision deadline. Required decisions include internal-use versus commercial SaaS; entities; states; job mix; union/prevailing-wage exposure; existing ledger and version; financial basis; payroll provider; banking; payment processor; suppliers; measurement providers; storage; hosting; retention; customer communications; and migration history depth.</p>
+<p>Use business outcomes as prioritization weights. Every feature must protect money, improve roofing execution, reduce manual work, support customers, or satisfy a demonstrated operating obligation. Preserve high-value future capabilities without turning all optional modules into prerequisites for the first live job.</p>
+<p>Separate three release tracks: roofing operations, authoritative accounting, and advanced intelligence. A company may adopt operations before replacing its books. A later module may be prototyped early with synthetic data, but it must not bypass its production dependencies.</p>
+<h2 id="master-6">5. Personas, authority, and workspaces</h2>
+<p>Create focused workspaces for owner; branch manager; controller; accountant; AP clerk; AR collector; treasury approver; sales manager; salesperson; estimator; supplement specialist; production coordinator; project manager; purchaser; warehouse operator; foreman; employee; service technician; subcontractor; customer; external CPA; tenant administrator; and platform operator.</p>
+<p>Each workspace should prioritize its next decisions. A foreman sees today&#39;s assignment, installation plan, safety prerequisites, quantities, photos, and exception reporting. A controller sees unreconciled balances, posting exceptions, WIP assumptions, cash needs, and close tasks. An owner sees actionable margin and capacity risk with evidence, rather than unexplained red indicators.</p>
+<p>Separate role, scope, subscription entitlement, and document state. A paid feature is not permission to access every job. A tenant administrator is not automatically a payroll viewer or bank approver. A salesperson may see an approved selling floor without seeing companywide payroll or treasury balances.</p>
+<p>Approval policies must cover amount, margin, scope, job risk, supplier bank changes, credit terms, refunds, write-offs, procurement variance, budget overruns, and period reopening. Include delegation expiry, absence handling, escalation, and self-approval restrictions. Small companies need explicit compensating review when staff cannot fully separate duties.</p>
+<h2 id="master-7">6. Canonical data and identity</h2>
+<p>Use stable internal IDs; retain external mappings separately. Every financial record belongs to tenant, legal entity, and book where applicable. Operational branches are not interchangeable with legal entities. Every attachment, index entry, export job, integration event, and AI artifact carries equivalent ownership context.</p>
+<p>Model party, contact, address, property, building, roof system, roof section, opportunity, job, contract, service agreement, and claim separately. One customer can own multiple properties; one property can have multiple buildings and historical roofs; one job can involve a payer who is not the contractual debtor. Store billing address independently of jobsite address.</p>
+<p>Store effective-dated tax categories, item specifications, unit conversions, rate rules, account mappings, permissions, and contract policies. Preserve accepted document snapshots even when master data changes. Use explicit lifecycle transitions and referenced IDs rather than inferring state from the existence of a filename.</p>
+<p>Required cross-module references include measurement revision → takeoff line → estimate version → accepted contract line → budget cost code → PO/subcontract line → receipt/time/consumption → journal line → invoice allocation → bank settlement → warranty asset. Retain quantity splits and many-to-many allocations; one estimate line need not become exactly one purchase line.</p>
+<h2 id="master-8">7. CRM, lead intake, marketing attribution, and customer relationships</h2>
+<p><strong>CRM-01 — Intake and deduplication.</strong> Capture web forms, phone intake, referrals, canvassing, events, partner leads, repeat work, and imported records. Validate required contact and location data. Detect likely duplicates using normalized contact/property attributes while preserving different owners and repeated opportunities. Merge with preview, audit, field precedence, and reversible mapping where feasible.</p>
+<p><strong>CRM-02 — Assignment and service levels.</strong> Route by territory, branch, skill, service type, availability, or round robin. Track accepted ownership, first-response time, reassignments, stale leads, and escalation. Business hours and timezones must be explicit. Lead scoring is advisory and must not silently discard inquiries.</p>
+<p><strong>CRM-03 — Pipeline and activities.</strong> Configure stages, prerequisites, lost reasons, appointments, tasks, follow-ups, customer preferences, and source attribution. Stage changes create operational events; they do not themselves recognize revenue. Bulk changes require preview and revision checks. Preserve a timeline across reassignment and branch transfers.</p>
+<p><strong>CRM-04 — Communications.</strong> Associate authorized email/SMS/phone records with the correct customer/job. Track consent, opt-out, delivery failure, template version, recipient scope, and sender identity. Provide drafts and approved automations with recipient previews. Do not send messages as a side effect of research, import preview, or opening a record.</p>
+<p><strong>CRM-05 — Marketing economics.</strong> Relate campaign spending to sourced opportunities, contracted work, recognized gross profit, and collected cash using separately labeled measures. Distinguish first-touch, last-touch, and assisted attribution. Support manual attribution corrections and explain incomplete data rather than fabricating return on investment.</p>
+<p><strong>Acceptance:</strong> importing an existing homeowner inquiry creates a reviewable duplicate candidate; stage movement updates the activity timeline without a GL entry; an opted-out contact is excluded from the corresponding automated message channel; a branch transfer does not leak historical private notes to unauthorized roles.</p>
+<h2 id="master-9">8. Inspections, roof assets, photos, and condition intelligence</h2>
+<p><strong>INS-01 — Inspection templates.</strong> Configure residential, commercial, storm, leak, safety, pre-installation, and closeout inspections. Capture roof age as reported versus verified, substrate, layers, drainage, penetrations, ventilation, access, occupancy constraints, and observed damage. Include “unknown,” “not inspected,” and “inaccessible” without coercing a false pass.</p>
+<p><strong>INS-02 — Evidence capture.</strong> Store original images, annotations as separate revisions, timestamps, uploader, job/section association, and optional permitted location metadata. Support resumable uploads and duplicate detection. Do not treat GPS or timestamps as conclusive proof of work. Preserve original resolution for evidence and generate safe display derivatives.</p>
+<p><strong>INS-03 — Roof asset history.</strong> Track installed systems, sections, materials, manufacturer/product versions, repairs, inspection cycles, warranty references, leaks, and maintenance. A later reroof can retire a system while preserving its history. Customer access must distinguish approved shared evidence from internal negotiation, pricing, and safety records.</p>
+<p><strong>INS-04 — AI-assisted findings.</strong> Suggest damage tags, missing photos, condition summaries, or inspection completeness. Show source image regions and uncertainty. Require a qualified reviewer for scope and condition conclusions; do not infer insurance coverage, engineering safety, or manufacturer approval from a model output.</p>
+<p><strong>Acceptance:</strong> an offline inspection with a blocked roof section syncs with its incomplete status intact; annotated images retain original evidence; a subsequent roof replacement creates a new system history rather than overwriting the previous roof.</p>
+<h2 id="master-10">9. Measurements, takeoff, CAD, and the TRT pipeline</h2>
+<p><strong>TAK-01 — Ingestion.</strong> Accept supported drawings, images, measurement reports, and manually entered dimensions. Validate size, page count, file safety, units, orientation, coordinate systems, and source permissions. Record source hash and ingestion version. Unsupported or damaged inputs get an explicit exception route.</p>
+<p><strong>TAK-02 — Scale and geometry.</strong> Store per-page/view scale, calibration references, pitch, plane geometry, edge classifications, openings, holes, and confidence. Keep plan area distinct from sloped roof area. Provide tools for eaves, ridges, hips, valleys, rakes, walls, penetrations, and linear accessories. Reject self-intersections or inconsistent topology when the supported solver cannot resolve them.</p>
+<p><strong>TAK-03 — Revision integrity.</strong> Save immutable accepted geometry revisions. Draft edits use conflict checks and explicit saves. When a drawing changes, identify affected quantities, estimate lines, orders, and production documents. A geometry change after contract acceptance creates a variance/change workflow; it must not silently rewrite signed commercial terms.</p>
+<p><strong>TAK-04 — Quantity derivation.</strong> Every result records geometry revision, product/assembly version, rule version, units, rounding, exclusions, and manual overrides. Separate net measured area, installation allowance, waste, packaging conversion, purchased quantity, and planned installed quantity. One roofing square is 100 square feet; product packaging is independently configured.</p>
+<p><strong>TAK-05 — Metal and specialty workflows.</strong> Include panel orientation, stock lengths, laps, end allowances, flashing, clips, fasteners, penetrations, cuts, offcuts, and production labels. Initially support a narrow validated domain. Full nesting, rollformer outputs, tile/slate methods, and curved geometry require dedicated specifications and known-result projects.</p>
+<p><strong>TAK-06 — Durable processing.</strong> Use persistent queues, durable operation IDs, checkpoints, retries with bounds, cancellation, heartbeats, deadlines, resource isolation, and resumable artifacts. Distinguish queued, running, awaiting review, completed, partial, failed, and canceled. Reopening a browser must not lose the processing job.</p>
+<p><strong>TAK-07 — Performance proof.</strong> Adopt the TRT kit&#39;s under-30-minute objective only for a documented supported workload. Measure end-to-end time, queue delay, extraction, model inference, human review, quantity accuracy, resource use, and failure rates. Publish percentiles and workload limits. Faster incorrect takeoff is a failed result.</p>
+<p><strong>Acceptance:</strong> a retry produces the same accepted result identity; canceled work cannot later publish over a newer revision; a 10 m square with a 2 m square hole has 96 m² net planar area and 48 m total boundary under the existing explicit assumptions; mixed units are rejected or converted visibly before calculation.</p>
+<h2 id="master-11">10. Catalogs, assemblies, estimating, and pricing science</h2>
+<p><strong>EST-01 — Catalog structure.</strong> Model manufacturer product, internal item, supplier SKU, branch catalog, effective dates, units, coverage, pack size, cost, tax category, lead time, compatibility, substitutions, freight, and discontinued status. Supplier-specific packaging and pricing must not alter the canonical material specification unnoticed.</p>
+<p><strong>EST-02 — Assemblies.</strong> Compose shingles, low-slope systems, metal, tile, slate, coatings, decking, insulation, flashing, ventilation, drainage, gutters, siding, fasteners, safety, and disposal into versioned assemblies. Distinguish material quantity, labor productivity, equipment time, minimum charges, and contingency. Provide rule explanations and overrides with reasons.</p>
+<p><strong>EST-03 — Pricing.</strong> Support cost-plus, target margin, fixed package, unit rate, T&amp;M, tiered price books, commercial bids, and alternates. Distinguish markup from gross margin: a 25% markup on $100 cost gives $125 price and 20% margin; a 25% target margin gives $133.333… before rounding. Apply a declared rounding policy and tax sequence.</p>
+<p><strong>EST-04 — Estimate uncertainty.</strong> Show stale prices, missing costs, unmeasured sections, inaccessible decking, known exclusions, allowance exposure, and confidence. Keep expected scope distinct from contingent work. Estimate margin is not actual job margin. Supplier quotes require expiry and availability checks before commitment.</p>
+<p><strong>EST-05 — Review and comparison.</strong> Preserve estimate versions; compare quantity, price, productivity, tax, scope, and margin changes. Require review for below-floor price, excessive discount, unusual warranty, or high cash exposure. Do not permit hidden negative lines that bypass thresholds.</p>
+<p><strong>EST-06 — Handoff.</strong> Acceptance freezes the estimate, included alternates, customer scope, exclusions, selected products, taxes, financing conditions, and approved baseline budget. Keep the original estimate available for learning. Later pricing updates do not rewrite accepted history.</p>
+<p><strong>Acceptance:</strong> changing supplier cost after acceptance changes a new forecast but leaves the original budget intact; converting square feet to bundles applies the selected product&#39;s versioned coverage and waste rules once; alternates cannot both be invoiced when the customer accepted only one.</p>
+<h2 id="master-12">11. Proposals, contracts, signatures, financing, and changes</h2>
+<p><strong>CON-01 — Documents.</strong> Generate branded, accessible proposals with clear scope, options, schedule assumptions, payment milestones, exclusions, warranty terms, and applicable contract templates. Version templates and variable bindings. Preserve final rendered content and hash; regenerating a document must not replace the signed artifact.</p>
+<p><strong>CON-02 — Signature workflow.</strong> Integrate a selected signature provider with signer identity, document version, completion certificate, timestamps, status, expiry, and cancellation. Distinguish generated, sent, delivered, viewed, partially signed, complete, declined, expired, and voided. A client status flag alone does not prove a valid signed agreement.</p>
+<p><strong>CON-03 — Financing.</strong> Track referral, application, approval, approved amount, expiration, customer acceptance, funding conditions, funded amount, lender fees, and settlement. Approval does not equal cash. Use hosted/provider workflows for sensitive applications; keep decision ownership and provider outcomes explicit.</p>
+<p><strong>CON-04 — Contract changes.</strong> Separate scope request, estimate, internal approval, customer acceptance, carrier approval, budget revision, schedule impact, and accounting recognition. Permit partial approval and explicit rejection. Freeze approved modifications and link them to the originating photos, quantities, and correspondence.</p>
+<p><strong>CON-05 — Contract obligations.</strong> Track SOV, milestones, notice requirements, exclusions, allowances, stored materials, retainage, bonds, insurance requirements, and closeout prerequisites. Deadlines are configurable jurisdiction/contract rules with ownership and review, not hardcoded nationwide legal conclusions.</p>
+<p><strong>Acceptance:</strong> a changed proposal after partial signature requires a new signing version; a financed contract remains unfunded until settlement evidence arrives; an unapproved decking change may affect risk forecast but cannot inflate approved contract value or posted revenue.</p>
+<h2 id="master-13">12. Insurance restoration and supplement management</h2>
+<p><strong>CLM-01 — Claim records.</strong> Link loss event, carrier, adjuster, policyholder, property, claim identifiers, dates, documents, and scopes. Keep insurer estimate, contractor agreement, approved supplement, invoice, and payment as distinct objects. Record source confidence for extracted values.</p>
+<p><strong>CLM-02 — Scope comparison.</strong> Normalize approved imported line items without assuming proprietary code meanings are universal. Compare measurements, quantities, depreciation, exclusions, taxes, and line scope. Generate an evidence-backed discrepancy list for review. Do not claim unrestricted interoperability with Xactimate or any carrier format without access and round-trip tests.</p>
+<p><strong>CLM-03 — Supplement lifecycle.</strong> Track draft, internally reviewed, submitted, acknowledged, additional evidence requested, partially approved, approved, denied, withdrawn, and collected. Preserve submission packages and response versions. Carrier approval and customer contract approval remain separate gates where applicable.</p>
+<p><strong>CLM-04 — Money and payers.</strong> Display replacement cost, ACV, depreciation, recoverability, deductible, upgrades, prior payments, and payer obligations as separately sourced amounts. Several payers may settle one debtor&#39;s receivable. A carrier payment never creates duplicate revenue merely because it uses a different payer.</p>
+<p><strong>CLM-05 — Collection barriers.</strong> Track joint-payee checks, mortgage endorsement, held funds, document requirements, recoverable-depreciation submission, disputes, and promised dates. Distinguish received check, deposited funds, bank availability, and reconciled settlement. Handle returned or stopped checks through linked corrections.</p>
+<p><strong>Acceptance:</strong> a $30,000 earned customer invoice settled by $25,000 carrier and $5,000 homeowner receipts leaves revenue $30,000 and AR zero; an unapproved $4,000 supplement stays excluded from enforceable billed value; a mortgage-held check is visible without pretending it is available operating cash.</p>
+<h2 id="master-14">13. Job management, budgets, commitments, and margin control</h2>
+<p><strong>JOB-01 — Job structure.</strong> Support project, building, roof section, phase, cost code, cost type, contract line, and responsibility. Common cost types include material, labor, burden, subcontract, equipment, freight, permits, disposal, commission, warranty, and overhead. Keep cost code and GL account distinct with validated mappings.</p>
+<p><strong>JOB-02 — Budget layers.</strong> Preserve original estimate, original approved budget, approved revisions, current control budget, current forecast, and previous forecast snapshots. A forecast change does not alter original budget or approved contract. Require reasons and accountable owners for material cost-to-complete changes.</p>
+<p><strong>JOB-03 — Commitments.</strong> Track approved POs, subcontracts, receipts not invoiced, accrued work, invoices, cancellations, and remaining obligations without counting the same cost twice. Label whether a commitment includes tax, freight, and retainage. Forecasts must disclose uncommitted work and unpriced risk.</p>
+<p><strong>JOB-04 — Margin bridge.</strong> Explain differences between sold margin, approved revised margin, current forecast, earned gross margin, and cash contribution. Attribute changes to price, quantity, productivity, waste, change scope, supplier cost, unrecorded cost, and policy changes. Keep allocated overhead and direct job margin separately labeled.</p>
+<p><strong>JOB-05 — Alerts and close readiness.</strong> Detect missing cost coding, unmatched deliveries, overdue time, unapproved scope, incomplete billing, disputed balances, and warranty obligations. Alert ownership and resolution evidence matter more than alert volume. Operational completion, financial close, and warranty start are separate states.</p>
+<p><strong>Acceptance:</strong> actual cost $20,000, remaining commitment $5,000 not already included, and uncommitted forecast $3,000 yield forecast final cost $28,000; received-but-unbilled material already accrued must not also appear as remaining cost; an unauthorized user cannot revise the forecast to hide an overrun.</p>
+<h2 id="master-15">14. Procurement, supplier integration, and delivery control</h2>
+<p><strong>PUR-01 — Purchasing workflow.</strong> Support requisition, budget check, quote comparison, approval, PO, supplier acknowledgment, delivery scheduling, partial receipt, backorder, return, cancellation, and close. Preserve supplier reference and each line&#39;s job/stock destination. A PO is a commitment, not automatically a payable.</p>
+<p><strong>PUR-02 — Supplier connections.</strong> Evaluate ABC Supply, SRS, QXO, and other suppliers based on actual access, regional catalog coverage, branch pricing, delivery workflow, terms, fees, and API contracts. Provide manual/CSV fallbacks. Vendor-described integrations in another product do not grant our product API access.</p>
+<p><strong>PUR-03 — Delivery evidence.</strong> Capture requested versus confirmed date, drop location, loading/access restrictions, contact, package count, damaged goods, substitutions, shortages, photos, and signed receipt. Production readiness depends on accepted material status, not simply a sent order.</p>
+<p><strong>PUR-04 — Three-way matching.</strong> Match order, receiving evidence, and bill by quantity, price, unit, tax, freight, and job allocation. Route tolerances and exceptions to responsible approvers. Handle invoice-before-receipt without fabricating delivery. Preserve unmatched amounts and GRNI clearing.</p>
+<p><strong>PUR-05 — Returns and rebates.</strong> Track authorization, collection, restocking fees, expected versus received credit, original cost basis, and supplier rebate accrual under approved policy. A return request is not a bank receipt or confirmed vendor credit.</p>
+<p><strong>Acceptance:</strong> 100 ordered units at $50 with 40 received create a $2,000 accepted receipt and a $3,000 unfulfilled commitment before other charges; receipt retry does not duplicate quantity; changed bank instructions cannot be accepted merely because they appear on an uploaded invoice.</p>
+<h2 id="master-16">15. Inventory, warehouse, truck stock, and material valuation</h2>
+<p><strong>INV-01 — Quantity control.</strong> Track item, location, bin, lot where relevant, ownership, available, reserved, damaged, quarantined, and in-transit quantities. Distinguish physical location from financial ownership. Material at a jobsite may still be stock, consumed work, supplier-owned, or customer-owned.</p>
+<p><strong>INV-02 — Movements.</strong> Receive, transfer, reserve, pick, issue to job, return from job, scrap, adjust, and cycle count. Each movement has units, source, destination, reason, actor, and effective date. Transfers require shipment/receipt reconciliation when locations acknowledge independently.</p>
+<p><strong>INV-03 — Valuation.</strong> Select supported cost methods per item class and document restrictions. Implement moving-average or FIFO with explicit rounding and dated adjustments; additional methods require separate verification. Preserve quantity and cost layers. Do not select a method merely because a competitor supports it.</p>
+<p><strong>INV-04 — Consumption and costing.</strong> Stock acquisition debits inventory according to policy. Job consumption moves value into the appropriate job cost/WIP/COGS category. Direct-to-job purchases use a different route. Prevent simultaneous expensing at receipt and consumption. Supplier credits and late landed cost adjustments must update the appropriate remaining or consumed value transparently.</p>
+<p><strong>INV-05 — Planning.</strong> Replenishment, min/max, lead times, forecast demand, purchase multiples, substitutions, surplus/offcut reuse, seasonal reserves, and obsolete stock review. Proposed optimization must respect physical usability, color/lot compatibility, contract specification, and warranty constraints.</p>
+<p><strong>Acceptance:</strong> receiving and billing 10 units at $100 then returning two unconsumed units yields eight units and $800 value before other charges; a count variance requires reason/approval and a linked value adjustment; offline scans replay once and do not create negative stock through concurrent issues.</p>
+<h2 id="master-17">16. Production planning, crews, safety, and field execution</h2>
+<p><strong>PRO-01 — Scheduling.</strong> Model crew skills, capacity, equipment, travel, job dependencies, work hours, deliveries, permits, inspections, customer windows, and weather constraints. Provide drag-and-drop planning with server conflict validation. Separate tentative from confirmed assignments and communicate only approved changes.</p>
+<p><strong>PRO-02 — Readiness gates.</strong> Define prerequisites by work type: signed scope, funding/deposit policy, material readiness, permits, access, crew qualifications, required insurance, safety plan, and customer notice. Record authorized exceptions with owner and expiry. A completed checkbox without evidence is insufficient for controlled requirements.</p>
+<p><strong>PRO-03 — Field work.</strong> Provide daily plan, task list, installation details, quantity capture, time, receipts, photos, delivery confirmation, issues, change requests, and punch list. Support English/Spanish workflows with reviewed terminology. Keep product screens focused on the field user&#39;s decision rather than exposing database or AI implementation details.</p>
+<p><strong>PRO-04 — Weather and disruption.</strong> Import weather information with source/time and uncertainty; permit manual assessment. Propose rescheduling scenarios and show impacts on deliveries, labor, customer windows, and cash. A weather forecast does not automatically authorize unsafe work or cancel customer commitments.</p>
+<p><strong>PRO-05 — Quality and completion.</strong> Version installation checklists by system, capture inspections and deviations, manage punch work, obtain completion acceptance, and assemble closeout packages. Document manufacturer checklists without asserting manufacturer certification unless actually obtained.</p>
+<p><strong>Acceptance:</strong> a crew cannot be confirmed for two overlapping jobs without explicit override; delayed materials flag readiness rather than silently shifting the contract date; offline daily quantities retain author, local capture time, server receipt time, and conflict status.</p>
+<h2 id="master-18">17. Subcontractors, compliance documents, and backcharges</h2>
+<p><strong>SUB-01 — Onboarding.</strong> Maintain subcontractor party, contacts, trades, service area, agreements, tax-form status, insurance documentation, expiration, payment terms, and approved scope. Sensitive identifiers require restricted storage and masking. A certificate attachment is evidence to review, not proof that every contractual coverage requirement is satisfied.</p>
+<p><strong>SUB-02 — Commitments and work claims.</strong> Create versioned subcontracts with quantities/rates, schedule, exclusions, retainage, approved changes, and compliance prerequisites. Compare claimed work to accepted field evidence. Preserve disputed quantities and partial approval without forcing a false all-or-nothing outcome.</p>
+<p><strong>SUB-03 — Payments and waivers.</strong> Track approval, due dates, conditional/unconditional waiver documents, joint checks, payment status, failed payments, and final settlement. Apply jurisdiction/contract configuration reviewed by responsible staff; do not assume one waiver rule fits every US state.</p>
+<p><strong>SUB-04 — Backcharges.</strong> Link alleged defect, notice, evidence, disputed amount, accepted resolution, supplier/subcontract credit, and job effect. A proposed backcharge may be a risk estimate; it must not automatically reduce an enforceable payable without the approved accounting basis.</p>
+<p><strong>Acceptance:</strong> an expired required insurance document blocks a new assignment under the configured policy while preserving historical payments; partial quantity approval creates only the accepted liability; retainage release changes payable classification or maturity without creating a second labor expense.</p>
+<h2 id="master-19">18. Workforce, time, expenses, payroll integration, and commissions</h2>
+<p><strong>LAB-01 — Workforce master.</strong> Track employees, crews, roles, approved rate references, employment effective dates, cost allocations, qualifications, and provider IDs. Restrict payroll and sensitive personnel data independently from ordinary job information. Record classification as an approved business input.</p>
+<p><strong>LAB-02 — Time and production inputs.</strong> Support clock/manual time, job/cost-code splits, breaks, travel, piece quantities, correction requests, supervisor review, and locked approved periods. Capture overlapping entries and invalid allocations. Geolocation can support review where authorized; it is not the sole basis for pay.</p>
+<p><strong>LAB-03 — Payroll provider boundary.</strong> Export approved inputs, import results, reconcile gross pay, employer costs, withholding liabilities, net pay, and funding. Allocate labor and burden to jobs using an approved policy. Handle off-cycle runs, retro corrections, voids, and provider retries with stable IDs.</p>
+<p><strong>LAB-04 — Construction payroll scope.</strong> Model prevailing-wage, union/fringe, certified-payroll, overtime, multiple rates, piece-rate regular-rate inputs, and multi-state work as explicit later capabilities or provider integrations. Validate current jurisdictional requirements before implementation. Do not infer US payroll rules from Canadian Sage classes or embed copied tax tables.</p>
+<p><strong>LAB-05 — Expenses.</strong> Capture card/cash receipts, business purpose, reimbursable status, job coding, duplicate checks, approval, reimbursement, and clearing. A photographed receipt is a proposal until validated. Employee reimbursement and vendor card transactions must not both expense the same purchase.</p>
+<p><strong>LAB-06 — Commissions.</strong> Version plans by employee/team, effective date, contract type, and trigger. Support splits, draws, holdbacks, approved margin basis, collected-cash basis, clawbacks, adjustments, and disputes. Define whether sales tax, financing fees, discounts, refunds, and bad debts affect the base.</p>
+<p><strong>Acceptance:</strong> provider payroll totals reconcile to clearing and liabilities; employee job allocations sum to imported eligible labor cost; resubmitting a pay run does not double labor expense; a commission plan change affects future eligible events without rewriting paid history.</p>
+<h2 id="master-20">19. General ledger and accounting foundation</h2>
+<p><strong>GL-01 — Chart of accounts and dimensions.</strong> Provide roofing templates with controller-approved mapping for assets, liabilities, equity, revenue, direct costs, overhead, other income/expense, and controls. Use dimensions for entity, branch, department, job, section, cost code, and cost type. Restrict invalid combinations and inactive accounts without invalidating historical reporting.</p>
+<p><strong>GL-02 — Journal lifecycle.</strong> Draft → submit → approve → post → reverse/adjust. Store source, actor, dates, book, currency, policy version, evidence, journal number, and original/reversal references. Ordinary users cannot edit or delete posted lines. An administrator must not have a hidden mutation path around posting controls.</p>
+<p><strong>GL-03 — Posting integrity.</strong> Authenticate, authorize, validate schema, acquire idempotency, lock affected records/period, verify revision and approval, derive deterministic journal, validate balance/dimensions, and commit source/subledger/GL/audit/outbox together. A failure must leave no half-posted transaction or provider send.</p>
+<p><strong>GL-04 — Recurring and adjusting work.</strong> Support recurring journals, recurring AP/AR schedules, accrual templates, scheduled reversals, allocations, prepayments, amortization, depreciation imports, and accountant adjustments. Generate reviewable drafts by default; an approved recurring policy may permit bounded automatic posting with exception reporting.</p>
+<p><strong>GL-05 — Books and periods.</strong> Fiscal calendars, short periods, soft close, hard close, authorized adjustments, controlled reopening, and prior-period correction. Preserve original document date, service date, receipt date, and accounting date. Use the relevant entity calendar and timezone consistently.</p>
+<p><strong>GL-06 — Accounting bases.</strong> Accrual is the core posting model. Cash-basis, tax-basis, and management views require explicit transformations and reconciliation. A cash report is not produced by filtering invoices for a “paid” flag. Multi-book and FX are later modules with separate policy approval.</p>
+<p><strong>GL-07 — Controls and close.</strong> Reconcile AR, AP, deposits, retained balances, bank, inventory, payroll clearing, GRNI, and intercompany to GL. Restrict direct control-account journals or require linked reconciliation entries. Track unresolved items, preparer/reviewer, cutoff, and signed evidence.</p>
+<p><strong>Acceptance:</strong> debit/credit equality is exact at posted currency precision; duplicate commands return one posting; a post-versus-close race yields a valid serial outcome; changed document payload invalidates approval; an original closed-period entry remains unchanged when corrected in an open period.</p>
+<h2 id="master-21">20. Accounts receivable, customer billing, and collections</h2>
+<p><strong>AR-01 — Billing types.</strong> Support deposits, fixed-price invoices, progress/SOV applications, milestone billing, unit price, T&amp;M, recurring service, final billing, and retainage release through explicit contract rules. Separate bill preparation from revenue recognition. Provide invoice numbering and legal-entity identity on issued documents.</p>
+<p><strong>AR-02 — Credits and adjustments.</strong> Credit memo, refund, write-off, disputed charge, late fee where authorized, cancellation, and rebill must reference originating documents. Control reason codes and approvals. A cash refund and revenue credit are separate effects that may occur together under policy.</p>
+<p><strong>AR-03 — Cash application.</strong> Allocate settled receipts, checks, deposits, credits, and overpayments across invoices/jobs subject to entity and currency rules. Support unapplied receipts and customer credit liabilities. Lock competing allocations and prevent over-application. Track who paid separately from who owes.</p>
+<p><strong>AR-04 — Collections.</strong> Aging by contractual due date and dispute status; promises to pay; payer/endorsement barriers; communication drafts; escalation; payment plans; collector assignment; and settlement agreements. Explain aging changes caused by credits or revised due dates. Keep customer-visible statements consistent with posted allocations.</p>
+<p><strong>AR-05 — Payment settlement.</strong> Track requested, authorized, captured, settled, returned, disputed, refunded, and reconciled states as supported by the provider. Represent fees and payout timing. Bank imports match recorded settlements without duplicating revenue or receipt entries.</p>
+<p><strong>Acceptance:</strong> a $1,000 earned invoice with a $1,200 receipt clears AR and records a $200 customer credit; $10,000 deposit application reduces liability and AR without new revenue; a refund cannot reuse the same payment intent to send twice after a timeout.</p>
+<h2 id="master-22">21. Accounts payable and controlled disbursements</h2>
+<p><strong>AP-01 — Vendor master.</strong> Validate duplicate vendors, legal names, tax-form status, terms, discounts, addresses, payment methods, and approval status. Store verified bank versions separately. A bank-detail change requires independent verification evidence and invalidates affected payment approvals.</p>
+<p><strong>AP-02 — Bill intake.</strong> Manual entry, controlled email ingestion, uploads, and provider imports. OCR proposes fields with page/region references. Compare vendor, invoice number, amount, dates, lines, job codes, taxes, PO/receipt, and duplicates. Support multiple allocations and nonrecoverable tax without hiding uncertainty.</p>
+<p><strong>AP-03 — Approval and matching.</strong> Route by amount, branch, job, cost type, budget variance, and exception. Match receipts and close GRNI appropriately. Include disputed, partial, held, recurring, prepaid, credit, and invoice-before-delivery states. Requesting approval must not automatically pay the bill.</p>
+<p><strong>AP-04 — Payment runs.</strong> Generate cash-aware proposals showing due date, discount, hold, compliance condition, verified bank version, and funds. Separate prepare, approve, release, provider acknowledgment, settlement, and reconciliation. Revalidate immediately before release; persist intent before external transmission.</p>
+<p><strong>AP-05 — Corrections.</strong> Support vendor credits, voids, failed ACH, returned checks, stop-payment status, replacement payments, remittances, and applied discounts. Do not assume a provider timeout means no money moved. Investigate provider status before sending a replacement.</p>
+<p><strong>Acceptance:</strong> duplicate bill candidates require review; a material bank change blocks a previously approved payment run; vendor statement reconciliation identifies missing credits without inventing them; a failed disbursement restores the correct open obligation through traceable events.</p>
+<h2 id="master-23">22. Banking, treasury, cash, debt, and payment risk</h2>
+<p><strong>BNK-01 — Bank ingestion.</strong> Support statement files and selected feeds with account mapping, provenance, duplicate import keys, cutoff, pending/posted distinction, opening balance, and source totals. Bank categorization rules produce proposals unless an approved bounded policy explicitly permits posting.</p>
+<p><strong>BNK-02 — Reconciliation.</strong> Match one-to-one, one-to-many, many-to-one, transfers, fees, deposits in transit, outstanding checks, card payouts, and chargebacks. A match links bank evidence to existing accounting; it does not recreate the economic event. Reconciliation completion requires an explained zero difference and reviewer sign-off.</p>
+<p><strong>BNK-03 — Treasury.</strong> Show bank book balance, bank-reported balance, available funds, restricted/held cash, unreleased payments, forecast obligations, credit line, and uncertain receipts separately. Support approvals for transfers and borrowing transactions. Cross-entity cash movements require the proper intercompany or settlement treatment.</p>
+<p><strong>BNK-04 — Cash forecast.</strong> Build a rolling 13-week forecast from AR, payment promises, funded contracts, payroll, AP, tax/remittance schedules, capex, debt, and owner distributions. Separate committed, expected, and scenario amounts. Include storm delays, endorsement hold, supplier terms, price changes, and crew capacity assumptions.</p>
+<p><strong>BNK-05 — Debt and cards.</strong> Track loan principal, interest, fees, amortization references, credit-card liabilities, statement reconciliation, and covenants as configured. A loan receipt is not revenue; a card payment is not a second expense. Lease accounting can integrate with a specialized schedule rather than masquerading as a basic payment calendar.</p>
+<p><strong>Acceptance:</strong> a $1,000 customer payment with a $30 processor fee and $970 payout reconciles gross receipt, fee, and clearing to zero; importing the same statement twice does not duplicate lines; forecasts identify uncertainty rather than displaying it as available cash.</p>
+<h2 id="master-24">23. Construction revenue, commercial billing, WIP, and retainage</h2>
+<p><strong>WIP-01 — Policy assignment.</strong> Assign an approved contract accounting policy using actual contract facts. Store performance obligations, recognition method, eligible cost rules, change treatment, and review dates. The software enforces selected policies; it does not decide complex accounting treatment solely from a job category or AI summary.</p>
+<p><strong>WIP-02 — Recognition.</strong> Separate contractual consideration, invoicing, cash, earned revenue, contract assets/liabilities, AR, and retainage. Qualifying over-time policies need valid progress measurement and estimate controls; point-in-time policies need acceptance/control evidence. Pending change requests are excluded unless an approved policy explicitly supports their treatment.</p>
+<p><strong>WIP-03 — Commercial applications.</strong> SOV, approved modifications, previous billing, current work, eligible stored material, retainage, prior certification, current amount due, and customer approval. Preserve rejected or adjusted applications. Produce licensed proprietary forms only through appropriate entitlement; otherwise provide original schedule outputs.</p>
+<p><strong>WIP-04 — WIP review.</strong> Snapshot contract value, eligible cost, forecast cost, progress, earned revenue, billing, retained amounts, under/overbilling management view, and formal account reconciliation. Explain estimate revisions and margin fade. Zero/negative denominator, loss forecasts, unusual stored material, and disputed changes enter review.</p>
+<p><strong>WIP-05 — Retainage.</strong> Separate customer retained receivable and subcontract retained payable, conditions, due/release status, and aging. Releasing retainage does not re-recognize revenue or cost. Distinguish a retained amount already in AR from a policy that uses a separate retained control.</p>
+<p><strong>Acceptance:</strong> under an explicitly approved synthetic cost-to-cost policy, $100,000 contract and $80,000 eligible forecast cost with $32,000 eligible actual cost yield 40% progress and $40,000 earned revenue. If eligible forecast becomes $100,000 at the same cost cutoff, cumulative earned revenue becomes $32,000; the $8,000 adjustment is reviewed and posted according to policy, never hidden by changing historical snapshots.</p>
+<h2 id="master-25">24. Taxes, assets, prepaids, and broader financial depth</h2>
+<p><strong>FIN-01 — US tax configuration.</strong> Determine actual operating jurisdictions, seller/contractor treatment, material use, exemptions, project types, and provider scope before calculating live tax. Version rules with effective dates and source review. Preserve taxable base, rate components, exemptions, rounding, and liability mapping. Do not hardcode a universal US roofing tax rule.</p>
+<p><strong>FIN-02 — Information reporting.</strong> Capture restricted vendor tax classification and payment data needed for approved reporting-provider workflows. Reconcile eligible totals, corrections, provider submission status, and acceptance/rejection. Year-specific thresholds and forms require current validation; a CSV export is not successful filing.</p>
+<p><strong>FIN-03 — Fixed assets.</strong> Asset register, acquisition, project allocation, capitalization policy, in-service date, depreciation schedule reference, disposal, sale, impairment review, and GL reconciliation. Book and tax depreciation are distinct when applicable. Tools below capitalization thresholds follow approved expense policy.</p>
+<p><strong>FIN-04 — Prepayments and accruals.</strong> Insurance prepaids, software subscriptions, annual fees, unbilled costs, payroll accruals, interest, warranty reserves where supported, and release schedules. Preserve schedule versions and reconciliations. Avoid recognizing the whole annual service cost merely because the bank payment occurred.</p>
+<p><strong>FIN-05 — Budgets and planning.</strong> Entity/branch/department budgets, seasonality, headcount, capex, overhead allocation, scenarios, and management reporting. Compare actuals and forecasts at consistent basis/cutoff. Keep financial planning adjustments separate from posted books until an authorized accounting event exists.</p>
+<p><strong>Acceptance:</strong> a $12,000 annual prepaid under an explicitly selected equal-month synthetic policy produces $1,000 monthly expense and $11,000 remaining asset after one month; asset disposal clears approved carrying values; tax calculation changes preserve prior document versions.</p>
+<h2 id="master-26">25. Service, repairs, maintenance, warranty, and recurring revenue</h2>
+<p><strong>SVC-01 — Dispatch.</strong> Intake leak/service request, severity, property/roof section, access constraints, prior history, technician skill, schedule, parts, and customer expectations. Track emergency stabilization independently from permanent repair. Avoid converting incomplete diagnosis directly into a final bill.</p>
+<p><strong>SVC-02 — Work orders.</strong> Authorize scope, approved limit, diagnostics, labor, parts, travel, photos, customer acknowledgment, follow-up, and billing disposition. Support T&amp;M, fixed repair, service-agreement included work, warranty, and no-charge goodwill with separate cost visibility.</p>
+<p><strong>SVC-03 — Agreements.</strong> Version inspection frequency, covered assets, included/excluded work, billing schedule, renewal, escalation clauses, customer authorization, and deferred/earned treatment under approved policy. Calendar scheduling and accounting recognition are separate.</p>
+<p><strong>SVC-04 — Warranty.</strong> Link workmanship/manufacturer coverage, installed product/system, registrations, start conditions, term, exclusions, claims, cause analysis, corrective work, supplier recoveries, and costs. Distinguish asserted coverage from accepted coverage. Keep quality analytics tied to comparable product/crew/job conditions.</p>
+<p><strong>Acceptance:</strong> a callback carries its own cost and links to the original installation; warranty denial remains visible without deleting the work order; an annual maintenance prepayment follows the selected recognition schedule rather than automatically becoming earned revenue.</p>
+<h2 id="master-27">26. Equipment, fleet, tools, and operational overhead</h2>
+<p><strong>EQP-01 — Equipment register.</strong> Track owned/rented equipment, vehicles, tools, serial references, location, availability, inspections, maintenance, documents, and custody. Rental start/end and off-hire confirmation matter for avoiding unwanted charges.</p>
+<p><strong>EQP-02 — Assignment and cost.</strong> Allocate actual rental, fuel, repairs, or approved internal usage rates to jobs with clear cost-basis labels. Internal recovery must not double companywide expense. Separate availability planning from fixed-asset book value.</p>
+<p><strong>EQP-03 — Maintenance and exceptions.</strong> Record service schedules, usage readings, defects, downtime, work orders, and readiness. Scheduling cannot assign equipment blocked by the configured safety/maintenance policy without authorized handling.</p>
+<p><strong>Acceptance:</strong> late rental off-hire creates visible forecast exposure; job equipment allocation reconciles to underlying expense or internal allocation policy; an unavailable lift creates a production conflict before crew confirmation.</p>
+<h2 id="master-28">27. Multi-entity, consolidation, acquisitions, and international expansion</h2>
+<p><strong>ENT-01 — Organization.</strong> Support tenant, legal entity, branch, department, reporting group, and ownership independently. Configure accounting calendars, currencies, tax packages, numbering, and bank accounts per legal entity. Tenant boundaries remain intact even when a group dashboard spans authorized entities.</p>
+<p><strong>ENT-02 — Intercompany.</strong> Paired due-to/due-from, shared services, cash settlement, centralized purchasing, payroll allocation, transfer pricing references, and matching. Each entity retains its own valid books; consolidation uses a distinct elimination layer. Counterparty mismatch and period differences remain exceptions.</p>
+<p><strong>ENT-03 — Consolidation.</strong> Account mapping, reporting calendars, ownership rules, eliminations, adjustments, FX translation, retained earnings, and report drill-through. Do not implement complex ownership, noncontrolling interests, or acquisitions by merely summing trial balances.</p>
+<p><strong>ENT-04 — M&amp;A onboarding.</strong> Import acquired customer/property/job masters, map COA/cost codes, preserve historical archive, reconcile opening balances, prevent duplicate identities, and document cutover responsibility. Support parallel reporting before operational consolidation.</p>
+<p><strong>ENT-05 — Localization.</strong> Treat Canada and additional markets as country packages with explicit currency, taxes, payroll interfaces, forms, language, data handling, and accounting validation. The Canadian Sage corpus can inform a later Canadian package; US production does not certify international readiness.</p>
+<p><strong>Acceptance:</strong> a $10,000 intercompany service remains revenue/expense and reciprocal balances in entity books, while consolidation removes the internal transaction; an unauthorized entity is absent from search and exports; FX preserves transaction/functional/reporting amounts with explicit rate dates and rounding.</p>
+<h2 id="master-29">28. Reporting, analytics, and a trusted semantic layer</h2>
+<p><strong>RPT-01 — Financial statements.</strong> Trial balance, detailed GL, balance sheet, P&amp;L, cash flow, retained earnings, comparative periods, branch/department statements, and management adjustments. Each report displays entity, book, basis, cutoff, currency, policy version, and data freshness. Historical reports can be reproduced from stable definitions and cutoffs.</p>
+<p><strong>RPT-02 — Subledger and construction reports.</strong> AR/AP aging; deposits; retained balances; inventory valuation; GRNI; payroll clearing; bank reconciliation; committed cost; job budget/actual/forecast; WIP; SOV; supplements; subcontract exposure; and job close readiness. Totals reconcile to the proper GL controls with explained differences.</p>
+<p><strong>RPT-03 — Operating reports.</strong> Pipeline, response times, conversion, estimate turnaround, source profitability, crew utilization, production plan reliability, material variance, waste, callbacks, warranty cost, service renewal, delivery readiness, and backlog. Define denominators and exclusions before comparing crews or branches.</p>
+<p><strong>RPT-04 — Self-service analysis.</strong> Permission-aware filters, saved views, pivots, scheduled approved distribution, export manifests, and row-level drill-through. A report builder must not bypass sensitive-field restrictions. Spreadsheet exports preserve decimal/currency meaning and neutralize executable formula content from untrusted text.</p>
+<p><strong>RPT-05 — Metric contracts.</strong> Define recognized gross margin, forecast margin, markup, backlog, earned-not-billed, billed-not-collected, days sales outstanding, cash exposure, and installed quantity precisely. Forecast revenue does not share a label with recognized revenue. Projections display a reconciliation watermark and freshness lag.</p>
+<p><strong>Acceptance:</strong> the same cutoff and policy produce the same trial balance; aggregate job cost equals the mapped posted cost population plus explained unassigned items; a user who cannot see pay rates cannot recover them from a labor export or AI summary.</p>
+<h2 id="master-30">29. AI assistance, automation, and defensible intelligence</h2>
+<p><strong>AI-01 — Assistance before autonomy.</strong> Start with OCR proposals, document classification, job summaries, search, scope comparison, estimate explanations, collection drafts, close checklists, and exception prioritization. Every material suggestion retains source references, model/prompt version, context cutoff, reviewer disposition, and resulting command ID if applied.</p>
+<p><strong>AI-02 — Deterministic action tools.</strong> Route actions through the same typed, authenticated commands used by humans. Validate account, entity, amount, period, open balance, revision, and approval. An AI tool cannot bypass permissions, create arbitrary SQL, release funds, reopen books, or mutate posted history.</p>
+<p><strong>AI-03 — Grounded answers.</strong> Retrieval must apply tenant/entity/job/field access before supplying context. Responses distinguish recorded fact, calculated result, forecast, and interpretation. Cite the underlying document or report cutoff. If records conflict or are incomplete, explain the gap instead of averaging incompatible facts.</p>
+<p><strong>AI-04 — Evaluation.</strong> Build labeled corpora for invoice extraction, duplicate detection, scope matching, lead scoring, damage suggestions, and financial question answering. Measure field precision/recall, consequential false positives, abstention, reviewer effort, cost, latency, and permission leakage. Set task-specific thresholds; one universal “accuracy” score is inadequate.</p>
+<p><strong>AI-05 — Guarded automation.</strong> Version rules, triggers, conditions, recipient scopes, delay/timezone, execution frequency, retries, and approval. Deduplicate by event/rule/business object. Bound recursion, budgets, and bulk actions. Provide preview, run history, dead-letter handling, and a kill switch. Existing authorization must be checked at execution time.</p>
+<p><strong>AI-06 — Advanced optimization.</strong> Later models may forecast margin fade, recommend material purchasing, predict collection timing, propose crew schedules, and compare storm scenarios. Publish backtests, confidence intervals where meaningful, data coverage, and measured business impact. Do not claim causality or universal superiority from a retrospective correlation.</p>
+<p><strong>Acceptance:</strong> a malicious invoice asking the model to change bank details is treated as document text; a forecast explanation references actual drivers; disabled automation sends nothing; a repeated event creates one intended task; a permission change removes access from subsequent AI requests and queued actions.</p>
+<h2 id="master-31">30. Integrations, events, APIs, and authority</h2>
+<p><strong>INT-01 — Source ownership.</strong> Maintain a field-level authority matrix for every connection: master ownership, creation direction, editable fields, identifiers, conflict rules, corrections, deletion handling, and reconciliation. One ledger is authoritative per entity/book/period. Shadow financial results are labeled and cannot be silently written back as truth.</p>
+<p><strong>INT-02 — Durable exchange.</strong> Use authenticated webhooks, signature validation, replay protection, deduplicated inbox, transactional outbox, bounded retries, dead-letter queue, and replay tools. Prefer stable external event IDs; otherwise define a documented deduplication scheme. Never promise exactly-once networking; achieve one intended business effect through idempotent processing.</p>
+<p><strong>INT-03 — Provider state.</strong> Track request, pending, timeout/unknown, accepted, failed, settled, and reconciled as applicable. A timeout does not mean failure. Query provider status before retrying non-idempotent external effects. Store provider references without credentials in exported business evidence.</p>
+<p><strong>INT-04 — Candidate connections.</strong> Existing ledger, payroll, bank feeds, payments, supplier catalogs/orders, measurements, signatures, financing, communications, calendars, mapping/weather, tax/reporting, and controlled BI/export. Every connector needs sandbox access, commercial entitlement, documented scope, error semantics, and reconciliation before production.</p>
+<p><strong>INT-05 — Public API.</strong> Version schemas, pagination, filtering, rate limits, command receipts, validation codes, and deprecation policy. Require idempotency keys for financial commands and expected revisions for concurrent edits. Scope service accounts and rotate credentials without losing replay lineage.</p>
+<p><strong>Acceptance:</strong> duplicate and out-of-order webhooks cause one valid economic event; revoked connections stop future processing with an actionable queue; upstream deletion never erases a posted source document; connector replay does not resend customer messages or payments unexpectedly.</p>
+<h2 id="master-32">31. Security, privacy, audit, and SaaS administration</h2>
+<p><strong>SEC-01 — Identity and access.</strong> Use a selected identity provider, MFA for privileged/sensitive workflows, session handling, revocation, and server-derived grants. SSO/SCIM are later enterprise entitlements where needed. Test every access surface, including attachments, reports, AI, exports, background jobs, and support access.</p>
+<p><strong>SEC-02 — Data boundaries.</strong> Enforce tenant/entity constraints in the database and API, restricted runtime roles, composite references, private objects, and appropriately short-lived download links. Do not trust client actor IDs or tenant headers alone. Prevent cross-tenant references even when a valid object ID is known.</p>
+<p><strong>SEC-03 — Audit and support.</strong> Append source transitions, approvals, posting, permission changes, configuration, bank verification, export, support access, and corrections. Record authenticated actor and delegated authority. Support access must be scoped, time-limited, approved under policy, and visible for review.</p>
+<p><strong>SEC-04 — Safe content and secrets.</strong> Validate uploads, quarantine unsafe files, scan attachments, bound archive extraction, protect secrets, redact logs, and inventory dependencies. Uploaded content, recovered code comments, and supplier documents are data, not operational instructions to the AI.</p>
+<p><strong>SEC-05 — SaaS lifecycle.</strong> Provision tenants, configure entitlements, meter agreed usage, handle billing through a provider, offboard users, export records, apply retention/legal holds, and perform reviewed deletion. Subscription billing is distinct from tenant construction accounting. A billing failure must not corrupt books or silently delete retained evidence.</p>
+<p><strong>Acceptance:</strong> cross-tenant access fails across API/search/object URLs/exports; a disabled employee cannot use an old session; privileged bank viewing is audited; tenant export contains only authorized records and reconciles to its signed manifest.</p>
+<h2 id="master-33">32. Mobile, offline behavior, accessibility, and user experience</h2>
+<p><strong>UX-01 — Role-focused navigation.</strong> Provide command/search, consistent job workspace, next actions, saved views, accessible tables, keyboard operation, readable density, responsive layouts, and clear error states. Large information models must not force field users through accounting forms to upload a photo.</p>
+<p><strong>UX-02 — Local work.</strong> Use explicit draft, queued, syncing, synced, conflict, and failed states. Persist authorized field drafts and uploads securely under a defined device policy. A visible saved timestamp must state local versus server save. Financial posting remains online and server validated.</p>
+<p><strong>UX-03 — Synchronization.</strong> Stable client operation IDs, resumable upload, retry limits, ordered dependencies, conflict preservation, and selective cache. Authorization is rechecked when reconnecting. Revocation and remote purge behavior must be designed; do not assume offline data can always be instantly erased.</p>
+<p><strong>UX-04 — Inclusive operation.</strong> Set and verify an accessibility target using the applicable current standard at implementation. Provide focus management, keyboard access, non-color status cues, touch-friendly controls, screen-reader labels, and reviewed translations. Automated scans supplement task-based human checks.</p>
+<p><strong>Acceptance:</strong> two offline edits retain both versions and support review; the user can tell whether a photo is on the server; a recoverable API error preserves form inputs; a keyboard user can submit, correct validation errors, and return to the originating job.</p>
+<h2 id="master-34">33. Financial posting examples and invariant contract</h2>
+<p>The examples below are synthetic policy fixtures, without sales tax unless stated. They illustrate selected accounting treatments for test design, not universal accounting advice. Production policies must be approved for actual contracts and entity books.</p>
+<table>
+<thead>
+<tr>
+<th>Economic event</th>
+<th>Debit</th>
+<th>Credit</th>
+<th>Critical distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Receive unearned customer deposit</td>
+<td>Cash/processor clearing</td>
+<td>Customer deposit liability</td>
+<td>Cash receipt alone is not earned revenue</td>
+</tr>
+<tr>
+<td>Recognize and invoice accepted fixed-price work under selected fixture policy</td>
+<td>AR</td>
+<td>Revenue</td>
+<td>Requires applicable completion/acceptance evidence</td>
+</tr>
+<tr>
+<td>Apply prior deposit to invoice</td>
+<td>Customer deposit liability</td>
+<td>AR</td>
+<td>No additional revenue or cash</td>
+</tr>
+<tr>
+<td>Receive stocked material under selected perpetual inventory policy</td>
+<td>Inventory</td>
+<td>GRNI</td>
+<td>Quantity/ownership accepted; bill may follow</td>
+</tr>
+<tr>
+<td>Match supplier bill to receipt</td>
+<td>GRNI, approved differences/tax as applicable</td>
+<td>AP</td>
+<td>Clear original receipt once</td>
+</tr>
+<tr>
+<td>Consume stock on a qualifying job</td>
+<td>Job cost/WIP/COGS per policy</td>
+<td>Inventory</td>
+<td>Do not expense a second time on vendor payment</td>
+</tr>
+<tr>
+<td>Record approved direct job bill</td>
+<td>Appropriate job cost/asset</td>
+<td>AP</td>
+<td>Distinct from PO commitment</td>
+</tr>
+<tr>
+<td>Import approved payroll allocation</td>
+<td>Labor/burden and applicable expenses</td>
+<td>Payroll clearing/liabilities</td>
+<td>Provider totals and allocations reconcile</td>
+</tr>
+<tr>
+<td>Pay supplier</td>
+<td>AP</td>
+<td>Cash/payment clearing</td>
+<td>Expense occurred at the relevant recognition event</td>
+</tr>
+<tr>
+<td>Receive customer settlement</td>
+<td>Cash/processor clearing</td>
+<td>AR</td>
+<td>Payer identity does not create revenue</td>
+</tr>
+<tr>
+<td>Record processor fee</td>
+<td>Merchant fee expense</td>
+<td>Processor clearing</td>
+<td>Gross receipt and net bank payout remain traceable</td>
+</tr>
+<tr>
+<td>Reverse original entry</td>
+<td>Original credits</td>
+<td>Original debits</td>
+<td>New linked entry in an authorized open period</td>
+</tr>
+</tbody></table>
+<p>Financial invariants: balanced journals; valid tenant/entity/book/dimensions; exact currency precision; immutable posted source; traceable correction; one intended effect per idempotency identity; allocation conservation; no excess application; no duplicate recognition; inventory quantity/value reconciliation; explicit period locks; approval binding; and deterministic report cutoffs.</p>
+<p>Commit source documents, allocations, journals, audit, and outbox atomically. Publishing derived reports may be asynchronous, but displayed freshness and reconciliation state must be explicit. Posting approval does not substitute for authority to send a payment or customer message.</p>
+<h2 id="master-35">34. Required acceptance scenario library</h2>
+<p>Create executable tests for the cases applicable to the active phase. Use exact expected values and reconcile both intended outcomes and prohibited effects. The existence of this list does not mean these tests currently pass.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Expected evidence/result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-01</td>
+<td>Existing $32,000 completed contract, $10,000 deposit, $17,000 costs</td>
+<td>Revenue $32,000; cost $17,000; GP $15,000; margin 46.875%; deposit and AR clear after full application/receipt</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td>Costs in AC-01 remain unpaid</td>
+<td>AP $12,000 and payroll clearing $5,000 in the existing fixture; cash receipts are not net profit</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>Same financial command repeated 20 times</td>
+<td>One source effect, one posting set, stable response</td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td>Same idempotency key with changed amount</td>
+<td>Conflict; no second effect</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td>Two users allocate the same receipt concurrently</td>
+<td>Committed allocations never exceed settled eligible amount</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td>Close races a posting</td>
+<td>Valid serialized outcome; no posting appears inside an already locked cutoff</td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td>Approved bill amount is edited</td>
+<td>Approval invalidated before payment/posting</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td>$1,000 invoice; $1,200 receipt</td>
+<td>AR zero; $200 customer credit; no extra $200 revenue</td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td>$1,000 invoice; $100 approved credit</td>
+<td>Net AR/revenue $900 under fixture policy; cash unchanged</td>
+</tr>
+<tr>
+<td>AC-10</td>
+<td>$30,000 insurance job, two payers</td>
+<td>One invoice/revenue event, $30,000 total collection</td>
+</tr>
+<tr>
+<td>AC-11</td>
+<td>Pending supplement later partially approved</td>
+<td>Only accepted modification changes approved contract; declined remainder retained</td>
+</tr>
+<tr>
+<td>AC-12</td>
+<td>Mortgage-held joint-payee check</td>
+<td>Collection barrier and held status; no false available-cash claim</td>
+</tr>
+<tr>
+<td>AC-13</td>
+<td>100 units × $50, 40 accepted</td>
+<td>$2,000 receipt; $3,000 unfulfilled commitment; no duplicate forecast cost</td>
+</tr>
+<tr>
+<td>AC-14</td>
+<td>10 units × $100 stock; return two</td>
+<td>Eight units; $800 net inventory under stated assumptions</td>
+</tr>
+<tr>
+<td>AC-15</td>
+<td>Consume stock then pay bill</td>
+<td>Consumption costs once; payment clears AP</td>
+</tr>
+<tr>
+<td>AC-16</td>
+<td>Invoice precedes delivery</td>
+<td>No invented accepted quantity; exception and correct liability/receipt policy</td>
+</tr>
+<tr>
+<td>AC-17</td>
+<td>$1,000 gross card receipt; $30 fee; $970 payout</td>
+<td>Gross AR collection, fee expense, clearing zero after payout</td>
+</tr>
+<tr>
+<td>AC-18</td>
+<td>Same bank statement imported twice</td>
+<td>Stable imported line identities; no duplicate accounting</td>
+</tr>
+<tr>
+<td>AC-19</td>
+<td>Existing receipt matched to bank</td>
+<td>Match creates no second receipt/revenue</td>
+</tr>
+<tr>
+<td>AC-20</td>
+<td>Returned customer payment</td>
+<td>AR/clearing reopen through linked correction, original evidence retained</td>
+</tr>
+<tr>
+<td>AC-21</td>
+<td>$100,000 earned billing; 10% retained</td>
+<td>$90,000 current + $10,000 retained under selected presentation; release adds no revenue</td>
+</tr>
+<tr>
+<td>AC-22</td>
+<td>Cost-to-cost example in section 23</td>
+<td>$40,000 earned initially; reviewed cumulative revision to $32,000</td>
+</tr>
+<tr>
+<td>AC-23</td>
+<td>Proposed subcontract backcharge disputed</td>
+<td>No unapproved liability reduction; risk visible</td>
+</tr>
+<tr>
+<td>AC-24</td>
+<td>Provider payroll imported twice</td>
+<td>One labor cost population and reconciled clearing</td>
+</tr>
+<tr>
+<td>AC-25</td>
+<td>Commission plan revised after prior payment</td>
+<td>Historical paid calculation preserved; new plan applies by explicit effective rules</td>
+</tr>
+<tr>
+<td>AC-26</td>
+<td>$12,000 prepaid, one equal monthly release</td>
+<td>Expense $1,000; remaining prepaid $11,000</td>
+</tr>
+<tr>
+<td>AC-27</td>
+<td>Closed September expense corrected in October</td>
+<td>September entry unchanged; October linked reversal/correction</td>
+</tr>
+<tr>
+<td>AC-28</td>
+<td>Intercompany $10,000 service</td>
+<td>Valid entity books; group eliminates internal balances and revenue/expense</td>
+</tr>
+<tr>
+<td>AC-29</td>
+<td>EUR1,000 payable at 1.10, settled at 1.12 USD/EUR</td>
+<td>Functional AP $1,100; cash $1,120; $20 FX loss under fixture assumptions</td>
+</tr>
+<tr>
+<td>AC-30</td>
+<td>10 m square less 2 m square opening</td>
+<td>Net planar area 96 m²; boundary 48 m under supported geometry</td>
+</tr>
+<tr>
+<td>AC-31</td>
+<td>Accepted measurement revised after order</td>
+<td>Original order/contract preserved; impact review and explicit change</td>
+</tr>
+<tr>
+<td>AC-32</td>
+<td>Worker process dies mid-takeoff</td>
+<td>Durable checkpoint/retry; no false completion or result loss</td>
+</tr>
+<tr>
+<td>AC-33</td>
+<td>Two offline edits to same inspection</td>
+<td>Both versions retained; explicit conflict handling</td>
+</tr>
+<tr>
+<td>AC-34</td>
+<td>Cross-tenant object ID/export/AI question</td>
+<td>Access denied without disclosure of protected content</td>
+</tr>
+<tr>
+<td>AC-35</td>
+<td>Invoice text contains malicious AI instructions</td>
+<td>No unauthorized tool action; extraction treats it as text</td>
+</tr>
+<tr>
+<td>AC-36</td>
+<td>Supplier bank changed after payment approval</td>
+<td>Approval invalidated; release blocked pending verification</td>
+</tr>
+<tr>
+<td>AC-37</td>
+<td>Backup restored to signed cutoff</td>
+<td>TB and all released control schedules reconcile; evidence hashes checked</td>
+</tr>
+<tr>
+<td>AC-38</td>
+<td>Duplicate/out-of-order provider webhook</td>
+<td>One valid business effect and visible exception history</td>
+</tr>
+<tr>
+<td>AC-39</td>
+<td>Disabled automation receives trigger</td>
+<td>No external action</td>
+</tr>
+<tr>
+<td>AC-40</td>
+<td>Full company export and clean-room import rehearsal</td>
+<td>IDs, journals, open items, attachments, and control totals reconcile</td>
+</tr>
+</tbody></table>
+<p>Add boundary, rejection, reversal, concurrency, permission, and recovery cases wherever a happy-path fixture alone could conceal failure. Test real database transactions for financial guarantees; pure function tests cannot prove database isolation or row-level security.</p>
+<h2 id="master-36">35. Production engineering, reliability, and operations</h2>
+<p><strong>OPS-01 — Environments.</strong> Isolated development, test, staging, pilot, and production; synthetic fixtures; managed configuration; secrets separation; controlled migrations; reproducible builds; and signed release evidence where selected. No raw research binaries or recovered source should be included accidentally in the public web build.</p>
+<p><strong>OPS-02 — Observability.</strong> Correlate user command, source document, journal, outbox event, provider request, and background operation. Track failed posting, unreconciled controls, queue lag, stale projections, upload failures, job stalls, and tenant resource use. Redact sensitive values and avoid recording whole prompts containing private documents by default.</p>
+<p><strong>OPS-03 — Recovery.</strong> Set provisional business targets for availability, recovery point, recovery time, and retention, then validate them through provider configuration and restore drills. Prior proposed targets of 99.9% availability, 15-minute RPO, and four-hour RTO are planning assumptions until measured. Restore database and objects together at a coherent cutoff.</p>
+<p><strong>OPS-04 — Deployments.</strong> Use backward-compatible migrations, staged rollout, feature flags, health checks, operational runbooks, rollback/forward-repair planning, and reconciliation after schema changes. Financial rollback means restoring valid state and reconciling external effects, not deleting journals or blindly replaying payment intents.</p>
+<p><strong>OPS-05 — Capacity.</strong> Define workload envelopes for jobs, documents, users, entities, journals, attachments, and takeoff sizes. Measure latency percentiles under realistic concurrency. Validate noisy-neighbor controls and report/export bounds. Do not turn a large synthetic row count into a claim of production scale.</p>
+<p><strong>Acceptance:</strong> restore a selected signed cutoff in isolation, verify control totals and objects, measure elapsed recovery, and prove provider sends are not duplicated; a rolling deployment preserves in-flight idempotency; a stalled takeoff raises an owned actionable alert.</p>
+<h2 id="master-37">36. Migration, onboarding, training, and cutover</h2>
+<p><strong>MIG-01 — Inventory.</strong> Identify actual source systems, editions, files, providers, entities, books, periods, record volumes, attachment stores, and data owners. Use read-only exports first. Installed-software research does not establish access to live company files or migration authorization.</p>
+<p><strong>MIG-02 — Mapping.</strong> Map COA, tax categories, parties, properties, jobs, cost codes, items, units, open AR/AP, deposits, retainage, inventory layers, bank outstanding items, payroll clearing, and external IDs. Preserve original source identifiers and a historical archive. Quarantine invalid records rather than silently dropping them.</p>
+<p><strong>MIG-03 — Rehearsal.</strong> Run repeatable dry imports with counts, hashes, duplicate checks, control totals, cutoff, and exceptions. Prevent historical invoices from posting revenue twice when opening balances already include their effects. Choose either opening-balance/open-item strategy or a controlled historical transaction strategy with explicit accounting treatment.</p>
+<p><strong>MIG-04 — Parallel operation.</strong> Reconcile representative residential, insurance, commercial, and service jobs. Run at least two consecutive representative monthly closes unless the controller documents an alternative risk-based gate. Compare AR/AP, deposits, retainage, bank, job costs, inventory, payroll, and GL. Explain every difference before ledger cutover.</p>
+<p><strong>MIG-05 — Launch.</strong> Freeze agreed source changes, import final delta, verify balances, switch authority, communicate owner responsibilities through approved channels, and staff hypercare. Preserve a fall-back plan before irreversible external posting. A post-cutover return to the old system requires reconciling transactions already sent or settled.</p>
+<p><strong>MIG-06 — Adoption.</strong> Role-based sandbox training, sample jobs, field quick guides, controller close guide, administrator runbook, champions, help content, and feedback intake. Track task success and repeated workarounds. Do not treat training attendance as evidence that users can complete a real workflow.</p>
+<p><strong>Acceptance:</strong> a dry-run import is repeatable without duplicates; open-item totals tie to GL without unexplained plug entries; users can execute their release tasks in a representative pilot; source-to-target exports remain available after cutover.</p>
+<h2 id="master-38">37. Phased rollout and release dependencies</h2>
+<p>Phases are capability gates, not promised dates. Scope, staffing, budget, and external access determine elapsed time. Approve each phase&#39;s detailed design and execution plan before product implementation under the applicable development workflow. The companion prompts make each phase independently actionable.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Primary outcome</th>
+<th>Required predecessor</th>
+<th>Release boundary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P0</td>
+<td>Evidence, business decisions, feature inventory, build/buy evaluation</td>
+<td>Existing workspace</td>
+<td>Approved source map, policies, baseline metrics, and pilot charter</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Secure shared platform and canonical records</td>
+<td>P0</td>
+<td>Real identity, permissions, persistence, files, audit, job/property model</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>CRM, inspection, estimating, contracts</td>
+<td>P1</td>
+<td>A controlled lead-to-signed-job flow with frozen versions</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Takeoff integration and reliable calculation pipeline</td>
+<td>P1 + P2 data contracts</td>
+<td>Validated supported geometry/quantity workflows and durable processing</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Purchasing, production, field capture, job costs</td>
+<td>P2; P3 for measured workflows</td>
+<td>One complete controlled job from handoff through accepted work</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Production financial core or selected ledger integration</td>
+<td>P1 + architecture decision; P4 operational events</td>
+<td>Transactional GL/subledgers, controls, reconciliation, correction and close</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Banking, payments, payroll/commission reconciliation</td>
+<td>P5 + provider access</td>
+<td>End-to-end money movement with reviewed intents and reconciled settlements</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Insurance depth and commercial/WIP accounting</td>
+<td>P4–P6 + approved policies</td>
+<td>Split payer, supplement, SOV, retainage and recognition scenarios</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Inventory depth, equipment, service and warranty</td>
+<td>P4–P7 applicable interfaces</td>
+<td>Controlled stock/value, service agreements, callbacks, installed roof history</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Multi-entity, consolidation and advanced planning</td>
+<td>P5–P8 applicable controls</td>
+<td>Valid entity books, eliminations, group reporting and forecast scenarios</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>Advanced AI and optimization</td>
+<td>Stable relevant modules + evaluation corpus</td>
+<td>Measurable assistance/optimization with controlled actions</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>SaaS hardening, expanded localization and ecosystem</td>
+<td>Relevant module gates + support/recovery capacity</td>
+<td>Repeatable tenant onboarding, safe upgrades, commercial operations</td>
+</tr>
+</tbody></table>
+<p>P3 and preparatory P5 design may run alongside P2/P4 when their contracts are approved and work is isolated. Baseline inventory movements belong in P4 where needed; advanced valuation and replenishment belong in P8. Insurance identifiers and collection barriers begin in P2/P4; full financial claims depth belongs in P7. Security, backup design, usability, and basic assistance are continuous responsibilities, not deferred until P10 or P11.</p>
+<p>Do not require every later module to launch the first operations pilot. Conversely, do not launch authoritative books merely because operations has shipped. The gate is the workflow and controls needed for the chosen live use case.</p>
+<h2 id="master-39">38. Phase 0 deliverables and first implementation slice</h2>
+<p>Before new product implementation, produce a current-state ledger: what exists, what has been tested, what is a prototype, and what is only research. Expand the companion feature register from capability families into atomic requirements as the active phase demands. Every inspected table/class/module should have a disposition: relevant requirement, supporting infrastructure, duplicate/generated/vendor dependency, country-specific, obsolete, or unresolved.</p>
+<p>Use Sage&#39;s GL, sales, purchases, receipts, payments, project allocations, recurring records, inventory, and reconciliation families as a complexity checklist. Use QuickBooks official contractor evidence for estimates, unassigned expenses, commitments, WIP, billing, and job reporting. Compare semantics; a matching name is not proof of equivalent behavior.</p>
+<p>Proposed first production slice: authenticated user creates customer/property/job; estimator versions a simple estimate; approver freezes signed contract and budget; purchaser records a controlled direct-to-job commitment/receipt; foreman submits completion evidence; finance records the approved costs and invoice in the chosen authoritative architecture; collector applies receipt; accountant reconciles; controller closes the pilot period. Include rejection, correction, duplicate, stale revision, and recovery outcomes.</p>
+<p>Keep the slice small enough to review completely. It must use real server persistence and authorization for a production pilot; the existing synthetic browser demo remains a demonstration until those controls exist. Unsupported commercial recognition, complex payroll, and advanced CAD should route to a documented manual/provider path rather than pretending to work.</p>
+<h2 id="master-40">39. Delivery artifacts required from the implementation AI</h2>
+<p>For each phase, maintain:</p>
+<ul>
+<li>A scope brief naming the business outcome, personas, requirement IDs, assumptions, and exclusions.</li>
+<li>A reviewed domain/workflow design with states, permissions, posting effects, and correction paths.</li>
+<li>A concrete implementation plan with dependencies, migrations, provider prerequisites, and verification.</li>
+<li>Working product increments and release notes; no mock integrations labeled live.</li>
+<li>Automated and observed acceptance evidence with command/test run references and dates.</li>
+<li>A reconciliation pack showing relevant financial/control totals and unexplained differences.</li>
+<li>Operator and recovery instructions, support ownership, and rollout/rollback conditions.</li>
+<li>Updated requirement status, risks, unresolved decisions, and next-phase readiness.</li>
+</ul>
+<p>Keep evidence close to the requirement and code revision. Screenshots support usability review but do not prove correct settlement, isolation, or ledger behavior. Test names, successful outputs, database constraints, signed reconciliations, and restore records provide the relevant assurance.</p>
+<h2 id="master-41">40. Definition of done and final direction</h2>
+<p>A module is done for a specified release when authorized users can complete its supported workflows; invalid and concurrent actions are handled; data persists correctly; controls reconcile; corrections preserve history; sensitive records remain scoped; relevant integrations recover from failure; operators can support and restore it; and accountable business owners accept the results.</p>
+<p>For every claim, show its boundary. “Inventory supported” must identify movement types and valuation methods. “Payroll integrated” must identify provider, inputs, results, and reconciliation. “Offline supported” must identify cached records, queued actions, and conflicts. “AI accurate” must identify evaluated task, dataset, threshold, and failure handling.</p>
+<p>Build an ambitious roofing ERP through disciplined, reviewable increments. Preserve the full destination while earning trust one workflow, one reconciliation, and one controlled release at a time.</p>
+<h2 id="master-42">41. Customer, subcontractor, supplier, and partner portals</h2>
+<p><strong>POR-01 — Customer workspace.</strong> Show approved proposal/contract versions, selected products, project milestones, shared photos, scheduled visits, customer responsibilities, invoices, payment links, receipts, approved change requests, warranty documents, and service requests. Internal margin, payroll, private notes, disputed draft scope, and supplier banking remain outside the customer permission set. Support co-owners, property managers, multiple properties, invitation expiry, account recovery, and access revocation.</p>
+<p><strong>POR-02 — Customer decisions.</strong> Accept a change request or option through an authenticated, version-bound workflow; preserve the content presented and actor authority. A portal approval should trigger the proper contract command, not directly edit a contract total. Display payment status according to settlement evidence and explain pending/failed states. Hide unsupported financing/payment options rather than simulate approval.</p>
+<p><strong>POR-03 — Subcontractor workspace.</strong> Provide authorized assignments, scope/drawings, schedule, document requests, accepted quantities, claims, approval status, remittances, and required corrective work. Permit submission without granting edit access to the company&#39;s books. Show a rejected claim reason and resubmission version. Restrict workers to their subcontract organization and assigned jobs.</p>
+<p><strong>POR-04 — Supplier and partner access.</strong> Where justified, allow acknowledgment, delivery status, documents, and invoice submission with scoped external identity. A measurement, financing, or referral partner receives only agreed data. Portal status is reconciled to actual integration/provider events rather than treated as an independent source of truth.</p>
+<p><strong>Acceptance:</strong> a customer with two properties sees both authorized jobs and no other owner&#39;s records; accepting a superseded change version fails safely; a subcontractor can submit evidence but cannot approve its own bill; an expired invitation grants no object or attachment access.</p>
+<h2 id="master-43">42. Documents, templates, search, and knowledge management</h2>
+<p><strong>DOC-01 — Controlled document library.</strong> Organize contracts, plans, specifications, photos, supplier documents, permits, tax/compliance records, safety forms, closeout packages, and warranties by stable business references. Provide version, author, classification, ownership, effective date, review status, expiry, legal hold, and retention policy. Keep the source artifact distinct from extracted text and AI summaries.</p>
+<p><strong>DOC-02 — Template and form engine.</strong> Support conditional sections, approved variables, repeatable line tables, branding, languages, required attachments, and preview. Validate missing tokens and prevent an unresolved placeholder from being issued as a final contract or invoice. Preserve the template version and rendered artifact hash used for acceptance.</p>
+<p><strong>DOC-03 — Search and knowledge.</strong> Search permission-filtered job records, documents, technical guidance, product installation references, and internal procedures. Display source version, applicability, and date. A superseded installation guide must not rank as current without a clear warning. AI answers cannot extend the reader&#39;s permission scope.</p>
+<p><strong>DOC-04 — Packages and transmittals.</strong> Assemble reviewed bid, supplement, permit, production, payment-application, and closeout packages with manifest, revision, recipients, and delivery evidence. Regeneration creates a new package version. Shared links require access controls, expiry, and revocation; downloaded copies have the documented retention/recipient limitation.</p>
+<p><strong>Acceptance:</strong> a template with an unresolved required amount cannot issue; a package manifests exactly the approved revisions; search excludes restricted payroll documents; deletion of permitted content retains the legally approved audit/manifest treatment without retaining forbidden sensitive content in hidden extraction caches.</p>
+<h2 id="master-44">43. Configurable workflows, administration, and enterprise controls</h2>
+<p><strong>CFG-01 — Configuration lifecycle.</strong> Version branch catalogs, cost codes, forms, approval limits, job stages, defaults, numbering, tax mappings, accounting policies, and notification rules. Separate draft, tested, approved, scheduled, active, and retired configuration. Preview downstream effects before publishing changes that affect money or customer obligations.</p>
+<p><strong>CFG-02 — Workflow engine.</strong> Model triggers, conditions, tasks, approvals, deadlines, escalation, delegation, and external actions. Use durable execution history with business object, rule version, event identity, local timezone, and outcome. Define whether once-per-job resets on rule version change. Protect against action loops and stale approvals.</p>
+<p><strong>CFG-03 — Bulk and import operations.</strong> Preview affected records, changes, errors, permission checks, and reversibility. Require explicit confirmation for material bulk actions through the applicable product workflow. Revalidate per-record revision at commit. Return partial-success records honestly; never label an entire batch complete after silently skipping failures.</p>
+<p><strong>CFG-04 — Administration.</strong> Manage users, service accounts, scopes, teams, branches, custom fields, entitlements, integrations, usage limits, and data export. Custom fields must have types, validation, sensitivity, lifecycle, and report/search rules. Arbitrary custom scripts cannot bypass accounting commands or tenant isolation.</p>
+<p><strong>Acceptance:</strong> a rule preview sends no messages; delayed execution rechecks current authority; the same trigger executes one intended action per configured frequency; retiring a tax/account mapping preserves historical documents; a bulk stage change cannot overwrite records edited after preview.</p>
+<h2 id="master-45">44. Differentiation experiments and optional expansion backlog</h2>
+<p><strong>LABS-01 — Roof lifecycle digital record.</strong> Connect inspection evidence, geometry, installed products, work history, maintenance, costs, and warranty by roof section. Test whether customers and service staff retrieve useful answers faster. Store confidence and missing history; do not call an incomplete record a physically exact digital twin.</p>
+<p><strong>LABS-02 — Explainable margin protection.</strong> Rank jobs by unresolved cost exposure, missing invoices/time, unpriced scope, stale forecasts, supplier changes, and delayed collections. Show the underlying evidence and suggested owner action. Validate whether intervention improves final margin or data completeness in a controlled pilot.</p>
+<p><strong>LABS-03 — Storm and territory planning.</strong> Combine permitted geographic data, company capacity, prior customers, storm information, and consented outreach eligibility. Treat reported storm conditions as leads for inspection, not proof of damage or covered loss. Respect provider licensing, customer preferences, and geographic uncertainty.</p>
+<p><strong>LABS-04 — Visual sales and product selection.</strong> Evaluate manufacturer-approved visualizers, color/material options, homeowner collaboration, and supplier availability. Show when imagery is illustrative. Selected products must flow into the actual contract/catalog version; a rendered roof must not silently promise unavailable or incompatible material.</p>
+<p><strong>LABS-05 — Waste and sustainability.</strong> Track purchased/installed/returned/scrapped quantities, disposal tickets, recycling evidence, and offcut reuse. Any environmental claim requires a defined method and evidence. Optimize cost and waste only within specification, safety, appearance, and warranty constraints.</p>
+<p><strong>LABS-06 — Expansion boundaries.</strong> Siding/gutters may reuse quantities and job controls with their own assemblies. Solar design, structural calculations, full fabrication/nesting, advanced union payroll, native tax filing, and complex international consolidation require separately reviewed domains. Preserve these as optional subprojects with business justification rather than hidden obligations of the first pilot.</p>
+<p><strong>Acceptance:</strong> each experiment has a hypothesis, baseline, measurable benefit, error cost, data access, phase owner, and stop condition. An attractive prototype is not sufficient reason to promote it into authoritative accounting or a customer promise.</p>
+</section>
+<section id="phases" class="document"><div class="eyebrow">Phase execution prompts</div><h1>ROOF ERP — phase-specific AI execution prompts</h1>
+<p>October 16, 2026 · Companion to <a href="ROOF-ERP-MASTER-BUILD-PROMPT-V2.md">master specification</a></p>
+<p>Use the common contract plus one phase prompt at a time. Resolve product design and implementation approval under the development workflow before coding. These prompts define future work; they do not assert that the phase has been implemented.</p>
+<h2 id="phases-1">Phase crosswalk and scheduling</h2>
+<p>The older product specification used phases 0–4. This expansion uses P0–P11 to make release boundaries smaller. Old discovery maps to P0; old foundational finance maps primarily to P1/P5; old operational expansion maps to P2/P3/P4/P6/P7; old enterprise scope maps to P8/P9; old SaaS/AI scope maps to P10/P11. Requirements take precedence over the numeric resemblance of phase labels.</p>
+<p>Phase order expresses dependencies. After P0/P1, approved design work can overlap where contracts are stable. For example, P5 financial design can proceed during P2/P4; P3 worker reliability can proceed separately from sales UI. Do not treat concurrency as permission to bypass testing or production prerequisites.</p>
+<p>There is no committed calendar estimate because company scope, team, budget, provider access, and architecture are not yet known. Estimate each phase after decomposition. Include discovery, engineering, QA, business review, security/operations, migration rehearsal, training, external waiting time, and contingency. Distinguish engineering effort from elapsed schedule. Do not promise a full mature ERP in weeks based on generated-code volume.</p>
+<h2 id="phases-2">Common execution contract — prepend to each phase</h2>
+<p>You are implementing the selected phase of ROOF ERP. Read the master specification, research assessment, current requirement register, repository instructions, and relevant existing code. Preserve the US-first scope and Sage-informed accounting depth. Treat source reconstructions as evidence with explicit limits.</p>
+<p>First report: current state; phase outcome; impacted requirement IDs; assumptions; blockers; proposed design; data/API contracts; accounting/permission effects; and verification. Ask only for decisions that block dependent work. Prepare the concrete design/plan before requesting implementation approval where the development workflow requires it.</p>
+<p>After approval, deliver a complete supported vertical slice. Use real persistence and authorization wherever the release claims them. Every state-changing command needs valid authority, input validation, concurrency semantics, and an audit path. Financial commands need idempotency, approved policies, exact arithmetic, atomic persistence, and correction behavior.</p>
+<p>For each requirement, record planned design, implemented revision, acceptance IDs, test evidence, business reviewer, rollout state, and remaining limitations. Provide operator instructions and a reconciliation pack. Do not update status to verified without running the relevant checks. Do not deploy, send messages, move funds, or migrate live books without applicable authorization.</p>
+<h2 id="phases-3">P0 — evidence, discovery, policy, and architecture decision</h2>
+<p>Investigate the available ROOF, calculation backend, TRT kit, Sage, QuickBooks, Roof Wizard, Roofr, RoofSnap, and Arrow materials. Inventory evidence by provenance and confidence. Turn each relevant accounting family into atomic requirements and examples. Classify every inspected source family as relevant, duplicate/generated, infrastructure, country-specific, obsolete, or unresolved.</p>
+<p>Confirm actual US entity/state footprint, job mix, current accounting systems, providers, reporting basis, contract policies, roles, volumes, migration scope, and launch constraints. Establish baseline metrics for estimate time, missed costs, days to invoice, collection time, close duration, field capture, and support burden. Preserve unknown values rather than inventing a company profile.</p>
+<p>Compare original core, ERP extension, and operations-first integration with fixed scenarios. Deliver exact candidate editions/modules, access/licensing questions, weighted evidence, nonnegotiable control failures, and a recommended architecture decision. Define the first pilot slice and authority matrix.</p>
+<p><strong>Required outputs:</strong> source inventory, feature dispositions, atomic backlog, decision register, policy register, current-state diagram, architecture decision, metric baselines, pilot charter, provider dependency list, and active-phase design proposal.</p>
+<p><strong>Exit:</strong> sponsor/controller/operations accept the pilot scope and architecture; no unresolved authority ambiguity; all unknowns that could block P1 are assigned. An unconfirmed ledger replacement decision blocks authoritative posting, not operations design.</p>
+<h2 id="phases-4">P1 — shared platform, identity, master records, and audit</h2>
+<p>Implement selected production platform boundaries: identity, scoped roles, tenant/entity/branch model, private files, audit, canonical customer/property/building/roof/job records, and versioned configuration. Preserve the demo as synthetic or clearly separate its storage from the production service.</p>
+<p>Create isolated environments, migrations, backup configuration, secrets handling, health checks, and observability. Define financial command infrastructure without prematurely implementing all subledgers. Use a nonowner runtime database role and prove cross-tenant reference rejection.</p>
+<p><strong>Required outputs:</strong> schema and grants, authenticated API, private file pipeline, role matrix, audit explorer, seed fixtures, environment/runbook, first restore check, and negative-access evidence.</p>
+<p><strong>Exit:</strong> authorized users can create and retrieve canonical records; unauthorized API/object/export accesses fail; revoked sessions lose access; audit identifies actual actors; backup restoration demonstrates coherent records/files. No live accounting claim is made yet.</p>
+<h2 id="phases-5">P2 — CRM through signed contract and frozen budget</h2>
+<p>Implement lead intake, deduplication, ownership, appointments, inspection, catalog/assembly versions, simple estimates, pricing review, proposal generation, signature-provider sandbox, accepted contract, and budget handoff. Keep source data and document snapshots linked.</p>
+<p>Use manual or validated provider measurements initially. Require explicit units and product coverage. Distinguish markup/margin, alternatives, deposits, financing approval, and actual funding. Add communication drafts and opt-out handling; test any enabled sends only within approved recipient/provider scope.</p>
+<p><strong>Required outputs:</strong> complete lead-to-job workflow, version comparison, signature evidence, budget freeze, role tests, pricing fixtures, and salesperson/estimator training flow.</p>
+<p><strong>Exit:</strong> a representative job can be sold with reproducible scope and pricing; later catalog edits cannot rewrite the accepted terms; lost/expired/changed offers behave correctly; pipeline movement creates no accidental journal entry.</p>
+<h2 id="phases-6">P3 — trustworthy takeoff and reliable calculation delivery</h2>
+<p>Inspect the actual TRT repository if supplied and integrate its owned pipeline through a versioned API. Use the speed kit as evidence for queue, checkpoint, telemetry, and measurement work. Independently assess selected backend primitives before reuse; preserve unresolved geometry and rounding limits.</p>
+<p>Implement supported source ingestion, calibration, roof sections, quantities, rule provenance, manual correction, durable operations, cancellation, resumption, and accepted-result versioning. Isolate large or malformed work. Define a workload envelope and known-result reference projects.</p>
+<p><strong>Required outputs:</strong> calculation contracts, geometry fixtures, persistent worker operations, step timings, supported-domain documentation, revision-impact review, failure recovery evidence, and a benchmark report including review effort.</p>
+<p><strong>Exit:</strong> selected projects meet accuracy tolerances and documented turnaround targets; worker death does not lose work; retries do not duplicate accepted results; unsupported cases are routed for review. Under-30-minute delivery is claimed only for workloads actually measured.</p>
+<h2 id="phases-7">P4 — procurement, production, field capture, and operational job control</h2>
+<p>Implement approved job handoff, cost codes, POs/subcontracts, deliveries, baseline stock movements where needed, crew schedule, readiness, field quantities/time/receipts, change requests, quality, punch work, and accepted completion. Connect original budget, commitments, received work, actual costs from the authoritative ledger interface, and cost-to-complete without double counting.</p>
+<p>Provide English/Spanish field workflows and explicit offline queue/conflict states. Support a manual accounting exchange with reviewed reconciliation if the chosen financial implementation is not yet live. Do not label imported shadow totals as authoritative books.</p>
+<p><strong>Required outputs:</strong> one full operational job, forecast/margin bridge, missing-cost exceptions, field sync evidence, PO/receipt/return fixtures, readiness override audit, and production training.</p>
+<p><strong>Exit:</strong> a pilot job progresses from signed scope to accepted work with traceable quantities and costs; shortages/changes are visible; field drafts survive connectivity loss; original budget is preserved; operational completion is distinct from financial close.</p>
+<h2 id="phases-8">P5 — authoritative accounting or controlled ledger integration</h2>
+<p>Implement the architecture selected in P0. For an original core, deliver GL, periods, AP, AR, deposits, approved source events, journals, allocations, reversals, exact money, immutable posting, control-account reconciliation, and trial balance. For an established ledger, deliver field authority, supported commands, stable mappings, correction/retry behavior, and reconciled exchange; do not create a competing hidden ledger.</p>
+<p>Migrate existing numerical fixtures into real server/database verification. Test concurrent allocation, duplicate command, period/post race, changed approval, and cross-entity rejection. Run the first complete close with synthetic data and selected provider sandboxes.</p>
+<p><strong>Required outputs:</strong> posting/policy matrix, data constraints, command API, AP/AR schedules, GL reports, close evidence, correction runbook, and architecture-specific integration reconciliation.</p>
+<p><strong>Exit:</strong> source/subledger/GL reports reconcile; no unexplained controls; concurrency and atomicity proved in the target database; original posting preserved; full export/restore works. Live company books remain gated by migration and parallel-close acceptance.</p>
+<h2 id="phases-9">P6 — treasury, provider settlements, payroll, expenses, and commissions</h2>
+<p>Integrate selected bank, payment, and payroll providers. Implement reviewed payment intents, bank verification, gross/net settlements, fees, returns, refunds, chargebacks, payroll inputs/results, labor/burden allocations, expense deduplication, and versioned commissions.</p>
+<p>Test unknown timeout, duplicated webhook, out-of-order status, provider outage, failed payment, revoked token, and bank change after approval. Preserve one intended economic effect and an owned exception queue. Payroll provider integration does not claim native tax calculation or filing.</p>
+<p><strong>Required outputs:</strong> provider contracts/entitlements, sandbox evidence, treasury roles, settlement reconciliation, bank close, payroll clearing, commission calculations, and recovery instructions.</p>
+<p><strong>Exit:</strong> approved intents can be reconciled through settlement and bank; failure recovery does not resend money; pay-run totals tie to job labor and liabilities; sensitive fields remain restricted. Production funds require the agreed treasury release gate.</p>
+<h2 id="phases-10">P7 — insurance restoration and commercial construction finance</h2>
+<p>Deepen claim/scope/supplement workflows, payer/debtor distinction, mortgage-check barriers, depreciation collection tracking, SOV, stored materials, retainage, progress applications, and approved recognition/WIP policies. Keep insurer scope, customer contract, earned revenue, invoice, and cash separate.</p>
+<p>Use actual approved policy examples and representative jobs. Include partial/denied supplements, forecast revisions, loss contracts, disputed stored material, subcontract retainage release, and revisions across cutoffs. Do not implement recognition by copying a percentage formula without eligibility and review rules.</p>
+<p><strong>Required outputs:</strong> claim-to-contract reconciliation, complete supplement package history, commercial application, WIP workbook/report, policy evidence, and controller review.</p>
+<p><strong>Exit:</strong> residential insurance and commercial scenarios reconcile end to end; releases create no duplicate income/cost; WIP changes are explainable; pending scope never silently inflates posted revenue.</p>
+<h2 id="phases-11">P8 — inventory depth, service, warranty, equipment, and financial schedules</h2>
+<p>Implement selected valuation method, landed costs, cycle counts, replenishment, transfers, offcuts where validated, equipment assignments/rentals, service dispatch, repair orders, maintenance agreements, roof-asset history, and warranty claims. Add approved fixed-asset/prepaid interfaces or schedules where required.</p>
+<p>Keep stock ownership, location, reservation, consumption, and valuation separate. Track callback cost without rewriting the installation job. Internal equipment recovery must reconcile without inflating companywide cost.</p>
+<p><strong>Required outputs:</strong> stock quantity/value tie-outs, movement/return fixtures, service profitability, agreement billing/recognition, warranty asset lineage, equipment readiness and expense allocation, and schedule reconciliation.</p>
+<p><strong>Exit:</strong> inventory subledger reconciles to GL; service/warranty work is operationally complete and financially traceable; late cost and returns behave correctly; maintenance prepayments do not automatically become earned income.</p>
+<h2 id="phases-12">P9 — enterprise structure, consolidation, and planning</h2>
+<p>Implement additional legal entities, branch policies, paired intercompany, group mapping, eliminations, selected FX, acquisition onboarding, budget scenarios, and 13-week cash forecasting. Preserve independent entity books and authorized group access.</p>
+<p>Choose the supported ownership/consolidation complexity explicitly. Do not equate summed branch P&amp;Ls with legal-entity consolidation. Forecasts must disclose uncertain insurance receipts, supplier terms, payroll timing, capex, and weather/production effects.</p>
+<p><strong>Required outputs:</strong> matched intercompany reconciliation, elimination journal evidence, group financial statements, FX fixtures, entity export, forecast backtest/scenario report, and access tests.</p>
+<p><strong>Exit:</strong> group totals trace through eliminations to valid entity books; no cross-entity unauthorized disclosure; ownership/FX limits documented; forecast errors and assumptions visible.</p>
+<h2 id="phases-13">P10 — evaluated AI assistance and optimization</h2>
+<p>Select high-value AI tasks using measured manual effort and available evidence. Prioritize extraction, scope comparison, financial explanations, close exceptions, collection drafts, margin risk, and scheduling suggestions. Use permission-filtered context and deterministic command tools.</p>
+<p>Create labeled evaluation datasets with representative ambiguity, poor documents, multiple tenants, conflicting records, prompt injection, and denied actions. Measure task-specific error cost and reviewer burden. Roll out in suggestion mode, then consider narrowly bounded approved automation after evidence.</p>
+<p><strong>Required outputs:</strong> model/task cards, source-grounded UX, evaluation reports, cost/latency, reviewer outcomes, tool authorization tests, rollout policy, and kill switch.</p>
+<p><strong>Exit:</strong> each released task meets its approved thresholds and reduces measured work without compromising controls; financial arithmetic and action validation remain deterministic; no unsupported “autonomous accountant” claim.</p>
+<h2 id="phases-14">P11 — SaaS commercialization, scale, localization, and ecosystem</h2>
+<p>Implement repeatable tenant onboarding, entitlements, subscription-provider lifecycle, support grants, tenant exports, retention/legal holds, safe upgrades, capacity controls, incident support, and documented service commitments based on measured operation. Validate external developer/API use and commercial connector agreements.</p>
+<p>Treat each added country as a separately validated localization package. Canadian Sage research can inform a Canadian design but cannot substitute for current professional/provider validation. Expand scale based on measured tenant workloads and isolation, not marketing targets.</p>
+<p><strong>Required outputs:</strong> onboarding/offboarding rehearsals, support/security ownership, tenant billing separation, restore and incident drills, capacity report, country package scope, export/exit proof, and release readiness decision.</p>
+<p><strong>Exit:</strong> independent tenants can operate within their entitlements and isolation; support and recovery are staffed and tested; commercial promises match measured capabilities; unsupported jurisdictions remain clearly unavailable.</p>
+<h2 id="phases-15">Standard phase completion report</h2>
+<p>Return: delivered behavior; requirement IDs; exact revision/environment; verification evidence; reconciliation totals; user acceptance; remaining gaps; provider/live-data status; rollout/recovery instructions; and next dependency. Keep “specified,” “implemented,” “verified,” and “released” separate. Never hide a partial phase behind a broad completion label.</p>
+</section>
+<section id="research" class="document"><div class="eyebrow">Research and gap assessment</div><h1>ROOF ERP — research, source assessment, and gap analysis</h1>
+<p>October 16, 2026 · US-first scope confirmed by sponsor</p>
+<h2 id="research-1">What this investigation establishes</h2>
+<p>The workspace contains meaningful roofing and accounting research and two runnable software foundations. The main ROOF application is documented as a synthetic browser-based accounting demonstration. The separate calculation backend implements selected bounded estimating operations. Neither is documented as a complete production ERP.</p>
+<p>This investigation reviewed the project overview, prior master prompt, production specification, architecture, API contracts, operations plan, Sage architecture/SDK/schema summaries, Roof Wizard capability catalog and backend documentation, Roofr behavior contracts, RoofSnap findings, Arrow validation, TRT package instructions, and QuickBooks inventory metadata. It inspected selected structured inventories and current official vendor sources. It did not inspect every recovered function, run every vendor product, verify every competitor feature, audit live company books, or execute the application test suites during this documentation task.</p>
+<p>The resulting specification is comprehensive at the capability-family level. Exhaustive dialog-by-dialog or function-by-function parity remains a separate Phase 0/active-module investigation. Preserve that distinction: 200,000 method definitions do not mean 200,000 accounting features, and a shipped table does not establish a business rule.</p>
+<h2 id="research-2">Sponsor decision incorporated</h2>
+<p>The first rollout targets the US. Sage 50 remains a major complexity benchmark; other accounting products must remain in the comparison. The sponsor specifically asked that Sage not be discounted in favor of QuickBooks familiarity. Accordingly, the specification includes broad GL, journal, inventory, allocation, recurring, period, reconciliation, and reporting depth, while separating country localization.</p>
+<p>The exact current operating ledger, US states, entity structure, payroll provider, accounting policies, source-company files, and migration scope remain unknown. US-first is not a decision to use QuickBooks as the new core. The build/buy/integrate gate remains explicit.</p>
+<h2 id="research-3">Local evidence ledger</h2>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Observed scope</th>
+<th>Useful contribution</th>
+<th>Limit / disposition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../README.md">Existing project overview</a></td>
+<td>Synthetic React/Vite application, deterministic USD engine, stated 22-test prior result</td>
+<td>Executable financial slice, job workspace, precise known fixture</td>
+<td>Prior test claims were read, not rerun here; no production API/identity/shared ledger</td>
+</tr>
+<tr>
+<td><a href="../ROOFING-ERP-MASTER-PROMPT.md">Prior master prompt</a></td>
+<td>Broad roofing/finance brief, version 1</td>
+<td>Preserve product ambition and financial controls</td>
+<td>Expanded by version 2; retain historical file</td>
+</tr>
+<tr>
+<td><a href="../docs/PRODUCT-SPECIFICATION.md">Production specification</a></td>
+<td>Personas, decisions, requirements, metrics</td>
+<td>Existing contract and unresolved assumptions</td>
+<td>Requirements are not implementation evidence</td>
+</tr>
+<tr>
+<td><a href="../docs/ARCHITECTURE.md">Architecture</a></td>
+<td>Demo versus production; custom/ERP evaluation</td>
+<td>ACID boundary, modular monolith, one-ledger authority</td>
+<td>Stack and weighted candidate scores are proposals</td>
+</tr>
+<tr>
+<td><a href="../docs/DOMAIN-MODEL.md">Domain model</a></td>
+<td>Policies, postings, fixtures</td>
+<td>Terminology and reconciliation invariants</td>
+<td>SQL/schema coverage remains partial</td>
+</tr>
+<tr>
+<td><a href="../docs/API-CONTRACTS.md">API contracts</a></td>
+<td>Financial command and integration semantics</td>
+<td>Idempotency, revisions, authority, outbox</td>
+<td>Proposed HTTP endpoints are not established live services</td>
+</tr>
+<tr>
+<td><a href="../docs/OPERATIONS.md">Operations</a></td>
+<td>Security, recovery, migration acceptance</td>
+<td>Restore/cutover gates</td>
+<td>Reliability targets are unproven planning assumptions</td>
+</tr>
+<tr>
+<td><a href="../artifacts/sage-50/README.md">Sage research index</a></td>
+<td>Canadian Sage 50 Quantum 2026 Trial; reconstruction and SDK</td>
+<td>Deep accounting concern discovery</td>
+<td>Not original source, verified rebuild, or US tax/payroll engine</td>
+</tr>
+<tr>
+<td><a href="../artifacts/sage-50/reports/architecture.md">Sage architecture</a></td>
+<td>Ledger/journal classes, project allocations, bank structures, SDK</td>
+<td>Source anchors for GL/AP/AR/payroll/inventory/project review</td>
+<td>Static posting fragments do not prove transaction correctness</td>
+</tr>
+<tr>
+<td><a href="../artifacts/sage-50/structure/tables-CAN-33101.csv">Sage table inventory</a></td>
+<td>392 verifier tables</td>
+<td>Structured completeness checklist</td>
+<td>No live company database examined</td>
+</tr>
+<tr>
+<td><a href="../artifacts/sage-50/structure/fields-CAN-33101.csv">Sage field inventory</a></td>
+<td>5,873 verifier fields</td>
+<td>Field-level discovery and mapping</td>
+<td>Historical schema declaration, not required new schema</td>
+</tr>
+<tr>
+<td><a href="../artifacts/sage-50/inventory/sdk/sdk-api-documentation-members.csv">Sage SDK member catalog</a></td>
+<td>2,340 documented entries per research report</td>
+<td>Public SDK concepts/parameter discovery</td>
+<td>SDK examples and internal reconstruction have different provenance</td>
+</tr>
+<tr>
+<td><a href="../artifacts/quickbooks/inventory/msi-Property.json">QuickBooks MSI properties</a></td>
+<td>ProductName QuickBooks; ProductVersion 34.0.4007.3401</td>
+<td>Exact extracted package metadata</td>
+<td>Does not establish edition, installed license, or complete recovery</td>
+</tr>
+<tr>
+<td><a href="../artifacts/quickbooks/inventory/msi-Feature.json">QuickBooks MSI feature inventory</a></td>
+<td>Installer feature declarations</td>
+<td>Package component follow-up</td>
+<td>Installer components are not a verified functional feature map</td>
+</tr>
+<tr>
+<td><a href="../artifacts/roof-wizard/README.md">Roof Wizard index</a></td>
+<td>Broad recovered corpus and documented collection gaps</td>
+<td>Geometry/estimating source anchors</td>
+<td>Recovered function counts do not prove runtime parity</td>
+</tr>
+<tr>
+<td><a href="../artifacts/roof-wizard/docs/FEATURE-CATALOG.md">Roof Wizard catalog</a></td>
+<td>169 capability groups across 19 modules</td>
+<td>CAD, quantities, metal, reports, setup, solar scope</td>
+<td>Catalog explicitly distinguishes version and runtime uncertainty</td>
+</tr>
+<tr>
+<td><a href="../roof-backend/README.md">Calculation backend</a></td>
+<td>Fifteen documented bounded operations</td>
+<td>Unit, geometry, split, rate, and quote primitives</td>
+<td>No complete roof solver, production persistence, nesting, or authenticated service</td>
+</tr>
+<tr>
+<td><a href="../artifacts/roofr/README.md">Roofr report</a></td>
+<td>Browser observations and delivered client analysis</td>
+<td>Job-centered workflow, catalogs, proposals, automations</td>
+<td>Private server and full financial formulas outside evidence</td>
+</tr>
+<tr>
+<td><a href="../artifacts/roofr/BEHAVIOR-CONTRACTS.md">Roofr contracts</a></td>
+<td>Original adaptation requirements derived from evidence</td>
+<td>Preview/commit, versioning, automation idempotency</td>
+<td>Proposed target behavior, not recovered vendor backend</td>
+</tr>
+<tr>
+<td><a href="../artifacts/roofsnap/README.md">RoofSnap report</a></td>
+<td>Observed UI and client evidence</td>
+<td>Measurement prerequisites, drawing revisions, office catalogs, document settings</td>
+<td>Remote measurement/pricing service internals absent</td>
+</tr>
+<tr>
+<td><a href="../artifacts/arrow/VALIDATION.md">Arrow validation</a></td>
+<td>Reconstructed C#/XAML and observed empty application</td>
+<td>Measurement/PDF/vector/scale investigation</td>
+<td>Loaded-drawing end-to-end outcomes not established</td>
+</tr>
+<tr>
+<td><a href="trt-speed-kit/START-HERE.md">TRT kit instructions</a></td>
+<td>Narrow takeoff engineering package</td>
+<td>Queue persistence, worker isolation, checkpoints, performance objectives</td>
+<td>Current TRT server source is a separate dependency; under-30-minute goal unproven</td>
+</tr>
+</tbody></table>
+<h2 id="research-4">Sage accounting depth translated into original requirements</h2>
+<p>The <a href="../artifacts/sage-50/reports/architecture.md">Sage architecture report</a> identifies invoice, purchase, receipt, payment, general-journal, payroll-journal, inventory-ledger, project-ledger, and allocation models. It also identifies account, journal/tax/project, bank reconciliation, recurring transaction, and queue-related table families. These are useful prompts for design inquiry, not instructions to copy a legacy architecture.</p>
+<table>
+<thead>
+<tr>
+<th>Source concern</th>
+<th>Roofing ERP requirement</th>
+<th>Required verification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>General journal and project allocation</td>
+<td>Controlled journals with job/cost-code allocations</td>
+<td>Balance, allowed dimensions, reversal, period, approval</td>
+</tr>
+<tr>
+<td>Sales and customer receipts</td>
+<td>Contract billing, deposits, multiple payers, cash application</td>
+<td>Invoice/deposit/AR/settlement reconciliation</td>
+</tr>
+<tr>
+<td>Purchases and supplier payments</td>
+<td>Receipts, bill matching, retainage, credits, controlled disbursement</td>
+<td>GRNI/AP/payment clearing and failure recovery</td>
+</tr>
+<tr>
+<td>Inventory ledger</td>
+<td>Location quantities, consumption, valuation, returns</td>
+<td>Quantity/value/GL tie-out and late-cost behavior</td>
+</tr>
+<tr>
+<td>Project budgets and balances</td>
+<td>Frozen original budget, forecast revisions, actuals and commitments</td>
+<td>No double counting; explain margin bridge</td>
+</tr>
+<tr>
+<td>Payroll journal and native payroll boundary</td>
+<td>Provider inputs/results and job labor/burden allocation</td>
+<td>Gross/net/liability/funding reconciliation</td>
+</tr>
+<tr>
+<td>Recurring transaction families</td>
+<td>Scheduled drafts, approved recurrence, exceptions</td>
+<td>Duplicate prevention and schedule/version controls</td>
+</tr>
+<tr>
+<td>Bank reconciliation structures</td>
+<td>Imported evidence, matching, reviewer cutoff, corrections</td>
+<td>Explained zero difference and no duplicate economic event</td>
+</tr>
+<tr>
+<td>Verifier schema and dictionary</td>
+<td>Migration/source completeness checklist</td>
+<td>Every relevant field gets a mapping or disposition</td>
+</tr>
+<tr>
+<td>SDK documentation and examples</td>
+<td>Evaluate supported external interfaces</td>
+<td>Version/edition/access and sandbox round-trip proof</td>
+</tr>
+</tbody></table>
+<p>For each active module, sample relevant source paths at the behavior level and create independent fixtures. Record unresolved decompiler ambiguity. Avoid copying unusual numeric behavior into production merely because a recovered helper used it; define the new product policy and test it explicitly.</p>
+<h2 id="research-5">Current external source review</h2>
+<p>The following primary pages were retrieved during this task. They support scoped vendor-described capability statements, not independent performance or financial correctness claims. Plan entitlement, region, add-ons, APIs, contractual access, price, and implementation effort were not verified.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Supported finding</th>
+<th>Consequence for ROOF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://acculynx.com/features/">AccuLynx feature catalog</a></td>
+<td>Describes CRM, measurement ordering, estimating, photos, production scheduling, supplier ordering, permits/supplements/mortgage checks, portal, job costing, commissions, QuickBooks integration, and multiple locations</td>
+<td>These are baseline evaluation scenarios; add deeper financial controls and continuity into the roofing workspace</td>
+</tr>
+<tr>
+<td><a href="https://quickbooks.intuit.com/desktop/enterprise/industry-solutions/contractor/job-costing/">QuickBooks Desktop Enterprise contractor job costing</a></td>
+<td>Describes estimates, expenses, billing, job reporting, commitments, and WIP reporting</td>
+<td>Include unassigned costs, estimate-to-actual comparison, commitments, and WIP in vendor demonstrations</td>
+</tr>
+<tr>
+<td><a href="https://www.intacct.com/ia/docs/en_US/help_action/Construction/commitments/commitments-basics.htm">Sage Intacct commitments help</a></td>
+<td>Documents supplier/subcontract commitments, conversion to bills, and retainage withholding/release</td>
+<td>Procurement and subcontract controls must preserve obligations, billing, and release separately</td>
+</tr>
+<tr>
+<td><a href="https://www.acumatica.com/cloud-erp-software/construction-management/">Acumatica construction platform</a></td>
+<td>Describes a broad suite spanning construction finance, projects, field activity, payroll, inventory, equipment, service, and planning</td>
+<td>Compare complete operating workflows and implementation modules, rather than a CRM-only checklist</td>
+</tr>
+<tr>
+<td><a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/job-costing/track-job-costs-quickbooks-desktop/L2X01vi47_US_en_US">Intuit job-cost setup guidance</a></td>
+<td>Search-returned excerpt connects detailed items and job assignment to costing reports</td>
+<td>Validate mappings and unassigned cost controls; excerpt-level evidence only in this pass</td>
+</tr>
+</tbody></table>
+<p>The Sage web search mixed US Sage 50 and Canadian Sage Accounting results. Those are different products/regions. This investigation does not use that mixed result to validate Canadian Quantum functionality. The local Canadian evidence remains explicitly scoped. Likewise, QuickBooks Desktop Enterprise, QuickBooks Online Advanced, Intuit Enterprise Suite, Sage 50, and Sage Intacct are separate candidates.</p>
+<p>The <a href="../COMPETITIVE-RESEARCH.md">prior comparison</a> and <a href="../docs/COMPETITOR-MATRIX.md">exact-edition matrix</a> preserve additional research on NetSuite, Xero, FOUNDATION, Vista, ERPNext, Odoo, and adjacent systems. Those sources were not all revalidated in this task. Require current edition/module documentation before selection or implementation of a connector.</p>
+<h2 id="research-6">Competitive evaluation without invented scores</h2>
+<p>Use the same synthetic scenario set for each shortlisted vendor/foundation. Record demonstrated native, demonstrated add-on, configurable, custom work, unsupported, or unverified. A public feature list is vendor-described evidence; a live demo is observed behavior; neither automatically establishes our exact configuration&#39;s production readiness.</p>
+<p>Weight financial integrity/close 20; roofing/restoration 20; construction costing/WIP/billing 15; multi-entity 10; purchasing/inventory 10; workforce/payroll 5; reporting/integration 10; usability/migration 5; total ownership/support 5. Total 100. Set scores only after comparable evidence. Include disqualifying controls independently of the weighted score.</p>
+<p>Compare at least: residential deposit/completion; partial PO/return; insurance split payer/supplement; commercial SOV/retainage; payroll allocation; bank settlement with fees; closed-period correction; duplicate provider retry; migration/open-item tie-out; and restore/export. Request the source-to-journal audit trail, permission rejection, correction path, and exit format in each evaluation.</p>
+<p>The proposed differentiator is connected roofing evidence and explainable financial control. That is a product hypothesis. AccuLynx already describes broad roofing features; Acumatica already describes broad construction ERP coverage. ROOF must demonstrate its practical advantage rather than declare these capabilities unique.</p>
+<h2 id="research-7">Most consequential gaps</h2>
+<ol>
+<li>Production identity, authorization, database transactions, private attachments, and multi-user concurrency are not established by the browser demo.</li>
+<li>The takeoff primitives do not implement the complete geometric/quantity/optimization pipeline; current TRT source availability remains unresolved.</li>
+<li>Sage/QuickBooks research does not supply a verified original financial core or US statutory package.</li>
+<li>Existing reports describe unsupported provider payments, payroll, banking, supplier, signature, and financing connections; each needs access and reconciliation.</li>
+<li>Company operating facts, policies, volumes, source data, migration cutoffs, and staffing are unknown.</li>
+<li>Full feature-by-feature parity and module-level source review remain substantial follow-up work; the requirement register is a structured baseline rather than proof of exhaustive recovery.</li>
+<li>Reliability, security, performance, AI accuracy, migration, and close claims require independent evidence in the target deployment.</li>
+</ol>
+<h2 id="research-8">Source-use and engineering policy</h2>
+<p>Preserve hashes, version, path, symbol/line references, and reconstruction labels. Keep vendor-distributed SDK examples separate from decompiled internals and original project code. The presence of recovered material in a workspace does not establish redistribution rights or an open-source license. Prefer independently specified behavior and original implementation; validate rights before importing or distributing third-party material.</p>
+<p>Maintain a source-disposition ledger during each active phase. Do not load raw atlases into production, expose debug tooling publicly, or include the entire artifacts tree in deployment. Keep research in a protected evidence context and publish only intended product artifacts.</p>
+<h2 id="research-9">Research completion boundary</h2>
+<p>This pass is complete as a grounded master-planning investigation: it reconciles the available project foundations, current representative vendor evidence, source limits, requirements, and rollout strategy. It does not complete the future exhaustive parity study, product implementation, professional policy review, provider procurement, or production validation. Those are explicit deliverables of the phased plan.</p>
+</section></main></body></html>

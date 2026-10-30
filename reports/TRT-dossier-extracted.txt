@@ -1,0 +1,1535 @@
+TARRANT ROOFING · INTERNAL
+TRT Dashboard
+What Happened and How to Fix It — Complete Dossier
+Item
+Detail
+Subject
+TRT Dashboard (Tracer, Batcher, takeoff engine, operations dashboard, DOT, Site Intelligence, Client Management)
+Evidence base
+Verified full backup of the live server taken 12 October 2026 at 18:29, restored and examined read-only 13–14 October 2026
+Prepared
+16 October 2026
+Prepared for
+Tarrant Roofing owners and the TRT Dashboard maintainers (Sean Harris)
+Edition
+Full edition. Supersedes the 14 October 17-page summary dossier
+Classification
+Internal. Contains file paths, configuration names and security findings. Do not post publicly
+
+How to read this document. Part I (sections 1–3) is for owners and managers: what happened, why it matters, and what to do first. Part II (sections 4–13) is the evidence, area by area. Part III (sections 14–19) is the full fix programme with step-by-step playbooks, target settings and success measures. Part IV holds open questions, limits and reference material.
+Contents
+Part I — Overview
+1. Executive summary
+2. The system in brief
+3. Timeline of events, May–October 2026
+Part II — Evidence
+4. How the investigation was done
+5. Takeoff run performance
+6. Failure modes in depth (F1–F9)
+7. Why runs are slow: throughput analysis
+8. Data integrity
+9. Security and access
+10. Reliability and code health
+11. Front end
+12. Change management and deployment
+13. Side systems on the same server
+Part III — Fixes
+14. What is already done well
+15. Fix programme overview
+16. Phase-by-phase fix plan
+17. Step-by-step playbooks for the top fixes
+18. Target configuration values
+19. Success measures and risk register
+Part IV — Reference
+20. Open questions
+21. Limits of this investigation
+22. Appendices: glossary, ports and services, evidence files, example runs
+Part I — 1. Executive summary
+Between June and October 2026 the TRT Dashboard went from a tool that produced clean roof takeoffs most of the time to one where almost no production run finished clean. The share of production runs that finished usable fell from 81% in June to 66% in July, 53% in August and 25% in September. Only 2 production runs were started in October and neither finished. Over the same period, the way the system was changed and operated drifted far from safe practice: seven weeks of code changes were never recorded, the AI agents ran with full access to the server, DEV and PROD shared one live database, and every safety timeout was switched off.
+None of this is one single bug. It is the combined result of a fast-moving build process, mostly carried out by AI coding agents, that kept adding features and gates while the foundations (version control, separation of test and live, sandboxing, error reporting, and a clear operating model) were never put in place. Each individual change was reasonable in the moment; together they produced a system that is unreliable, hard to fix safely, and exposed.
+1.1 The ten most important findings
+The AI takeoff agents run with no sandbox (Critical). Up to 20 agents at once read untrusted customer and builder PDFs while able to read every credential on the server (OpenAI, Microsoft 365 mailbox tokens, JobNimbus, Twilio, encryption keys), write to the live code and the NAS, and call the dashboard's admin API without a password.
+Internal files can be downloaded without signing in (High). Supplier price lists (GAF, Carlisle, Versico, Johns Manville, TRI-BUILT), the full master-prompt kit, the internal pricing catalogue and its backups, old app copies and AI-agent transcript fragments are all served from public URLs.
+Anything on the server itself is treated as an administrator (High). A request from 127.0.0.1 without a Cloudflare header skips login entirely and gets super-admin rights.
+DEV and PROD share one live 620 MB database, one user list and one session store (High). 168 test runs were launched on DEV against the live database despite a warning in the launcher not to. A DEV login works on PROD.
+Takeoff reliability collapsed after June. Of 339 readable production runs, 195 completed (157 with issues), 56 errored, 29 were blocked and 59 were cancelled. Another 103 run records cannot be read at all.
+Restarts kill running jobs. Takeoff workers live inside the web server, so every deploy and every settings change kills whatever is running: at least 41 runs were lost this way.
+There are no brakes. All timeouts were set to zero on 9 August. Runs have lasted 184 and 520 hours, holding one of the 20 slots the whole time. 20 maximum-effort sessions share one personal ChatGPT account, which ran out of quota repeatedly.
+Changes are not recorded. The last git commit was 26 August. PROD carries 244 and DEV 291 uncommitted changes (about +22,000 / −4,000 lines). There is no remote copy of the repository. Deploys are folder copies plus hand edits to launch scripts.
+Project data has holes. 28 of 223 projects point at source PDFs that no longer exist, 90 run pointers lead to missing folders, 6 manifests are empty, 84 database rows are orphaned, and the live database has been repaired by hand at least six times.
+Errors are hidden. 164 places in the back end and about 250 in the front end silently swallow failures, so problems surface late, as wrong or missing output rather than a clear error.
+1.2 Scorecard
+Area
+Rating
+One-line verdict
+Security and access
+Critical
+Unsandboxed agents plus an unauthenticated admin path plus public internal files
+Takeoff reliability
+Poor
+Usable rate 25% in September; clean rate 1–5% since July
+Operations and run control
+Poor
+No timeouts, restarts kill runs, one quota for everything
+Data integrity
+Fair to poor
+Database itself is consistent, but references, manifests and repairs are not
+Change management
+Poor
+Seven weeks uncommitted, no remote, deploys by folder copy
+Code health
+Fair to poor
+28,000-line files, three copies of the engine, hundreds of swallowed errors
+Front end
+Fair
+Works and calls only real endpoints, but monolithic, chatty, and leaks files
+Backups
+Good, with gaps
+Backup restored and verified cleanly; a few required files and the Codex sign-in are missing
+Secrets handling
+Good
+API keys delivered by systemd, files owner-only, no secrets in git
+
+1.3 What to do first
+The fixes are ordered so that each step makes the next one safer. In the first week:
+Record everything in git and push it to a private remote. No behaviour change; makes every later fix reviewable and reversible.
+Stop serving internal files. Narrow the public allow-list and move price lists, prompt kits, backups and transcripts out of the web folder.
+Remove the local-admin bypass, after giving any local scripts that rely on it a token.
+Split DEV off the live database and switch the live database to WAL mode with a busy timeout.
+Lower concurrency from 20 to 4–6 and add a no-progress watchdog, so stuck runs are freed and the ChatGPT quota stops running out.
+Within the following two to four weeks: sandbox the agents, check plans before accepting a run, write manifests atomically, pause-and-resume on quota limits, and move launch settings into one versioned file. The larger items — running takeoff workers as their own service, one shared takeoff engine package, and splitting the very large files — follow over the next one to three months. The full programme is in sections 15–17.
+Status of the working copy. The restored copy used for this investigation was deleted from the investigation PC on 15–16 October 2026 to free about 440 GB (the downloaded backup parts and the WSL system trt). The reports and scripts in C:\WSL\analysis and C:\WSL\RESUME.md were kept. The backup itself is still available as the private GitHub release full-backup-2026-10-12, so the working copy can be rebuilt on another machine when the fixes are developed.
+2. The system in brief
+The TRT Dashboard is Tarrant Roofing's in-house estimating and operations platform. It runs on a single ARM64 (aarch64) Linux server with an NVIDIA kernel, under the service account tarrantagent, with a Synology NAS mounted over CIFS at /mnt/synology. Everything below runs on that one host.
+Component
+What it does
+Tracer (/app)
+The main web app. Users open plan PDFs, trace roof geometry in 2D and 3D, review AI takeoffs and save quantities. A single 1.84 MB HTML file.
+Operations dashboard (/dashboard)
+Lists projects and Batcher runs, shows live progress, reports and deliverables. A single 1.04 MB HTML file, refreshing every 5 seconds.
+Batcher
+The run manager. Accepts takeoff jobs, queues them (up to 500), runs up to 20 at once in a thread pool inside the web server, and writes run manifests to the NAS.
+Standalone takeoff engine
+The AI pipeline that reads a plan set and produces measured quantities through numbered prompt stages (P00 source gate through P99 audit), using the Codex CLI and, for some stages, Claude. Exists in three copies with different hashes.
+Watchman
+An AI reviewer that checks producer output. Already runs inside a read-only Docker sandbox.
+Geometry QA and release gates
+Deterministic checks (perimeter, wall fields, quantity identity, eave/ridge reconciliation, pitch) that block release of output that fails them.
+DOT
+A voice/assistant feature with its own tables (28 dot_* tables) inside the main database.
+Site Intelligence
+A newer module with its own PostgreSQL + PostGIS database, MinIO object store, ClamAV scanner and a gocryptfs-encrypted volume.
+Client Management
+Mailbox ingestion and outreach (Microsoft 365 Graph), prospecting and inbox timers; uses clients.db.
+Reroof notifications
+Twilio SMS and Telegram messages to crews.
+Takeoff app (:8791)
+A separate takeoff service with its own tunnel and Basic-auth credential.
+
+2.1 Environments
+Instance
+Port
+Notes
+PROD
+8771
+~/apps/trt, launched by start_trt_prod_v1.sh under systemd unit trt-prod-v1. Listens on all interfaces over plain HTTP.
+DEV
+8770
+~/trt_dev_8770/apps/trt, launched by start_trt_dev_8770.sh. Same database, same users and sessions as PROD. Exposed through a Cloudflare quick tunnel when enabled.
+Takeoff app
+8791
+~/trt_takeoff_app, binds 127.0.0.1 (correct), exposed via trt-takeoff-tunnel.
+Site Intelligence
+59000/59001
+MinIO and related services; Postgres runs from hand-installed binaries.
+
+2.2 Data stores
+~/trt_data/trt.db — SQLite, 620 MB, 573 MB of which is JSON drawing state in the projects table (one record is 44 MB). Rollback-journal mode. Shared by PROD, DEV and DOT.
+~/trt_data/clients.db — Client Management jobs and mailboxes (15 MB).
+/mnt/synology/Residential/Runs and project folders — run manifests and outputs on the NAS (191 GB in the backup).
+~/TRT_Folder/trt_users.json and .trt_sessions.json — user accounts and live sessions, shared by PROD and DEV.
+Site Intelligence: Postgres + MinIO inside an encrypted volume whose key sits beside it.
+3. Timeline of events, May–October 2026
+Assembled from run manifests, launcher comments, handoff notes, AGENTS.md, database backup file names and git history. Dates are 2026.
+Date
+Event
+7 May
+Database path pointed at /tmp; the database was wiped at reboot (handoff note). Start of the habit of copying the database by hand before every change.
+13 May
+A code revert deleted 5 projects. A known-failing test (test_pdf_export_round_trip) begins and is never fixed.
+25–27 May
+Seven hand repairs of the live database in three days (Carter and LMC projects: 2D damage check, 05C y-fix, browser-drag restore, 3D reproject fix).
+June
+Best month on record: 37 production runs, 30 clean (81%). Notes on 16–17 June record that uvicorn --reload kills runs.
+19 June
+Two more database backups before an index change and a project move.
+24 June
+Old runs archived to Runs_archive_dead_20260624. A run is marked “supervisor: run hung” — timeouts were still on.
+30 June
+Old trt-live service retired (unit file left behind).
+July
+Stricter fail-closed release gates added. Volume triples to 112 runs; clean rate drops to 5%, usable to 66%. 25 runs killed by restarts.
+10 July
+DOT reports insufficient_quota.
+20–22 July
+Intensive deploy period: 15+ deploy backups in three days, including hotfixes made directly on live :8771.
+22–23 July
+A wave of 19 re-runs is started; a monitor is set up to watch them. 18 of them later vanish. The monitor keeps logging “unavailable=19” every 15 minutes from 23 July to the backup date (7,824 times).
+24 July
+Restart-from-checkpoint recovery plan written after runs were killed. A readiness-cache storm makes /api/batcher/runs take about 400 seconds.
+27 July
+Worst day for the AI usage limit: 8 runs fail. The Watchman is found consuming 27.8 million tokens per review in a 5-hour loop.
+22–31 July
+Six run manifests are written as empty (zero-byte) files; 8 run folders end up with no manifest.
+31 July
+Commercial output misfiled under the Residential folder because a deliverables path was unset.
+5–13 August
+No priced commercial workbook produced: the pricing profile silently fell back to measurement-only.
+9 August
+All timeouts removed (TRT_BATCHER_CODEX_TIMEOUT_S=0, TAKEOFF_STAGE_TIMEOUT=0, TRT_DETACHED_CLI_WATCHMAN_TIMEOUT_S=0).
+10 August
+Promotion day. 14 engine pin hash mismatches cluster around it; 39 runs over the period fail closed in the engine.
+12 August
+Runs start being stored inside project folders with _run_locations pointers. 88 of the August pointers later lead to missing folders.
+16 August
+Launcher references a variable before defining it under set -u; systemd crash loop.
+19 August
+ChatGPT account hits its usage limit overnight; all three overnight runs die at stage 00. Billing moved to a personal account (~/.codex-personal).
+22–26 August
+Git repository created: 26 commits in four days. 26 August is the last commit.
+26 August
+Three runs start that later error after about 184 hours each.
+28 August
+A restart kills 3 Residential runs. A CIFS run directory becomes “kernel-wedged”. Last deploy backup.
+2–3 September
+Hand repair of project 1652BR (page-rotation frame fix); more pre-repair snapshots.
+3–4 September
+More usage-limit failures.
+2–11 September
+Ten engine repins (6 purlin, 4 keystone), none committed.
+8 September
+Last run-safety backup (18 in total, 1.6 GB).
+10 September
+Multi-step “GFO merge” repair on the live database (two backups of 230 MB and 262 MB).
+18 September
+Recursive NAS lookups block the Tracer.
+September
+Only 32 production runs; 25% usable. 127 Tracer projects created the same month — work appears to shift away from the Batcher.
+29 September
+DOT reports credit_balance_exhausted.
+12 October
+Engine repinned again without a commit. Latest production run fails on a Codex sign-in refresh. Full backup taken at 18:29.
+13–14 October
+Backup downloaded (91 parts, 167 GB), verified, unpacked (249 GB) and restored as a working copy on a Windows PC under WSL2. Read-only investigation; summary dossier issued 14 October.
+15–16 October
+Working copy deleted from the investigation PC to free about 440 GB. Reports kept in C:\WSL\analysis.
+
+Pattern. Reliability problems cluster around deploys (20–22 July, 10 August, 28 August) and quota events (27 July, 19 August, early September). Both are process problems more than code problems: deploys restart the server and kill runs, and one personal AI account carries the entire workload.
+Part II — 4. How the investigation was done
+Everything in this dossier comes from the full backup of the live server taken on 12 October 2026 at 18:29. The live server was not touched. The backup was restored as a working copy — not a replacement — so that the system could be examined, and later fixed, without any risk to customers, crews or shared accounts.
+4.1 Restore steps
+Downloaded the private GitHub release full-backup-2026-10-12 (repository tarrantbot-ops/TarrantAgent): 91 parts, 167 GB, each verified against its published SHA-256. Four parallel download workers, resumable range requests, and a watchdog that kept the PC awake. 13–14 October.
+Unpacked the zstd/tar stream (249 GB) into a WSL2 Debian 13 system named trt, with systemd enabled and the tarrantagent user recreated at uid/gid 1000 to match the archive.
+Verified with the backup's own checker (verify_saved_files.py): 395,944 files and 2,452 symbolic links matched the checksums recorded on 12 October. Result: PASS.
+Placed every file at its original server path (/home/tarrantagent/…, /mnt/synology/…) with zero conflicts.
+Replaced the ARM64 binaries with x86_64 equivalents: PostgreSQL 16.15 + PostGIS 3, ClamAV 1.4.3, gocryptfs 2.6.1 and MinIO (both built from source, because MinIO's download site now returns HTTP 410), crun, eSpeak NG. Originals kept as *.aarch64.
+Rebuilt Python 3.13 with the server's 119 pinned packages from the saved inventory, plus Tesseract 5.5.
+Started only the DEV dashboard (port 8770). Its sign-in page loaded at http://localhost:8770.
+4.2 Safety measures on the working copy
+Because the original server was still live, everything that could act on the outside world was switched off before first start, using reversible drop-in files kept separate from real fixes.
+Item
+Setting
+Reason
+Run supervisor (auto-resume of takeoffs)
+Off
+Starts automatically (TRT_SUPERVISOR_ENABLED defaults to 1) and would launch paid AI runs
+Project archiver, housekeeping, JobNimbus writes
+Off
+Would move or delete files, or write to the shared JobNimbus account
+Twilio SMS, Telegram webhook, tunnel URL files
+Held aside
+A stray click could text real crews or repoint the live Telegram bot
+Cloudflare tunnels, prospecting and inbox timers
+Not enabled
+Would expose the copy publicly and email builders
+Restored auto-start links
+Moved aside
+Would have started all of the above on first reboot
+Site Intelligence services
+Masked
+Deferred to its own restore step; dashboard runs without it
+
+4.3 Analysis streams
+Stream
+Coverage
+Failures and run history
+442 production run IDs (239 run folders plus 207 location pointers), 195 DEV run IDs, trt.db, clients.db, backups, monitors, launchers, 47 handoff documents and git state. Report: failures-and-history.md.
+Configuration, deployment and back-end code
+Both launchers, systemd units and drop-ins, ~/.config/trt (names and permissions only, no secrets printed), PROD, DEV and takeoff-app trees. 18 findings with file:line evidence. Report: config-code-ops.md.
+Front end
+Both frontend/ trees, analysed with REA (Reverse Engineer Anything) plus targeted code search and read-only HTTP requests to the DEV server. Report: frontend-rea.md.
+
+4.4 What the restore itself exposed
+An earlier local copy at C:\OFFLINE was incomplete: 44,422 of about 396,000 files, 15,177 of them empty. It could not have been restored from. Anyone relying on it as a fallback would have been disappointed.
+The backup starts outreach on whatever machine it is restored to. Its auto-start links enable the public tunnel and the prospecting and inbox timers. A careless restore would email builders and expose the copy to the internet.
+Takeoffs cannot run from the backup alone. The Codex CLI and its ChatGPT sign-in (~/.local/bin/codex, ~/.codex-personal) were deliberately excluded, and there is no documented way to recreate them.
+Enabled services need files that are not in the backup: ~/trt_takeoff_auth.json, ~/start_trt_takeoff_tunnel_8791.sh and ~/start_trt_tunnel_8770.sh. After a disaster restore the takeoff app would not start and the tunnels would crash-loop.
+Site Intelligence data exists only as an encrypted export (2 databases, 10 objects, 14 project files). Bringing it back needs a manual rebuild of its encrypted volume, database and object store. The restore drill recorded in the backup did pass.
+MinIO can no longer be downloaded in the version the server uses; it had to be compiled from source. Other hand-installed binaries carry the same risk.
+Seven weeks of live code changes were never committed (section 12).
+5. Takeoff run performance
+A run is one Batcher job: one or more projects pushed through the takeoff engine. Each run writes a manifest (run_manifest.json) with its status. In this section, usable means the run completed, including runs marked complete_with_issues; clean means it completed with no issues recorded.
+
+Figure 1. Usable and clean production runs by month. Clean values for July–September are 5%, 1% and 3%.
+5.1 Production outcomes by month
+Month
+Readable
+Clean
+With issues
+Error
+Blocked
+Cancelled
+Usable %
+Clean %
+Unreadable
+June
+37
+30
+0
+1
+0
+6
+81
+81
+0
+July
+112
+6
+68
+9
+4
+25
+66
+5
+14 (8 no manifest, 6 empty)
+August
+156
+1
+82
+34
+22
+17
+53
+1
+88 (folders missing)
+September
+32
+1
+7
+11
+2
+11
+25
+3
+1
+October
+2
+0
+0
+1
+1
+0
+0
+0
+0
+Total
+339
+38
+157
+56
+29
+59
+58
+11
+103
+
+
+Figure 2. Outcome mix per month. “Unreadable” = pointer to a missing folder, folder with no manifest, or empty manifest.
+Reading the drop fairly. Part of the fall after June is deliberate: in July stricter, fail-closed release gates were added, so June's “clean” was an easier bar. But the gates explain the clean rate, not the usable rate. The usable rate fell because of restarts, deploy drift, quota exhaustion, bad source plans and runaway runs — the failure modes in section 6.
+5.2 By roofing type
+Commercial (81 runs): 54% usable in July and 69% in August, but 0% clean in both months. All 81 commercial manifests sit under the Residential folder because PROD sets TRT_BATCHER_ROOT=/mnt/synology/Residential.
+Residential (258 runs): 75% usable in July, 49% in August, 26% in September.
+5.3 DEV outcomes
+Month
+Runs
+Clean
+With issues
+Error
+Blocked
+Cancelled
+Usable %
+June
+26
+19
+0
+7
+0
+0
+73
+July
+102
+18
+9
+50
+18
+7
+26
+August
+46
+0
+14
+15
+1
+16
+30
+September
+20
+0
+10
+6
+2
+2
+50
+
+In DEV, 53 errors were “codex agent produced no workbook for any plan”, from the retired codex_agent profile in June and July. DEV also shows a heavy relaunch loop: 76 runs were relaunched from earlier runs.
+5.4 Durations
+Measure
+Value (production)
+Median duration, all runs
+1.42 hours
+90th percentile
+17.8 hours
+Longest
+520 hours (21.7 days) — TRT_BATCH_20260723_174534_f33bf6cb, which eventually completed
+Median for errored runs
+0.93 hours
+Median for cancelled runs
+0.42 hours (25 minutes)
+Median for blocked runs
+0.08 hours (5 minutes)
+Runs that errored after about 184 hours
+3, all started 26 August at 17:28–17:30
+
+5.5 Where runs stop
+
+Figure 3. The step at which blocked or errored projects ended.
+The single largest stopping point is “Create fresh isolated workspace” (57 projects: 46 blocked, 11 errored). This is the step where the engine first tries to stage the project and its source; most of these are input-readiness problems that could have been caught before the run was accepted.
+5.6 Most common end-of-run messages
+
+Figure 4. Normalised end-of-run messages across production runs.
+Count
+Message
+Example run
+56
+Run cancelled by user; active Codex CLI sessions were stopped
+TRT_BATCH_20260723_121253_a4f3ab17
+39
+Standalone takeoff failed closed: N engine failure(s)
+TRT_BATCH_20260810_232943_59e1c9e2
+35
+Batcher worker was interrupted by a server restart
+TRT_BATCH_20260826_145538_a2a86844
+11
+Perimeter dichotomy violated (geometry QA)
+TRT_BATCH_20260804_150354_ee3b665a
+11
+Engine source manifest/receipt hash mismatch
+TRT_BATCH_20260810_152750_fc4ebe25
+10
+Inventoried all pages but found no deterministic roof-plan page
+TRT_BATCH_20260815_082200_c201fac4
+6
+Codex CLI primary turn exited with rc=1
+TRT_BATCH_20260810_101448_9271790e
+6
+Codex agent produced no workbook (legacy profile)
+TRT_BATCH_20260714_094801_f78bb058
+~6
+P00 SOURCE_GATE_INVALID / NEEDS_SOURCE_DOCUMENTS
+TRT_BATCH_20260728_151111_fa604c55
+3
+Hybrid compiler did not complete (2 quota, 1 sign-in)
+TRT_BATCH_20261012_131716_de617549
+3
+Supervisor: run hung (before timeouts were removed)
+TRT_BATCH_20260624_184056_ea79988f
+
+5.7 Other signals
+Start times: 194 of 339 runs started between 18:00 and 23:00 UTC (about 1–6 pm Central). Overnight batches exist and are the ones most exposed to quota exhaustion.
+Cancellations and relaunches:cancel_requested is set on 64 runs and relaunched_from on 23 production and 76 DEV runs.
+Cost: no token or dollar cost is recorded anywhere in the manifests. The only token figure is a launcher note of 27.8 million tokens per Watchman review on 27 July. pricing_total_usd (about $3.9 million across 62 runs) is the value of the estimates produced, not the cost of producing them.
+6. Failure modes in depth
+Each failure mode below lists what happens, the evidence, the root cause, the business impact and the fix. Fix IDs (such as X-07) refer to the fix programme in section 16.
+F1. Restarts and deploys kill running jobs
+Severity: High — the largest single operational loss
+What happens: Any restart of the PROD web server — for a code deploy or for a settings change — kills every takeoff in progress. Runs must then be resumed by hand or relaunched from scratch.
+Evidence: 35 PROD and 6 DEV runs end with “worker was interrupted by a server restart”; 7 more with “cancelled while the Batcher worker was interrupted”. 25 of the 35 PROD cases were in July. A recovery plan (RESTART_FROM_LAST_CHECKPOINT_20260724_1358_CDT.md) documents the BROOKS and Crowder runs being stopped. AGENTS.md on 28 August: “Restart killed 3 Residential runs”. Handoffs on 16–17 June note that uvicorn --reload kills runs. Four manifests carry .bak_cancelrepair_20260724.
+Root cause: Takeoff workers are threads in a ThreadPoolExecutor inside the web server process. systemd's KillMode=control-group sends SIGTERM to the Codex child processes. Behaviour changes are made as launcher environment edits that only take effect after a restart (“Needs a restart — the pool is sized at first use”). Recovery is a manual POST …/resume-checkpoint call.
+Impact: Lost AI spend, lost estimator time, and an incentive to avoid deploying fixes — which in turn delays fixes.
+Fix: Short term: drain before restart and auto-resume from checkpoint on startup (X-14). Long term: run workers as their own service with a durable queue (X-28).
+F2. Deploy and configuration drift break the engine
+Severity: High, bursty after deploys
+What happens: The bridge between the Batcher and the takeoff engine checks hard-coded SHA hashes of the engine files. When files are copied or repinned without updating every hash, or when a launcher setting names a profile or effort level the engine does not support, runs fail — often with a message that hides the real cause.
+Evidence: 39 runs, 64 engine failures. 14 “engine source manifest hash mismatch” errors cluster on 10 August (promotion day). 24 “standalone worker did not create a job” errors — a generic wrapper emitted whenever the subprocess leaves no result, hiding the actual exception. Effort max and None rejected by the Claude engine (fixed in commit 548a36a). 2 resume checkpoints with “prompt chain does not match the controller”. 2 PricingCatalogError. The TAKEOFF_PRICE profile fails closed silently to measurement-only, so no priced commercial workbook was produced from 5 to 13 August. 33 engine pin backups in PROD, including 10 repins between 2 and 11 September.
+Root cause: Hand-edited SHA pins, three diverging copies of the engine, settings in unversioned launchers, and no preflight that checks pins, profile names and engine capabilities before accepting runs.
+Fix: Commit everything (X-01); preflight on startup and before admission (X-11); record the real worker exception (X-12); one versioned config file stamped into every run (X-20); one installable engine package (X-30).
+F3. Release gates block AI output that is nearly right
+Severity: High volume, moderate severity
+What happens: Deterministic geometry and schema gates (correctly) refuse output that does not reconcile, but the AI producer gets only one chance to correct itself, so many runs end “complete with issues” or blocked.
+Evidence: 157 complete_with_issues runs. Blocked reasons include perimeter dichotomy (11 runs), wall-field continuity, quantity IDs changing between stages P04A and P04, eave/ridge ledger not reconciling, invalid pitch and dropped VERIFY IDs. failure_log.jsonl shows geometry QA re-execution errors such as VERIFY_LF_DOUBLE (“roof LF ~3.23× vector total”).
+Root cause: LLM output does not reliably meet deterministic contracts; TRT_DETACHED_STAGE_MAX_CORRECTIONS=1; the hand-off schema between producer and importer keeps drifting (scope_page_frames vocabulary, commercial v4 dialect).
+Fix: Allow 2–3 targeted correction rounds that feed the exact gate failure back to the producer (X-15); one versioned JSON Schema for the producer→Tracer hand-off with contract tests built from failed runs (X-29).
+F4. Bad or missing source plans are accepted
+Severity: Moderate; drives most cancellations
+What happens: A run is accepted and queued before anyone checks that the project's plan PDF exists and contains a roof-plan page. The problem is discovered minutes in; users cancel and relaunch.
+Evidence: 10 runs: no deterministic roof-plan page. About 6: P00 SOURCE_GATE_INVALID. 9: no source roof-plan PDF resolved. 46 projects blocked at “Create fresh isolated workspace”. 56 user cancellations with a median of 25 minutes into the run; 23 PROD and 76 DEV relaunches.
+Root cause: Validation happens inside the run instead of at submission.
+Fix: Check source PDF, roof-plan page, project existence, engine pin, settings and Codex sign-in before admitting a run, and show the reason in the UI (X-10).
+F5. AI usage limits and sign-in
+Severity: Moderate frequency, catastrophic for overnight batches
+What happens: All takeoff sessions share one personal ChatGPT account. When its usage limit is reached, every running and queued run fails. When its sign-in token cannot refresh, runs fail at the first AI step.
+Evidence: 16 PROD and 17 DEV runs mention the usage limit (PROD on 27 July, 6 August, 27–28 August, 3–4 September). On 19 August all overnight runs died at stage 00. On 12 October the latest PROD run failed on codex_login::auth::manager: Failed to refresh. DOT also hit insufficient_quota (10 July) and credit_balance_exhausted (29 September).
+Root cause: One OAuth account; up to 20 concurrent sessions at maximum reasoning effort; no quota check before admission; no throttling; usage-limit errors treated as fatal instead of “pause and resume”.
+Fix: Pause runs on quota errors and resume automatically (X-16); cap concurrency at 4–6 (X-05); a business/API account or a second account for overnight work (X-16); include sign-in health in the preflight (X-11).
+F6. No timeouts: runaway and hung runs
+Severity: Moderate; makes every other failure worse
+What happens: After earlier timeouts killed slow-but-healthy runs, policy swung to “no timeouts at all”. A stuck AI turn now holds one of the 20 slots until the next restart.
+Evidence: Before 9 August: “supervisor: run hung” (1 PROD, 4 DEV) and the 5-hour Watchman loop at 27.8 M tokens per review. After 9 August: runs of 184 and 520 hours. heartbeat_at exists in 169 manifests, but nothing acts on it. The supervisor marks runs as errored after 90 minutes without a heartbeat but never kills the process — Python thread-pool threads cannot be cancelled.
+Fix: Progress-based stall detection plus a generous hard ceiling, and kill the whole process group of a stalled run (X-09).
+F7. Slow and fragile NAS writes
+Severity: Moderate, recurring
+What happens: Run state lives on a CIFS network share and is written in place. An interrupted write leaves an empty file; slow directory walks block the API.
+Evidence: Readiness-cache storm: /api/batcher/runs took about 400 s (24 July). A “kernel-wedged” CIFS run directory (28 August). Recursive NAS lookups blocked the Tracer (18 September). 6 zero-byte manifests (22–31 July), 8 run folders with output but no manifest. Code comments say cold list walks take 30–90 s.
+Fix: Atomic manifest writes (X-13); run index in the database instead of directory walks (X-22); stage work on local disk and copy to the NAS on completion (X-23); RequiresMountsFor=/mnt/synology in the unit (X-18).
+F8. Misfiled output and run-registry sprawl
+Severity: Moderate
+Evidence: The 31 July misfiling of commercial output into /mnt/synology/Residential/CommercialDeliverables because jobs_root() fell back to it. 81 commercial manifests under the Residential root. From 12 August runs moved into project folders with _run_locations pointers; 90 of 207 pointers now lead nowhere. Three manifests carry .bak_move; a stray Runs/T/output folder; commercial run TRT_BATCH_20260929_102514_e282e620 has its manifest under Residential while its run folder is under Commercial QTO.
+Fix: One run index table (run ID, path, status, type); commercial runs only under the Commercial root; reconcile the 90 pointers (X-22).
+F9. Tracer save and 3D preflight friction
+Severity: UI-level, high volume
+Evidence: ui_warning_history.jsonl (3,409 entries, July–October): about 625 Tracer saves rejected with HTTP 422 (output validation), 175 with HTTP 401 (session expired), 210 “Failed to fetch”, about 1,100 “3D solve preflight blocked”, and 28 “Send to Tracer failed: signal timed out”.
+Root cause: Probably the same schema drift as F3, surfacing at the Tracer import boundary; 12-hour sessions expiring mid-work.
+Fix: Shared hand-off schema (X-29); clear session-expiry handling in the front end (X-17).
+7. Why runs are slow: throughput analysis
+Estimators experience the system as slow. The data shows that most lost time is not the geometry work itself but runs waiting, stalling or starting over. Stage-level timings were not extracted during the investigation, so the ranking below is by evidence of impact, not measured hours.
+#
+Cause
+Evidence
+Effect on turnaround
+1
+Restarts and relaunches
+41 runs killed by restarts; 56 cancels a median 25 min in; 99 relaunches; 11 geometry failures needing a full relaunch
+Work is repeated from the start
+2
+Stuck runs block slots
+No timeouts since 9 August; runs of 184 h and 520 h; queue up to 500
+New runs wait behind dead ones
+3
+One AI account for everything
+20 max-effort sessions compete; 33+ quota failures
+Every session slows down, then all fail together
+4
+Slow storage
+Manifests on CIFS; 44 MB project records rewritten on every save; rollback-journal locking between PROD and DEV
+API and saves stall; “database is locked” under load
+5
+Dashboard polling load
+Every open tab sends ~5 requests every 5 s, hidden tabs included, no back-off
+Background load on the same server that runs takeoffs
+6
+Late validation
+Plans checked inside the run
+Minutes wasted before a run fails
+
+7.1 What would speed things up, in order of value
+Check the plan before accepting a run (X-10). Ends the 25-minute false starts.
+Stall detection and per-stage ceilings (X-09). Frees blocked slots.
+Fewer concurrent runs (4–6) with pause-and-resume on quota (X-05, X-16). Fewer, faster sessions finish sooner than 20 contending ones; a business or API account removes the hard stop.
+Give geometry correction 2–3 attempts (X-15). Saves full relaunches.
+Local scratch, then copy to NAS; WAL mode; DEV off the live database (X-04, X-13, X-23).
+Poll only the visible tab, every 15–30 s, with back-off (X-17).
+Run workers as their own service (X-28), so deploys stop killing runs.
+Measure first. Each run folder records when each stage started and finished. Before tuning, extract per-stage durations across the 339 readable runs (a one-off script, about a day of work, fix X-19) so the team knows whether producer turns, Watchman reviews, rendering or NAS writes dominate.
+8. Data integrity
+The database itself is internally consistent (PRAGMA quick_check = ok), but the references around it — PDFs, run folders, manifests, snapshots — have eroded, and the database has been repaired by hand repeatedly.
+Problem
+Count
+Evidence
+Likely cause
+Projects whose source PDF is missing
+28 of 223 projects (37 broken references: 12 in ~/Downloads, 18 Commercial QTO, 7 Residential input)
+trt.db; verification/project-source-references.json
+Plans referenced where they were dropped instead of copied into a managed location; NAS folders later moved
+Run pointers to missing project folders
+90 of 207 (88 from August)
+Runs/_run_locations/*.json
+Folders moved or deleted on the NAS, or not in the backup (open question)
+Run folders with no manifest or an empty one
+8 missing, 6 zero-byte, 1 DEV
+Runs/
+Non-atomic writes on CIFS
+Orphaned project snapshots
+84 rows
+project_snapshots
+No foreign keys declared; delete paths do not cascade
+PROD projects pointing into DEV data
+11 rows (+6 into ~/Tarrant2)
+projects.source_pdf_path
+Shared database
+Hand repairs of the live database
+≥ 6 episodes, 12 trt.db.*.bak files plus 2 named backups
+See 8.1
+Defects fixed by editing data directly; no migration tool
+Very large records
+Up to 44 MB per project; 573 of 620 MB is JSON
+projects.current_state_json
+Whole drawing state stored in one field
+Early data loss
+Database wiped (7 May); 5 projects deleted (13 May)
+Handoff notes
+Database on /tmp; revert without backup
+
+8.1 History of hand repairs
+Date
+Repair (from backup file names)
+25–27 May
+Seven backups in three days: pre_v29_LMC_1414, after_user_05c_carter, carter_2d_damage_check, pre_lmc_05c_yfix, before_lmc_browser_drag_restore, before_carter_restore, before_lmc_3d_reproject_fix — edit-loss and 3D projection bugs.
+19 June
+bak_20260619_preindex, bak_20260619_pre5234move — index change and a project move.
+15 July
+trt_pre_centre_living_3d_restore_20260715.db — 3D restore for Centre Living.
+21 August
+trt_pre_tracer_archive_20260821.db — before archiving Tracer data.
+2 September
+bak_rafter_1652BR_20260902T203600Z (45 MB) — page-rotation frame repair for Potranco plan 1652BR.
+10 September
+bak_gfo_merge_20260910 (230 MB) and bak_gfo_merge_step6_20260910 (262 MB) — multi-step GFO duplicate merge.
+
+About 750 MB of these backups sit beside the live database with world-readable permissions (0644). Each repair followed an editor or importer bug. Because they were applied by hand, none can be repeated, reviewed or rolled back reliably.
+8.2 The shared database is the biggest structural risk
+DEV (8770) and PROD (8771) both write ~/trt_data/trt.db. The DEV launcher warns “DO NOT launch batcher/codex takeoff runs on :8770 while it points at the live DB”, yet 168 DEV runs were launched between July and September. DEV's db.py differs from PROD's by 329 lines, and its schema script runs against the live database at every DEV start. A bug being tested on DEV can damage live projects directly, and a DEV session is accepted by PROD.
+9. Security and access
+The most serious risk is that the AI takeoff agents run with no sandbox while a second weakness lets anything on the server act as an administrator. Together they mean that one malicious or malformed plan PDF could, in principle, hand an outsider every credential the company uses and full control of the dashboard. There is no evidence this has happened; the point is that nothing would stop it.
+ID
+Finding
+Fix
+Effort
+Fix ID
+C1
+Critical. AI takeoff agents run unsandboxed with access to every secret, the admin API and the NAS
+Docker sandbox already built for the Watchman, or a low-privilege user
+M–L
+X-08
+H1
+Loopback requests without a Cloudflare header skip login and get super-admin
+Default off; token for local tools
+S
+X-03
+H2
+DEV and PROD share database, users and sessions
+Separate DEV; WAL; busy timeout
+S
+X-04
+H5
+Both apps on all interfaces over plain HTTP; no login throttling; 6-character passwords
+Bind/firewall, TLS, throttling, 12-character minimum
+S–M
+X-06
+FE-1
+Internal files served without login (price lists, prompt kit, pricing catalogue, transcripts)
+Allow-list specific files; move data out
+S
+X-02
+M2
+Site Intelligence encryption keys stored beside the encrypted data
+Keys off-host / systemd credential
+S–M
+X-18
+M3
+PDF helper links any existing file, no PDF check; ~/Downloads is a PDF root
+Suffix + header check; narrow roots
+S
+X-25
+M9
+Quick tunnels without Access; SMS webhook URL unset; Telegram secret non-constant-time; insecure override flags exist
+Named tunnel + Access; fix webhooks; refuse insecure flags in PROD
+S
+X-26
+L2
+Batcher admin password falls back to the tunnel password
+Hashed record only
+S
+X-06
+L3
+Database backups world-readable (0644); retired unit files and agent caches in the code tree
+chmod 600; archive
+S
+X-01
+FE-7
+Unescaped error text in innerHTML; weak esc()
+One correct escape function
+S
+X-17
+FE-8
+SheetJS 0.18.5 with CVE-2023-30533 and CVE-2024-22363
+Upgrade to 0.20.3+
+S
+X-17
+
+C1 — Critical: unsandboxed AI agents with access to secrets, admin API and NAS
+Evidence: start_trt_prod_v1.sh:107 and start_trt_dev_8770.sh:90 set TRT_DETACHED_CODEX_SANDBOX_MODE=danger-full-access. standalone_takeoff_engine/engines.py:190 runs producer turns with --sandbox danger-full-access and approval_policy="never"; engines.py:226 forces danger-full-access again on every resume regardless of the setting. headless_codex_driver.py (lines 1903, 1936, 2195, 2215), slope_arrow_vision.py:104 and shop_drawing_v4_runner.py:694 use --dangerously-bypass-approvals-and-sandbox. The reason is documented at headless_codex_driver.py:13-24: AppArmor blocks unprivileged user namespaces, so Codex's own bubblewrap sandbox cannot start.
+What the agents can reach: Everything the tarrantagent user can: ~/.config/trt/* (OpenAI, JobNimbus, T3, Twilio, Microsoft 365 token caches for four mailboxes, Site Intelligence settings), ~/.codex-personal/auth.json, trt_users.json and .trt_sessions.json (live session tokens), the Site Intelligence volume and backup keys, the read-write NAS, and the code tree PROD runs from. Up to 20 at once (TRT_BATCHER_MAX_CONCURRENT_TAKEOFFS=20).
+Why it matters: Customer and builder plan sets are untrusted input fed to an autonomous agent at maximum effort with no approval gate. A prompt injection hidden in a plan, or simply a model mistake, could copy credentials, call http://127.0.0.1:8771/api/... as super-admin (H1), or alter deliverables and code. The existing “isolation” (fresh staging folder, prompt locks, hashing) checks integrity after the fact; it does not contain the agent.
+Fix: Reuse the Docker boundary already written for the Watchman (engines.py:376-460: --read-only, --cap-drop ALL, no-new-privileges, job-only mount) for producer turns. Mount only the job workspace read-write, pass only a dedicated, non-personal Codex auth file, and restrict network egress to the AI endpoints. Alternative: run agents as a separate Unix user that cannot read ~tarrantagent. Remove the loopback bypass at the same time (H1). Playbook in 17.5.
+Safe to apply live: Partly. The bypass removal is safe once local scripts have a token. Containerising producers changes runtime behaviour: validate on DEV with one takeoff and confirm Docker and the alpine:3.20 image are present on the ARM64 host (--pull never).
+H1 — High: the “trusted-local” bypass is an unauthenticated admin path
+Evidence: main.py:464-481: _is_trusted_local returns true for 127.0.0.1, ::1 or localhost when cf-connecting-ip is absent. main.py:493-494 skips every middleware check for those requests; they also bypass _require_* checks (main.py:2199, 10130-10874) and run-ownership checks (main.py:11401). main.py:643-648 gives them Site Intelligence super_admin. dot_routes.py:38-46 has its own copy that also trusts "testclient"; DOT_ALLOW_TRUSTED_LOCAL defaults to true (dot_config.py:65,144), and DEV enables it with DOT_DESKTOP_CONTROL_ENABLED=true.
+Why it matters: Any local process (including the agents in C1), any ssh -L port-forward, or any reverse proxy other than cloudflared (nginx, Caddy, Tailscale Serve) gets full admin without credentials. The whole model rests on one header that Cloudflare happens to set.
+Fix: Default the bypass off (TRT_TRUSTED_LOCAL=0, DOT_ALLOW_TRUSTED_LOCAL=false); give local tools a token from a 0600 file or a Unix socket; merge the two implementations and remove "testclient" from production code.
+H2 — High: DEV and PROD share the live database, users and sessions
+Evidence: Both launchers set TRT_DB_PATH=~/trt_data/trt.db (PROD line 165, DEV line 140). Rollback-journal mode; db.py:61-92 uses the default 5-second timeout and a threading.Lock that only works within one process. main.py:266 runs init_db() (the schema script) on every start, and DEV's db.py differs by +329/−3 lines. PROD sets no DOT_DB_PATH, so 28 DOT tables live in trt.db. Both apps use ~/TRT_Folder/trt_users.json and .trt_sessions.json (auth_users.py:81-90).
+Why it matters: “Database is locked” errors under load; DEV experiments can corrupt live projects; a compromise of DEV (the tunnel-exposed, experimental instance) is a compromise of PROD.
+Fix: DEV gets its own copy of the database, refreshed nightly from a PROD snapshot, and its own user and session files. Live database switched to journal_mode=WAL, busy_timeout=15000, synchronous=NORMAL, done while PROD is stopped and after a backup; future backups must include the -wal and -shm files. PROD gets an explicit DOT_DB_PATH. Playbook in 17.4.
+H5 — High: LAN exposure over plain HTTP, weak login hardening
+Evidence: --host 0.0.0.0 (PROD line 188, DEV line 207). The session cookie is secure only when the scheme or x-forwarded-proto says https (main.py:8973,9167,9229). No throttling, HTTP 429 or lockout code anywhere in main.py or auth_users.py. MIN_PASSWORD_LEN = 6 (auth_users.py:78). 12-hour session lifetime. Session store is a JSON file re-read on every request.
+Fix: Firewall 8770/8771 to the office subnet now; later bind to 127.0.0.1 behind a TLS reverse proxy (only after H1 is fixed, otherwise the proxy itself becomes “trusted-local”). Per-IP and per-user login throttling; minimum password length 12.
+M2 — Site Intelligence keys stored next to what they protect
+Evidence: gocryptfs uses -passfile ~/.local/share/trt-site-intelligence/secrets/volume.key for ciphertext/ in the same tree; encrypted backups in backups-encrypted/ alongside; backup.key in the same secrets/ folder.
+Fix: Keep backup.key offline or in a separate secret store and ship encrypted backups off-host. Deliver volume.key as a root-owned systemd credential (LoadCredential or systemd-creds). Run a restore drill after moving keys.
+M3 — PDF path handling
+Evidence: TRT_PDF_ROOT includes ~/Downloads and whole NAS trees. _safe_pdf_path (main.py:1097-1160) accepts any absolute path that a symlink in a root points to. _ensure_pdf_visible_to_trt (main.py:1188-1250) creates a symlink to any existing file with no .pdf or %PDF- check.
+Why it matters: If a project's source path can be set by a user or an agent-written manifest, this becomes a way to read any file through the project PDF endpoint (for example an API key file). Not verified end-to-end.
+Fix: Require .pdf and a %PDF- header in both functions; only link targets under the Batcher or NAS roots; remove ~/Downloads from PROD roots; cache the symlink index.
+M9 — Tunnels and webhooks
+Evidence: Quick tunnels have random URLs and no Cloudflare Access. Twilio's HMAC check is correct but fails closed because TRT_SMS_WEBHOOK_URL is not set, so inbound SMS confirmations are probably always rejected. Telegram compares its secret with != (reroof_telegram.py:363) and is wired only on DEV through an ephemeral tunnel URL. TRT_SMS_INSECURE_NO_SIGNATURE and TRT_TELEGRAM_INSECURE_NO_SECRET overrides exist. The takeoff tunnel exposes job launching behind one shared password with no throttling.
+Fix: Named Cloudflare tunnel with Access (SSO or one-time code) in front of every exposed service; set the SMS webhook URL; move Telegram to PROD with hmac.compare_digest; refuse to start PROD if any *_INSECURE_* flag is set.
+10. Reliability and code health
+The system has no brakes and hides its own errors: every timeout is off, stuck runs are never stopped, and 164 places in the live back end silently swallow errors.
+10.1 Reliability
+No timeouts since 9 August.TRT_BATCHER_*_TIMEOUT_S=0 and TAKEOFF_STAGE_TIMEOUT=0; batcher.py:617-630 treats ≤ 0 as unlimited. The supervisor marks a run failed after 90 minutes without a heartbeat (batcher.py:28026-28036) but never kills it.
+20 concurrent maximum-effort sessions, 500 queued.TRT_CODEX_REASONING_EFFORT=max and TRT_REASONING_EFFORT=max (PROD lines 138, 142) although a comment says the producer “stays xhigh”. Pool 20 (line 133), backstop 500 (line 177).
+Workers inside the web server. Every restart kills running takeoffs (41 runs). The separate takeoff app uses KillMode=process, so its children survive restarts — the opposite problem: orphans.
+No protection against two writers. Rollback journal, no busy timeout, per-process lock only, two dashboards writing.
+Swallowed errors. 865 broad except Exception handlers in the live back end, 164 of them just pass (batcher.py 63, headless_codex_driver.py 26, detached_roof_takeoff.py 9, headless_claude_driver.py 9, others). Startup steps ignore their own failures (main.py:268-275, 292-300). The supervisor lock fails open (batcher.py:28271). Supervisor and housekeeping loops swallow errors without logging; housekeeping deletes deliverables after 45 days when enabled. Uvicorn runs at --log-level warning.
+Single host, single NAS. No RequiresMountsFor; if the NAS is slow or missing, PROD stalls rather than failing clearly.
+10.2 Code health
+Measure
+Value
+Why it matters
+Largest file
+batcher.py: 28,375 lines, 655 functions. Largest functions: _adapt_commercial_v4_handoff 1,275 lines; _run_worker_codex_agent 999; _run_base_chain_conversation 656; _topology_qa 655; _run_worker 571
+Too big to review or test safely
+Web app module
+main.py: 13,208 lines, 232 routes, 374 functions
+Every change risks unrelated routes
+AI driver
+headless_codex_driver.py: 8,462 lines (_native_core_lf_findings 1,257; run_takeoff 823)
+Same
+Copies of the takeoff engine
+3 (PROD 38eaec1a, DEV 3d772240, takeoff app f83a25ce)
+A fix in one copy silently misses the others
+Old engine snapshots in the tree
+33 (PROD) and 56 (DEV) folders, ~82–87k lines of Python
+Search and imports can hit stale code
+Backup files in the tree
+83 (PROD) and 73 (DEV) .bak / .pre-* files
+Shipped to users from frontend/
+Declared dependencies
+requirements.txt: 9 loose >= lines incl. pytest; missing PyMuPDF, Pillow, lxml, cryptography, boto3, psycopg. 156 exact versions actually installed
+A fresh install will not run
+Hard-coded paths
+/home/tarrantagent in 7 modules, /mnt/synology in 5; hand-installed ARM64 binaries; AppArmor and Docker assumptions
+The app breaks when moved, as this restore showed
+Launcher comments vs. values
+“PROD stays measurement-only” but PROD prices; “PROD carries the same bytes DORMANT” but TAKEOFF_WIRE_EDGES=1; “producer stays xhigh” but max
+Operators cannot trust the documentation
+Tests
+2,485 tests in 192 files (PROD), 2,625 in 216 (DEV); test_batcher.py alone 9,880 lines; known-failing tests left in place since May
+Tests exist but are not a gate
+Default database
+db.py:19 defaults to the git-tracked apps/trt/trt.db; any process without TRT_DB_PATH writes there silently
+Silent writes to the wrong file
+
+11. Front end
+The front end's worst problem is that internal files can be downloaded from the app's URLs without signing in. Otherwise it works: all 144 API paths it calls exist on the back end, and no secrets appear in front-end code. Its weaknesses are size, chattiness and silent failure.
+REA (Reverse Engineer Anything) analysed both trees without errors but could only build full semantic graphs for the separate .js files. Almost all logic sits inline in two very large HTML pages, beyond REA's analysis budget, so those were checked with targeted code searches and a few read-only requests to the DEV server.
+FE-1 — Internal files served without login (High)
+Evidence: /app and /dashboard are public prefixes in _AUTH_PUBLIC_PREFIXES (main.py:340-349) and are served by StaticFiles, which also serves dotfiles. DEV returned HTTP 200 for: /app/index.html.bak_hover_20260910 (1.8 MB), /app/vendor/TARRANT_TAKEOFF_RUN_KIT_V7_EDGE_ANATOMY_20260611.zip (2.85 MB: 38 entries including every master prompt 00–99, the 2026 North Texas commercial price lists for Carlisle, Versico, Johns Manville and GAF, the GAF South price sheet, TRI-BUILT sheets and a labour rate file), /app/dashboard_v2/pricing_catalog.json (589 KB), /dashboard/pricing_catalog.json.bak_preWarranty, .codewire agent captures containing quoted user turns, and /app/tests/*.
+Impact: Anyone with the URL — competitors included — can download supplier pricing, the company's prompt IP and its pricing catalogue.
+Fix: Move backups, kits, catalogues, tests and agent caches out of frontend/; allow-list only the files the login page needs; put pricing_catalog.json behind an authenticated API route; add a check that fails the deploy if *.bak*, *.pre-* or .codewire appear under frontend/ (X-02, playbook 17.2).
+FE-2 — Dashboard polls every 5 seconds in every tab (High)
+Evidence: setInterval(..., 5000) at dashboard_v2/index.html:7840; each tick sends 4 parallel requests (/api/batcher/config, /projects, /runs, /api/reroof/projects) plus /api/batcher/supervisor, then rebuilds the page. No visibilitychange handling at all. Other pollers: Watchman (5 s), commercial deliverables (5 s per open project), Tracer AI jobs (3 s for up to 30 minutes). Site Intelligence (15 s) is correctly gated on visibility.
+Impact: N tabs produce about N requests per second against heavy endpoints (a cold run-list rebuild takes about 160 s). After a restart every tab hits the cold server at once and retries every 5 s with no back-off.
+Fix: Skip ticks while hidden; back-off with jitter (5→10→20→60 s); one leader tab via BroadcastChannel; later one aggregated snapshot endpoint with ETag or server-sent events; re-render only when data changes (X-17).
+ID
+Finding
+Fix
+Sev.
+FE-3
+DEV only: editable report Save never saves on first use (data-orig set lazily); switching sheet tabs discards edits; formatted text (e.g. $1,250.00) may be saved as strings
+Set data-orig at render; track edits across tabs; send raw values; add a test
+High (DEV)
+FE-4
+Two single-file apps: index.html 1.84 MB (1,140 functions, 40,925 lines); dashboard 1.04 MB. ~2.9 MB re-downloaded on every deploy
+Extract inline scripts into versioned modules
+Med
+FE-5
+Wrong or hard-coded addresses: Tracer tells users to open 127.0.0.1:8766 (PROD is 8771); dashboard embeds /home/tarrantagent/... paths; PROD copies its logo from the DEV tree (commercial_deliverables.py:3208-3213)
+Relative URLs and configured paths
+Med
+FE-6
+About 200 swallowed errors in index.html and 57 in the dashboard; a failed live load leaves stale data on screen; back-end errors turned into empty lists
+Shared fetch wrapper with visible “data may be out of date” banner
+Med
+FE-7
+Server error text written into innerHTML unescaped (index.html:8042, 35951, 37408); dashboard esc() misses > and '; data_url placed in <img src> unchecked
+One complete escape function; textContent for errors; check data:image/
+Med
+FE-8
+SheetJS 0.18.5 (CVE-2023-30533, CVE-2024-22363) parses report workbooks; pdf.js 4.7.76 already patched
+Upgrade SheetJS to 0.20.3+; vendor version manifest
+Med
+FE-9
+dot.js (188 KB) and vendor modules loaded without version tags; only HTML is no-cache
+Version every script or ETag JS too
+Low–Med
+FE-10
+Dead code shipped: spike/tracer3d.html, test harnesses, screenshots; ~9.7 MB of .bak HTML copies
+Delete or archive
+Low
+FE-12
+PROD and DEV front ends are full copies (only the dashboard page and pricing catalogue differ), so every fix is made twice by hand; each app has its own fetch and escape helpers
+One repo, DEV branch, shared trt-common.js
+Low–Med
+
+11.1 DEV vs. PROD front end
+Only dashboard_v2/index.html (94 lines) and pricing_catalog.json differ. DEV adds the editable report viewer (FE-3). Two DEV changes look like regressions: values awaiting verification show “—” instead of “VERIFY” (completedTakeoffQty, line 3735), and non-numeric linear-foot quantities silently become 0 (Number(...)||0, line 3800). DEV also restricts cloning to admins or the creator and uses the server's can_edit flag — reasonable changes that should be promoted once the regressions are fixed.
+12. Change management and deployment
+Nothing has been recorded in git since 26 August 2026. PROD carries 244 and DEV 291 uncommitted changes (about 22,000 lines added), there is no remote copy, and DEV and PROD now differ in 344 places.
+Area
+What was found
+Git history
+26 commits in total, 22–26 August, all authored as “purlin (TRT agent)”. No remote in either repo: the history exists only on the server and in the backup. DEV is a separate repo whose commits are mostly “Mirror: … (see PROD tree)”.
+Uncommitted drift
+PROD: 121 modified, 122 untracked, 1 deleted; +22,256 / −4,167 lines across 122 files. Largest: frontend/index.html +2,537, batcher.py +2,445, site_intelligence/app.js +1,477, deterministic_harness.py +1,436, main.py +916. DEV: 127 modified, 163 untracked.
+Code that exists only on disk
+The whole Client Management feature (backend/clients/, which sends email), project_archive.py, commercial_estimate_pdf.py, about 11 Site Intelligence Postgres/S3 modules and migration 008_*.
+DEV vs. PROD
+344 differences (205 only in PROD, 52 only in DEV, 87 differing files) including batcher.py (547 lines), main.py (193), db.py, standalone_takeoff_bridge.py, pricing_catalog.py. Engine repinned on 12 October with no commit.
+How deploys happen
+Work is done directly in the DEV tree, often by agents, leaving *.pre-<TAG>_<date> and *.bak_<tag>_<date> copies. Engine changes are “repinned” (old copy to engine_pin_backups/, hashes rewritten). Promotion copies files into ~/apps/trt, which is run directly (“UNFROZEN”). Snapshots go to deploy_backups/ (27, 234 MB), run_safety_backups/ (18, 1.6 GB) and deploy_candidates/ (2, 205 MB).
+Feature switches
+About 60 export lines per launcher, edited by hand and annotated “friend's order”, “Shane's order” or “owner call”, with “ROLLBACK: comment this line out and restart”. Each change needs a restart that kills running takeoffs.
+Not versioned at all
+Launch scripts, systemd unit files and drop-ins (~/.config/systemd/user).
+Versioned by mistake
+apps/trt/trt.db (2.3 MB) is tracked and is also the code's default database path.
+Tests
+Exist (≈2,500) but are not run as a gate; known-failing tests left in place. TODO.md (last updated 5 May) still lists “Backup script not scheduled”.
+
+Why this matters. Without commits nobody can see what changed, review it, or undo it. Several failure modes — engine pin mismatches, hidden worker errors, settings that contradict their comments, a crash loop from an unreviewed launcher edit — trace straight back to this. It is also why every fix in this dossier starts with X-01.
+13. Side systems on the same server
+Client-mailbox ingestion job fails a third of the time
+Evidence: clients.db job_runs: 3,291 of 9,796 runs failed (34%); on recent days 137 of 411. Causes: 1,833 cannot reach login.microsoftonline.com; 1,057 “mailbox not connected”; 399 Microsoft Graph 404 ErrorInvalidUser, because one mailbox setting holds a display name (“Michael Gilbert” <…>) instead of a bare email address.
+Fix: Store the bare address; disable mailboxes that were never connected; back off when Microsoft's login endpoint is unreachable instead of failing every cycle (X-07).
+A leftover monitor has logged “unavailable=19” every 15 minutes since 23 July
+Evidence: trt_data/monitors/8771_reruns_20260722.log: 7,926 lines, 7,824 of them unavailable=19. It waits for a .done file that is never written. 18 of the 19 runs it watches no longer exist; the 19th (TRT_BATCH_20260722_052745_260a0166) has an empty manifest. Not in crontab -l, so it is probably a systemd timer or a user session.
+Fix: Find and stop the scheduler; archive the log (X-07).
+UI warning history
+Evidence: 3,409 entries, July–October: ~625 Tracer save 422s, 175 save 401s, 210 “Failed to fetch”, ~1,100 “3D solve preflight blocked”, 28 Send-to-Tracer timeouts.
+Fix: Covered by X-17 (front-end error handling) and X-29 (shared schema).
+Crash loop on 16 August
+Evidence: The launcher ran under set -u and referenced a variable before defining it; systemd Restart=on-failure restarted it in a loop.
+Fix: Versioned launchers with a syntax check (bash -n, shellcheck) before deploy (X-20, X-27).
+Part III — 14. What is already done well
+Not everything is broken. These are solid foundations to keep:
+Secrets delivery. OpenAI and T3 keys are passed with systemd LoadCredential and UnsetEnvironment, never sitting in the environment; the launchers refuse to start without them.
+File permissions. Everything in ~/.config/trt and the auth JSON files is owner-only (0600); the home directory is 0700.
+No secrets in git. A pattern scan of history and working trees found no live credentials (two test fixtures only). No secrets in front-end code; the voice feature uses server-minted ephemeral keys.
+Password storage. PBKDF2-SHA256, 200,000 iterations, constant-time comparison.
+Cookies. Session cookie is httponly and samesite=lax.
+Middleware order. Session gate is outermost and public paths are matched exactly (the problem is what is on the list, not how it is checked).
+Twilio signature checking is correct HMAC-SHA1.
+SQL safety. The one f-string SQL site uses allow-listed column names; Site Intelligence uses psycopg.sql.Identifier.
+Release gates. The deterministic geometry and schema gates are doing their job — they are why bad output is blocked rather than shipped.
+The Watchman sandbox. A correct read-only Docker boundary already exists and can be reused for the producers.
+Backups. The full backup was complete, checksummed, restorable and verified end to end; the Site Intelligence restore drill passed. The takeoff app correctly binds to 127.0.0.1.
+API coverage. All 144 API paths the front end calls exist on the back end.
+Test suite. About 2,500 tests already exist — they need to become a gate, not be written from scratch.
+15. Fix programme overview
+The fixes are grouped into four phases. Each phase makes the next one safer: you cannot safely sandbox the agents or restructure the code until changes are recorded and DEV is separated from live data.
+Phase
+Timing
+Goal
+0 — Contain
+Week 1
+Record everything, close the open doors, stop DEV touching live data, put brakes on concurrency. Almost no behaviour change.
+1 — Stabilise
+Weeks 2–4
+Sandbox the agents, stop wasting runs (validation, preflight, stall detection, quota pause), make failures visible.
+2 — Structure
+Months 1–2
+Versioned configuration, managed source files, a real run index, CI gate, hardened paths and webhooks.
+3 — Rebuild foundations
+Months 2–4
+Workers as their own service, one engine package, shared schema, smaller modules, normalised data.
+
+15.1 Working rules for every fix
+Build and test on a working copy first, then apply to the live server as a reviewed change. Rebuild the working copy from the full-backup-2026-10-12 release (section 22.4) or, better, from a fresh backup.
+One fix, one commit (or one small branch), with a message that says what and why. No more .bak copies in the tree.
+Restart PROD only when no runs are active until X-14 (drain and resume) is in place.
+Back up the live database before any data change (trt.db, plus -wal/-shm once WAL is on), and write data changes as scripts that can be re-run and reviewed.
+Keep working-copy adaptations separate (x86 binary swaps, WSL specifics, safety drop-ins) from real fixes so nothing local-only reaches the live server.
+Name an owner and a reviewer for each fix. Agents can write the change; a person approves the merge.
+16. Phase-by-phase fix plan
+Effort: S = hours to 1 day; M = 1–5 days; L = more than a week. Section references point to the evidence.
+Phase 0 — Contain (week 1)
+ID
+Fix
+Solves
+Effort
+Safe to apply live / notes
+X-01
+Commit both code trees as they are; move .bak, .pre-*, engine_pin_backups/ and other snapshots to an archive outside the tree; untrack trt.db; push to a private remote; add launchers and unit files under ops/deploy/
+Change management; stale code; L1, L3
+S–M
+Yes — no behaviour change. Confirm nothing imports from engine_pin_backups first (§12, 17.1)
+X-02
+Serve only named public files from /app and /dashboard; move price lists, kits, catalogues, tests and agent captures out of frontend/; catalogue behind an authenticated API
+FE-1 public internal files
+S
+Yes (§11, 17.2)
+X-03
+Default the trusted-local bypass off in PROD and DOT; give local tools a token; merge the two implementations
+H1
+S
+Yes, after listing scripts that call loopback (§9, 17.3)
+X-04
+Give DEV its own database copy, users and sessions; switch live database to WAL with busy timeout; explicit DOT_DB_PATH
+H2; lock contention; DEV damage to live data
+S–M
+Yes, during a quiet window with PROD stopped and a backup taken (§8.2, 17.4)
+X-05
+Cap concurrency at 4–6, admission backstop at 50, producer effort xhigh as the comments intended
+Quota exhaustion; contention; runaway cost
+S
+Yes — settings only; restart when idle (§10.1, 18)
+X-06
+Firewall 8770/8771 to the office subnet; login throttling; minimum password length 12; drop the tunnel-password fallback for the Batcher admin
+H5, L2
+S–M
+Yes
+X-07
+Stop the leftover 19-run monitor; fix the mailbox address and disable unconnected mailboxes; back-off on Microsoft login outages
+Side-system noise (§13)
+S
+Yes
+
+Phase 1 — Stabilise (weeks 2–4)
+ID
+Fix
+Solves
+Effort
+Safe to apply live / notes
+X-08
+Run producer agents in the existing read-only Docker sandbox (or as a low-privilege user) with a dedicated non-personal Codex auth file and restricted egress
+C1 — Critical
+M
+Yes, if the live host has Docker and alpine:3.20; validate one takeoff on DEV (17.5)
+X-09
+Stall detection from heartbeats/output, per-stage ceiling (e.g. 6 h) and 24 h hard ceiling; kill the whole process group of a stalled run; mark it stalled
+F6 runaway runs; blocked slots
+M
+Yes (17.6)
+X-10
+Validate before admission: source PDF exists and is a PDF, roof-plan page detected, project exists; reason shown in the UI
+F4; 56 cancels; relaunch churn
+S–M
+Yes (17.7)
+X-11
+Startup and pre-admission preflight: engine pin hashes, profile names resolve, model/effort supported per engine, Codex sign-in valid, quota healthy. Refuse new runs with a banner instead of failing them
+F2, F5
+S–M
+Yes (17.7)
+X-12
+Record the real worker exception (result.json in a finally with traceback); replace except: pass with logged exceptions in startup, supervisor, housekeeping and archiver; make the supervisor lock fail closed; /healthz with supervisor heartbeat
+F2 opaque failures; M4 hidden errors
+S–M
+Yes — logging changes are low risk
+X-13
+Write manifests atomically (temp file, fsync, rename) and keep run_manifest.json.prev
+F7 empty manifests
+S
+Yes (17.8)
+X-14
+Drain endpoint (stop admitting, wait for active runs) and automatic resume from last valid checkpoint on startup
+F1 restarts kill runs
+M
+Yes
+X-15
+Allow 2–3 targeted correction rounds, feeding the exact gate failure back to the producer
+F3 near-miss output
+S–M
+Yes; monitor token use
+X-16
+Classify usage-limit and sign-in errors as paused_quota; resume automatically when a probe passes; business/API account or second account for overnight batches
+F5
+M
+Yes (17.9)
+X-17
+Front end: poll visible tabs only, 15–30 s with back-off; stale-data banner; shared fetch wrapper; complete esc(); upgrade SheetJS; version every script; fix DEV report Save and the two DEV regressions before promoting
+FE-2 to FE-9
+S–M
+Yes; DEV fixes DEV-only
+X-18
+Backup gaps: add tunnel scripts and an encrypted copy of the takeoff auth file (or a documented recreate step); move Site Intelligence keys off the data disk; RequiresMountsFor=/mnt/synology; chmod 600 database backups
+M1, M2, F7
+S–M
+Yes; run a restore drill after key moves
+X-19
+Measure: one-off script extracting per-stage durations from all readable run folders, to target speed work
+§7 throughput
+S
+Read-only
+
+Phase 2 — Structure (months 1–2)
+ID
+Fix
+Solves
+Effort
+Safe to apply live / notes
+X-20
+Move launch settings into versioned prod.env / dev.env loaded with EnvironmentFile=; log the effective settings and their hash at startup; stamp config hash and git commit into every run manifest; unknown profile names are a startup error
+M7, F2
+M
+Yes, if values are copied verbatim; diff systemctl --user show -p Environment before and after
+X-21
+Managed source-PDF store: copy each project's source into trt_data/sources/<sha256>.pdf at intake; backfill the 28 broken projects where originals can be found
+Missing PDFs (§8)
+M
+Yes
+X-22
+One run index table (run ID, path, status, type, timestamps); commercial runs only under the Commercial root; reconcile the 90 dangling pointers; API lists runs from the table, not the NAS
+F7, F8
+M
+Yes
+X-23
+Stage run work on local disk; copy to the NAS on completion; NAS outage pauses rather than wedges
+F7 NAS latency
+M
+Yes
+X-24
+Commit a lock file from the installed set (requirements.lock) and a minimal requirements.in; pytest to requirements-dev.txt; same file for both trees
+M5
+S
+Yes
+X-25
+PDF path hardening: .pdf + %PDF- check, link targets only under allowed roots, remove ~/Downloads from PROD roots
+M3
+S
+Yes, after checking existing rows point at real PDFs
+X-26
+Named Cloudflare tunnel with Access in front of every exposed service; set SMS webhook URL; Telegram on PROD with constant-time compare; refuse to start PROD with *_INSECURE_* flags
+M9
+S–M
+Yes
+X-27
+CI gate before every promotion: run the test suite, bash -n/shellcheck on launchers, the frontend/ clutter check, and a smoke takeoff on a golden plan; fix or delete known-failing tests
+Process
+M
+Yes
+
+Phase 3 — Rebuild foundations (months 2–4)
+ID
+Fix
+Solves
+Effort
+Safe to apply live / notes
+X-28
+Run takeoff workers as their own systemd service with a durable queue (database table); the API only enqueues and reads status. Deploys no longer kill runs
+F1 — the largest operational loss
+L
+Yes, as a planned migration
+X-29
+One versioned JSON Schema for the producer → importer → Tracer hand-off, with contract tests built from recorded artifacts of failed runs (perimeter, wall fields, ID drift, 422s)
+F3, F9
+L
+Yes
+X-30
+Make the takeoff engine one installable, versioned package used by PROD, DEV and the takeoff app; retire hand-edited SHA pins
+Three engine copies; F2
+L
+Yes, gradually
+X-31
+Split batcher.py (run store, queue, supervisor, commercial adapter, QA gates) and main.py (APIRouter modules); extract the two big HTML pages into modules; shared trt-common.js
+Code health; FE-4, FE-12
+L
+Through the normal DEV→PROD flow only
+X-32
+Move drawing state out of single 44 MB records; add foreign keys with cascades; a migration tool so data repairs are scripted and reviewed
+§8 data integrity; hand repairs
+L
+Yes, with migration scripts
+X-33
+Portability: derive paths from TRT_HOME, TRT_DATA_ROOT, TRT_NAS_ROOT; record binary versions and architecture in ops/; DEV as a branch of the same repo
+M8; restore pain
+M
+Path refactors through DEV
+
+16.1 Dependencies between fixes
+X-01 comes before everything: every later fix needs to be reviewable and reversible.
+X-03 (bypass off) should land before or with X-08 (sandbox) and before any reverse proxy in X-06/X-26.
+X-04 (DEV separated) comes before using DEV to test X-08, X-09 and X-14, so tests cannot damage live projects.
+X-12 (real errors) and X-19 (measurement) come before X-15 and X-23, so tuning is based on data.
+X-20 (versioned config) and X-27 (CI gate) come before X-28–X-31, the large structural changes.
+16.2 First ten working days checklist
+☐ Day 1: snapshot both trees (tar) and record engine receipt hashes
+☐ Day 1–2: archive clutter, extend .gitignore, untrack trt.db, commit PROD in topic groups, branch DEV, push to private remote (X-01)
+☐ Day 2: move internal files out of frontend/, narrow the public allow-list, verify with a signed-out browser (X-02)
+☐ Day 3: list loopback callers; issue a token; turn the bypass off (X-03)
+☐ Day 3: firewall 8770/8771; raise password minimum; add login throttling (X-06)
+☐ Day 4 (quiet window): back up trt.db; give DEV its own copy and session files; switch live DB to WAL (X-04)
+☐ Day 4: set concurrency 6, backstop 50, producer effort xhigh; restart when idle (X-05)
+☐ Day 5: stop the leftover monitor; fix mailbox settings (X-07)
+☐ Days 6–8: atomic manifests (X-13); real worker exceptions and logged errors (X-12)
+☐ Days 8–10: validation before admission and preflight (X-10, X-11); start the sandbox work on DEV (X-08)
+17. Step-by-step playbooks for the top fixes
+These are worked outlines, not finished code. Paths are relative to /home/tarrantagent on the live server. Test each on the working copy first.
+17.1 X-01 — Turn seven weeks of drift into reviewable commits
+Snapshot both trees untouched: tar each tree to ~/trt_archive/<date>/ and save ENGINE_SOURCE_RECEIPT.json hashes.
+Move clutter out of the tree into the archive: engine_pin_backups/, _deploy_backups/, _failsafe_*, repin_rollback_*, all *.bak*, *.pre-*, *.prelint, .codewire/, .codemap/, .pytest_cache/.
+Extend .gitignore; stop tracking the database.
+Commit PROD in topic groups: (a) clients/ feature and tests; (b) Site Intelligence Postgres/S3 and migration 008_*; (c) project_archive; (d) engine repins, one commit per receipt; (e) batcher/main fixes grouped by the tags in the .pre-* names (SEND_SPEED, READINESS_SINGLEFLIGHT, ADMIN_PROJECTS_VISIBLE, RUN_EDIT_SCOPED, GPT6_ASTRA, CPU); (f) front end; (g) prompt packages. Use git add -p for batcher.py and main.py.
+Make DEV a branch of the same repository and commit its differences on top.
+Add launchers, unit files and drop-ins under ops/deploy/ with settings split into prod.env / dev.env (no secrets).
+Add a private remote — a bare repository on the NAS, or the existing private tarrantbot-ops GitHub organisation — and push. Tag the result prod-baseline-<date>.
+From now on: one commit per deploy, tagged prod-YYYYMMDD-HHMM.
+cd ~/apps/trt
+cat >> .gitignore <<'EOF'
+*.bak*
+*.pre-*
+*.prelint
+*.db
+.codewire/
+.codemap/
+.pytest_cache/
+engine_pin_backups/
+EOF
+git rm --cached trt.db
+git add -p backend/batcher.py # group by topic
+git commit -m "batcher: readiness single-flight (was pre-READINESS_SINGLEFLIGHT)"
+git remote add origin <private-remote-url>
+git push -u origin main --tags
+17.2 X-02 — Stop serving internal files
+Inventory what is public today: list every file under frontend/ and frontend/dashboard_v2/.
+Move out of the served tree: vendor/TARRANT_TAKEOFF_RUN_KIT_*.zip, pricing_catalog.json* backups, every *.bak* / *.pre-* HTML and JS copy, tests/, spike/, .codewire/, vendor/.pytest_cache/, brand screenshots not used by the pages.
+Replace the prefix entries /app and /dashboard in _AUTH_PUBLIC_PREFIXES with an exact list of what the sign-in page needs (HTML shell, its CSS/JS, logo images). Everything else under those prefixes requires a session.
+Serve pricing_catalog.json through an authenticated /api/... route.
+Add a deploy check that fails if *.bak*, *.pre-*, .codewire or .zip files exist under frontend/.
+Verify from a signed-out browser and from a phone off the office network that the previously exposed URLs now return 401/404.
+Consider whether the exposed supplier price lists and prompt kit need any follow-up (for example, notifying suppliers if their terms require it). Access logs, if kept, can show whether the files were fetched.
+17.3 X-03 — Remove the local-admin bypass
+Find loopback callers: grep scripts, timers and monitors for 127.0.0.1:877 and localhost:877; check trt_data/monitors, recovery resume-checkpoint calls, trt-clients-* jobs.
+Create a token file readable only by the service user and have those callers send it as a header.
+Add TRT_TRUSTED_LOCAL=0 (default) and make _is_trusted_local honour it; set DOT_ALLOW_TRUSTED_LOCAL=false.
+Delete the duplicate in dot_routes.py and the "testclient" exception from production code.
+Test: curl http://127.0.0.1:8771/api/batcher/config without a token must return 401.
+17.4 X-04 — Separate DEV and switch the live database to WAL
+Announce a quiet window; drain runs; stop PROD and DEV.
+Back up ~/trt_data/trt.db (and the user and session JSON files).
+Create ~/trt_dev_data/trt.db as a copy; point the DEV launcher's TRT_DB_PATH at it; give DEV its own TRT_FOLDER_ROOT (or auth file paths) so users and sessions are separate; set DOT_DB_PATH explicitly for PROD.
+Switch PROD to WAL and set pragmas on every connection in db.connect.
+Add a nightly job that refreshes the DEV copy from a PROD snapshot (read-only source).
+Update the backup set to include trt.db-wal and trt.db-shm.
+sqlite3 ~/trt_data/trt.db 'PRAGMA journal_mode=WAL;'
+
+# backend/db.py — in connect()
+conn = sqlite3.connect(path, timeout=15)
+conn.execute('PRAGMA journal_mode=WAL')
+conn.execute('PRAGMA busy_timeout=15000')
+conn.execute('PRAGMA synchronous=NORMAL')
+conn.execute('PRAGMA foreign_keys=ON')
+17.5 X-08 — Sandbox the AI agents
+Confirm Docker and the alpine:3.20 image (or the image the Watchman uses) exist on the ARM64 live host.
+Generalise the Watchman container launcher in engines.py:376-460 so producer turns use it too.
+Mount only the job workspace read-write. Mount the Codex binary read-only. Mount a dedicated Codex auth directory (a business or service account, not ~/.codex-personal).
+Drop all capabilities, read-only root filesystem, no-new-privileges, no host network; allow egress only to the AI endpoints if the network setup permits.
+Remove the hard-coded danger-full-access on resume (engines.py:226) and the --dangerously-bypass-approvals-and-sandbox call sites, or make them run only inside the container.
+Run one full takeoff on DEV inside the container and compare output with a recent run on the same plan.
+If Docker is not an option: create a separate Unix user for agents with no read access to ~tarrantagent, and give it only the job folder.
+docker run --rm --read-only --cap-drop ALL \
+--security-opt no-new-privileges --network <egress-limited> \
+--tmpfs /tmp:rw,size=512m \
+-v /srv/trt-jobs/<run_id>:/job:rw \
+-v /opt/codex/bin:/codex:ro \
+-v /srv/trt-codex-service-auth:/auth:ro -e CODEX_HOME=/auth \
+<image> /codex/codex exec --sandbox workspace-write ...
+17.6 X-09 — Stall detection instead of “no timeouts”
+Keep the lesson from before 9 August — do not kill healthy slow runs on a clock — but stop runs that have stopped making progress.
+Each stage already writes JSONL events and files; the supervisor records heartbeat_at.
+Define progress as any new event, file write or token activity. If none for TRT_STALL_MINUTES (start with 45), mark the run stalled, kill its process group, and free the slot.
+Add a per-stage ceiling (start with 6 hours) and a whole-run ceiling (24 hours).
+Start each Codex child in its own process group (start_new_session=True) so it can be killed cleanly.
+Show stalled in the dashboard with a one-click resume from checkpoint.
+17.7 X-10 and X-11 — Check before accepting a run
+Check
+Refuse with this message
+Source PDF path exists, is under an allowed root, starts with %PDF-
+“Plan file not found or not a PDF — re-attach the plan”
+At least one page classified as a roof plan
+“No roof-plan page detected — choose the page manually”
+Project exists and is not archived
+“Project not found”
+Engine pin hashes match the receipt
+“Engine files changed since last release — run the release check”
+Profile names and model/effort resolve for each engine
+“Setting X is not valid for engine Y”
+Codex sign-in valid and a quota probe succeeds
+“AI account unavailable — runs will start when it recovers”
+NAS mounted and writable
+“Network storage unavailable”
+
+17.8 X-13 — Atomic manifest writes
+def write_manifest(path, data):
+tmp = path.with_suffix('.json.tmp')
+with open(tmp, 'w') as f:
+json.dump(data, f, indent=2)
+f.flush(); os.fsync(f.fileno())
+if path.exists():
+shutil.copy2(path, path.with_suffix('.json.prev'))
+os.replace(tmp, path) # atomic on the same filesystem
+On CIFS, os.replace is atomic only within the same share; keep the temp file in the same folder. Once X-23 is in place, write locally and copy on completion.
+17.9 X-16 — Pause instead of fail on quota
+Classify “You've hit your usage limit”, insufficient_quota, credit_balance_exhausted and sign-in refresh failures as paused_quota, not error.
+Stop admitting new runs while paused; show a banner with the reason.
+Probe every 10–15 minutes; on success resume paused runs from their last checkpoint, oldest first.
+Move takeoffs off the personal ChatGPT account onto a business or API account with spend limits and usage reporting; keep a second account for overnight batches.
+Record tokens used per stage in the manifest so cost becomes measurable.
+18. Target configuration values
+Starting values. Tune them using the measurements from X-19.
+Setting
+Current (PROD)
+Proposed
+Fix
+TRT_BATCHER_MAX_CONCURRENT_TAKEOFFS
+20
+4–6 (measure CPU, RAM, quota)
+X-05
+Admission backstop (queue limit)
+500
+50
+X-05
+TRT_CODEX_REASONING_EFFORT / TRT_REASONING_EFFORT
+max
+xhigh (per comments); max only for named stages
+X-05
+TRT_BATCHER_CODEX_TIMEOUT_S
+0 (none)
+Replaced by stall detection
+X-09
+TAKEOFF_STAGE_TIMEOUT
+0 (none)
+21600 (6 h) per stage
+X-09
+TRT_STALL_MINUTES (new)
+—
+45
+X-09
+Whole-run ceiling (new)
+—
+24 h
+X-09
+TRT_DETACHED_STAGE_MAX_CORRECTIONS
+1
+3
+X-15
+TRT_DETACHED_CODEX_SANDBOX_MODE
+danger-full-access
+Container / workspace-write
+X-08
+TRT_TRUSTED_LOCAL (new) / DOT_ALLOW_TRUSTED_LOCAL
+on (implicit) / true
+0 / false
+X-03
+DEV TRT_DB_PATH
+~/trt_data/trt.db (live)
+~/trt_dev_data/trt.db
+X-04
+PROD DOT_DB_PATH
+unset (inside trt.db)
+~/trt_data/dot.db
+X-04
+SQLite journal / busy timeout
+delete / 5 s
+WAL / 15 s
+X-04
+--host
+0.0.0.0
+Firewalled now; 127.0.0.1 behind TLS proxy later
+X-06
+MIN_PASSWORD_LEN
+6
+12
+X-06
+Login throttling
+none
+5 attempts / 15 min per user and per IP
+X-06
+TRT_PDF_ROOT
+includes ~/Downloads
+managed store + NAS roots only
+X-21, X-25
+TRT_SMS_WEBHOOK_URL
+unset
+stable named-tunnel hostname
+X-26
+Uvicorn --log-level
+warning
+info, with rotation
+X-12
+Dashboard poll interval
+5 s, all tabs
+15–30 s, visible tab only, back-off
+X-17
+
+19. Success measures and risk register
+19.1 How we will know it worked
+Measure
+Now
+Target in 1 month
+Target in 3 months
+Usable production runs
+25% (Sep)
+≥ 60%
+≥ 85%
+Clean production runs
+1–5%
+≥ 20%
+≥ 50%
+Runs killed by restarts
+35 PROD (Jul–Sep)
+0 planned restarts with active runs
+0 (workers separate)
+Runs failing on AI quota
+16 PROD
+0 (paused, not failed)
+0
+Longest run
+520 h
+≤ 24 h
+≤ 12 h
+Cancellations after admission due to bad source
+~56
+≤ 5 per month
+≈ 0
+Unreadable/empty manifests
+103 / 6
+0 new
+0 new; legacy reconciled
+Uncommitted changes on PROD
+244
+0
+0
+Hand repairs of the live database
+≥ 6 episodes
+0 unscripted
+0 unscripted
+Internal files reachable without login
+Many
+0
+0
+Swallowed errors in startup/supervisor/housekeeping
+Many
+0
+Back-end except: pass < 20
+Token cost per run
+Not recorded
+Recorded
+Reported monthly
+
+19.2 Risk register
+Risk
+Likelihood
+Impact
+Mitigation
+Prompt injection or model error lets an agent read secrets or act as admin
+Medium
+Severe
+X-08, X-03 in weeks 1–3; rotate credentials after sandboxing
+Competitor or public download of price lists and prompt kit
+High while open
+High
+X-02 in week 1
+DEV change corrupts live projects
+Medium
+High
+X-04 in week 1
+Live server disk or host failure with uncommitted code
+Low–Medium
+Severe
+X-01 remote push in week 1; regular verified backups
+Quota exhaustion stops all estimating
+High
+High
+X-05, X-16
+Fixes cause regressions on a system with no tests in the loop
+Medium
+Medium
+Working copy first; X-27 CI gate; small commits
+Work keeps bypassing the Batcher (manual tracing)
+Observed in Sep–Oct
+Medium
+Restore trust with Phase 0–1 results; ask estimators (Q3)
+Restore depends on files not in the backup
+Certain today
+High in a disaster
+X-18; documented Codex sign-in recreate step
+Key person / agent dependency (“the friend”, agent-authored code)
+Medium
+Medium
+Named owners and reviewers; ops docs in the repo
+
+Credential rotation. Because the agents have had unsandboxed access to every credential for months, once X-08 and X-03 are in place, rotate the OpenAI, JobNimbus, T3, Twilio and Telegram secrets, re-issue Microsoft 365 mailbox consents, reset user sessions, and re-key Site Intelligence backups. This is precautionary; there is no evidence of misuse.
+Part IV — 20. Open questions
+These answers would change the plan. Each needs an owner.
+☐ Were the 90 missing project folders from August deleted or renamed on the NAS, or only left out of the backup?
+☐ Were the 18 missing 22 July re-runs deliberately deleted? _deleted_runs has only 2 entries.
+☐ Do estimators treat “complete with issues” runs as usable? If yes, the effective success rate is the usable rate, not the clean rate.
+☐ Why did production runs nearly stop in September and October (32 and 2) while 127 Tracer projects were created in September? Did work move to manual tracing or to the 8791 takeoff app?
+☐ Which local scripts or monitors depend on the loopback login bypass?
+☐ Does the live ARM64 host have Docker and the alpine:3.20 image? Can the AppArmor user-namespace restriction be relaxed for a dedicated profile so Codex's own sandbox works?
+☐ Is DEV ever used for real takeoffs against the shared database? Can it move to a nightly copy?
+☐ Can a user or an AI-written file set a project's source PDF path? (Decides whether M3 is exploitable.)
+☐ What schedules the leftover monitor that logs “unavailable=19”?
+☐ Is TRT_HOUSEKEEPING_ENABLED set anywhere? It deletes deliverables after 45 days and swallows its errors.
+☐ Where, if anywhere, is TRT_SMS_WEBHOOK_URL set? Are inbound SMS confirmations working today?
+☐ Were the takeoff auth file and tunnel scripts deliberately left out of the backup, and how would they be recreated?
+☐ Who is “the friend” behind most production setting changes, and who should approve them going forward?
+☐ Is the office LAN trusted? Is a TLS reverse proxy acceptable?
+☐ Is the 20-slot limit backed by measured CPU, RAM and quota headroom?
+☐ Is token and cost data available from the OpenAI/ChatGPT dashboards for July–October?
+☐ Who will own and review each fix group (code, operations, security, data)?
+21. Limits of this investigation
+Snapshot only. Everything comes from the 12 October backup; changes on the live server since then are not reflected.
+Read-only. No fix was applied or tested; effort estimates are judgements, not measurements.
+Front-end coverage. REA covered the separate script files but not the two large inline pages, which were checked by code search. Runtime behaviour (actual request rates, browser throttling) was not observed.
+Remote exposure inferred. That internal files are reachable by remote users was read from the access code and confirmed only from the machine itself.
+No cost data. Token use and cost per run are not recorded anywhere in the data.
+No stage timings. Per-stage durations were not extracted, so the throughput ranking in section 7 is by evidence of impact.
+NAS copy./mnt/synology was the backup's static copy; the live NAS was not reachable.
+Clean-run chart values for July–September (5%, 1%, 3%) come from the run-history report.
+Working copy deleted. The restored system was removed on 15–16 October 2026; any re-check needs a new restore.
+22. Appendices
+22.1 Glossary
+Term
+Meaning
+Run
+One Batcher job taking one or more projects through the takeoff engine
+Manifest
+run_manifest.json, the run's status record
+Usable / OK
+Status complete, including complete_with_issues
+Clean
+Status complete with no issues recorded
+Blocked
+Stopped by a gate before producing output
+Producer
+The AI agent that creates takeoff output for a stage
+Watchman
+The AI reviewer that checks producer output, already sandboxed in Docker
+Release gate
+A deterministic check (geometry, schema, reconciliation) that blocks bad output
+Pin / repin
+Recording SHA hashes of engine files; repinning updates them after a change
+Trusted-local
+The rule that treats loopback requests without a Cloudflare header as administrator
+WAL
+Write-ahead logging, a SQLite mode that lets readers and a writer work at the same time
+CIFS
+The Windows file-sharing protocol used to mount the Synology NAS
+REA
+Reverse Engineer Anything, the static analysis tool used on the front end
+Codex CLI
+The command-line AI agent used for takeoff stages, signed in with a ChatGPT account
+
+22.2 Ports and services
+Unit / service
+Port
+Notes
+trt-prod-v1
+8771
+PROD dashboard and Tracer
+trt-dev-8770
+8770
+DEV dashboard and Tracer
+trt-takeoff-8791
+8791
+Takeoff app, bound to 127.0.0.1; needs ~/trt_takeoff_auth.json
+trt-tunnel / trt-takeoff-tunnel
+—
+Cloudflare quick tunnels for DEV and the takeoff app
+trt-si-volume, -postgres, -objects, -scanner, -signatures, -backup.timer
+59000/59001 and others
+Site Intelligence stack
+trt-clients-prospector.timer, trt-clients-inbox.timer
+—
+Client Management outreach and mailbox ingestion
+
+22.3 Evidence files (on the investigation PC)
+File
+Contents
+C:\WSL\analysis\failures-and-history.md
+Run history, failure modes, data integrity, process
+C:\WSL\analysis\config-code-ops.md
+18 security, reliability and code findings with file:line evidence
+C:\WSL\analysis\frontend-rea.md
+REA front-end analysis, evidence IDs, endpoint map
+C:\WSL\analysis\scripts\
+The read-only scripts and raw outputs behind every number
+C:\WSL\RESUME.md
+Restore steps, safety measures and how to resume
+C:\WSL\*.sh, *.ps1
+Restore, placement, x86 swap and safety scripts — reusable for the next restore
+
+22.4 Rebuilding the working copy
+Download the private release full-backup-2026-10-12 (repository tarrantbot-ops/TarrantAgent) — 91 parts, 167 GB — with C:\WSL\download-parts.ps1. Allow about 440 GB free during the restore.
+Create a WSL2 Debian 13 system with systemd and a tarrantagent user (uid/gid 1000).
+Extract with trt-extract.sh, verify with the backup's verify_saved_files.py, place files with trt-place.sh.
+Swap ARM64 binaries with trt-si-swap.sh; rebuild Python with build-pyenv.sh.
+Apply trt-local-safety.sh and trt-hold-autostart.shbefore first start, so nothing emails, texts, tunnels or launches paid runs.
+Start DEV only; create a git branch immediately so every fix is a reviewable diff.
+Delete the downloaded parts once verified; when finished, wsl --unregister trt.
+22.5 Example runs referenced
+Run
+Why it matters
+TRT_BATCH_20260723_174534_f33bf6cb
+Longest run: 520 hours, eventually completed
+TRT_BATCH_20260826_172852_e27d5b99 (+2 siblings)
+Errored after ~184 hours each
+TRT_BATCH_20261012_131716_de617549
+Latest PROD run; failed on Codex sign-in refresh
+TRT_BATCH_20260810_152750_fc4ebe25
+Engine hash mismatch on promotion day
+TRT_BATCH_20260804_150354_ee3b665a
+Perimeter geometry QA failure
+TRT_BATCH_20260815_082200_c201fac4
+No roof-plan page found
+TRT_BATCH_20260826_145538_a2a86844
+Killed by a server restart
+TRT_BATCH_20260727_112346_5861fdcb
+Zero-byte manifest
+TRT_BATCH_20260929_102514_e282e620
+Commercial run with manifest under Residential
+TRT_BATCH_20260722_052745_260a0166
+Only surviving run of the 19 the leftover monitor watches; empty manifest
+

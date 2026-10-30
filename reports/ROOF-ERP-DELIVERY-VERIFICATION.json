@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-16",
+  "market": "US first; Sage-informed accounting depth",
+  "capability_families": 160,
+  "acceptance_scenarios": 40,
+  "phases": 12,
+  "sage_table_review_rows": 392,
+  "sage_sdk_review_rows": 2340,
+  "source_review_status": "Checklist generated; individual rows remain pending, not claimed reviewed.",
+  "checked_local_links": 43,
+  "documents": [
+    {
+      "file": "ROOF-ERP-MASTER-BUILD-PROMPT-V2.md",
+      "words": 12065,
+      "sha256": "bb7a1248b0ade5d1c63340b5367112cdc06c6b008dfd578152ad117ec1d27501"
+    },
+    {
+      "file": "ROOF-ERP-RESEARCH-AND-SOURCE-ASSESSMENT.md",
+      "words": 1926,
+      "sha256": "5bbfbe4e975114f0ea2c896d4281638c5b9b003d3467f747cc93defb936667cd"
+    },
+    {
+      "file": "ROOF-ERP-PHASE-EXECUTION-PROMPTS.md",
+      "words": 2141,
+      "sha256": "5bf22dcd43a0b87f78b017f095223f5fe846cfee28427f8f2b3e5c7863c77105"
+    }
+  ],
+  "final_register_checks": {
+    "unique_requirement_ids": 160,
+    "acceptance_references_valid": true,
+    "required_fields_populated": true,
+    "authored_markdown_local_links_checked": 51,
+    "document_hashes_rechecked": true
+  },
+  "reader_browser_checks": {
+    "engine": "Installed Chrome, headless Playwright",
+    "desktop_viewport": "1440x1000",
+    "mobile_viewport": "390x844",
+    "headings_and_navigation_entries": 69,
+    "all_123_links_inspected": true,
+    "missing_local_links": 0,
+    "broken_navigation_anchors": 0,
+    "page_errors": 0,
+    "desktop_horizontal_overflow": false,
+    "mobile_horizontal_overflow": false,
+    "screenshots_visually_reviewed": true,
+    "pdf_pagination_not_verified": true
+  },
+  "task_boundary": "Documentation and reader only. No product tests rerun, live integrations connected, source rows individually reviewed, books migrated, or product deployed."
+}

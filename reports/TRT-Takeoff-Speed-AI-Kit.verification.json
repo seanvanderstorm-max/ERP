@@ -1,0 +1,12 @@
+{
+  "archive": "C:\\Users\\Sean\\Documents\\ChatGPT\\Project Breakdown\\reports\\TRT-Takeoff-Speed-AI-Kit.zip",
+  "files": 63,
+  "source_files": 52,
+  "compressed_bytes": 522493,
+  "uncompressed_bytes": 819625,
+  "sha256": "336ad94067e700f089b78203632b1ba175c21cea5bd3d477edd2efdb08399abd",
+  "crc_verified": true,
+  "all_payload_hashes_verified": true,
+  "narrow_credential_pattern_matches": 0,
+  "caveat": "Static references only; no TRT implementation or runtime benchmark performed"
+}
