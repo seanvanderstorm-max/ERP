@@ -28,6 +28,32 @@ test('private document routes reject anonymous access before reading content',as
   }finally{await app.close();await db.close();}
 });
 
+test('document storage adapters receive canonical private tenant and entity object keys',async()=>{
+  const {privateDocumentObjectRef,postgresContentStore,uploadDocument,downloadDocument}=await import('../src/documents/service.js');
+  const db=await setupDatabase();
+  try{
+    const job=await jobFixture(db.pool),ctx=documentContext,refs:Parameters<typeof postgresContentStore.put>[1][]=[];
+    const store={
+      async put(client:Parameters<typeof postgresContentStore.put>[0],ref:Parameters<typeof postgresContentStore.put>[1],bytes:Buffer){
+        refs.push(ref);return postgresContentStore.put(client,ref,bytes);
+      },
+      async get(client:Parameters<typeof postgresContentStore.get>[0],ref:Parameters<typeof postgresContentStore.get>[1]){
+        refs.push(ref);return postgresContentStore.get(client,ref);
+      },
+    };
+    const uploaded=await uploadDocument(db.pool,ctx,{jobId:job.id,key:'tenant-key-contract',filename:'scope.png',mediaType:'image/png',bytes:png},
+      {store,scanner:{name:'scope-contract-test',async scan(){return 'clean';}}});
+    await downloadDocument(db.pool,ctx,job.id,uploaded.result.document.id,uploaded.result.version.id,{store});
+    assert.equal(refs.length,2);
+    const expected=`v1/tenants/${ctx.tenantId.toLowerCase()}/entities/${ctx.entityId.toLowerCase()}/document-content/${refs[0]!.objectId}`;
+    assert.equal(refs[0]!.key,expected);assert.equal(refs[1]!.key,expected);
+    const otherTenant=privateDocumentObjectRef(tenantBWriter,refs[0]!.objectId);
+    const otherEntity=privateDocumentObjectRef(tenantAOtherEntity,refs[0]!.objectId);
+    assert.notEqual(otherTenant.key,expected);assert.notEqual(otherEntity.key,expected);
+    assert.throws(()=>privateDocumentObjectRef(ctx,'../../shared/object'),{code:'CONTENT_INTEGRITY'});
+  }finally{await db.close();}
+});
+
 test('parallel connections serialize document retries and revisions; integrity failures fail closed',async()=>{
   const {uploadDocument,downloadDocument,postgresContentStore}=await import('../src/documents/service.js');
   const db=await setupDatabase(),workers=new Pool({connectionString:databaseEnvironment().databaseUrl,max:4});

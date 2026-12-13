@@ -1,7 +1,7 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,CalendarClock,ClipboardCheck,Plus,RefreshCw} from 'lucide-react';
 import PrivateDocuments from './PrivateDocuments.jsx';
-import {inspectionLocalTime,resolveInspectionTime} from './lib/inspection-time.mjs';
+import {inspectionLocalTime,resolveEditedTime,savedOccurrence} from './lib/inspection-time.mjs';
 
 const can=(ctx,g)=>ctx.grants.includes(g),closed=r=>['completed','cancelled'].includes(r.state);
 const Label=({children})=><span className="protected-label">{children}</span>;
@@ -22,7 +22,7 @@ function ScheduleFields({values,setValues,inspectors,branchId}){
  <div className="protected-form-row"><label><Label>Inspector</Label><select aria-label="Inspector" required value={values.inspectorId} onChange={e=>change('inspectorId',e.target.value)}><option value="">Choose inspector</option>{inspectors.filter(i=>i.branchIds.includes(branchId)).map(i=><option key={i.id} value={i.id}>{i.label}</option>)}</select></label><label><Label>Local appointment time</Label><input type="datetime-local" required min="2000-01-01T00:00" max="2099-12-31T23:59" value={values.localTime} onChange={e=>change('localTime',e.target.value)}/></label></div>
  <div className="protected-form-row"><label><Label>Appointment timezone</Label><select aria-label="Appointment timezone" value={values.timeZone} onChange={e=>change('timeZone',e.target.value)}>{[...new Set([...zones,values.timeZone])].map(z=><option key={z}>{z}</option>)}</select></label><label><Label>Repeated clock time</Label><select aria-label="Repeated clock time" value={values.occurrence} onChange={e=>change('occurrence',e.target.value)}><option value="">Choose only if clocks repeat</option><option value="earlier">Earlier occurrence</option><option value="later">Later occurrence</option></select></label></div><small>The appointment uses the selected timezone. A repeated local time needs an explicit occurrence.</small></>;
 }
-const schedulePayload=v=>({title:v.title,inspectorId:v.inspectorId,scheduledAt:resolveInspectionTime(v.localTime,v.timeZone,v.occurrence),timeZone:v.timeZone});
+const schedulePayload=v=>({title:v.title,inspectorId:v.inspectorId,scheduledAt:resolveEditedTime(v.localTime,v.timeZone,v.occurrence,v.original),timeZone:v.timeZone});
 function CreateInspection({leads,inspectors,checklist,data,api,onSaved,onCancel,onFailure}){
  const [leadId,setLeadId]=useState(leads[0]?.id??''),[values,setValues]=useState({title:'Roof and site inspection',inspectorId:'',localTime:'',timeZone:'America/Chicago',occurrence:''}),command=useCommand(api,onSaved,onFailure),heading=useRef();useEffect(()=>heading.current?.focus(),[]);
  const lead=leads.find(l=>l.id===leadId);
@@ -30,7 +30,7 @@ function CreateInspection({leads,inspectors,checklist,data,api,onSaved,onCancel,
 }
 function InspectionEditor({record,inspectors,api,onSaved,onFailure}){
  const local=inspectionLocalTime(record.scheduledAt,record.timeZone);
- const [values,setValues]=useState(()=>({title:record.title,inspectorId:record.inspectorId,localTime:local,timeZone:record.timeZone,occurrence:resolveInspectionTime(local,record.timeZone,'later')===record.scheduledAt?'later':'earlier'}));
+ const [values,setValues]=useState(()=>({title:record.title,inspectorId:record.inspectorId,localTime:local,timeZone:record.timeZone,original:record.scheduledAt,occurrence:savedOccurrence(record.scheduledAt,record.timeZone)}));
  const [findings,setFindings]=useState(()=>structuredClone(record.findings)),[answers,setAnswers]=useState(()=>structuredClone(record.answers)),[observedDate,setObservedDate]=useState(record.observedDate??''),[notes,setNotes]=useState(record.internalNotes),[state,setState]=useState(record.state),command=useCommand(api,onSaved,onFailure);
  const text=(key,label)=><label><Label>{label}</Label><textarea maxLength={4000} value={findings[key]} onChange={e=>setFindings(f=>({...f,[key]:e.target.value}))}/></label>;
  const measure=(index,key,value)=>setFindings(f=>({...f,measurements:f.measurements.map((m,i)=>i===index?{...m,[key]:value}:m)}));
@@ -64,7 +64,7 @@ function ChecklistSettings({checklist,api,onSaved,onFailure}){
 }
 export default function InspectionsWorkspace({api,ctx,scope,data,onFailure}){
  const [records,setRecords]=useState([]),[inspectors,setInspectors]=useState([]),[leads,setLeads]=useState([]),[checklist,setChecklist]=useState(null),[selected,setSelected]=useState(null),[history,setHistory]=useState([]),[status,setStatus]=useState('loading'),[error,setError]=useState(''),[mode,setMode]=useState('list'),[search,setSearch]=useState(''),[filter,setFilter]=useState(''),[version,setVersion]=useState(0),epoch=useRef(0),target=useRef(null),heading=useRef();
- const documentsApi=useMemo(()=>({documents:id=>api.documents(id,'inspections'),versions:(id,doc)=>api.versions(id,doc,'inspections'),upload:(id,file,key,doc)=>api.upload(id,file,key,doc,'inspections'),download:(id,doc,v)=>api.download(id,doc,v,'inspections'),retire:(id,doc)=>api.retire(id,doc,'inspections')}),[api]);
+ const documentsApi=useMemo(()=>({scanning:o=>api.scanning(o),documents:id=>api.documents(id,'inspections'),versions:(id,doc)=>api.versions(id,doc,'inspections'),upload:(id,file,key,doc)=>api.upload(id,file,key,doc,'inspections'),rescan:(id,doc,version,key)=>api.rescan(id,doc,version,key,'inspections'),download:(id,doc,v)=>api.download(id,doc,v,'inspections'),retire:(id,doc)=>api.retire(id,doc,'inspections')}),[api]);
  const load=useCallback(async()=>{const n=++epoch.current;setStatus('loading');setError('');setRecords([]);setSelected(null);setHistory([]);try{const [r,i,l,c]=await Promise.all([api.inspections(),api.inspectionInspectors(),can(ctx,'leads:read')?api.leads():[],api.inspectionChecklist()]);let selected=null,h=[];if(target.current){selected=await api.inspection(target.current);h=await api.inspectionHistory(target.current);}if(n!==epoch.current)return;setRecords(r);setInspectors(i);setLeads(l);setChecklist(c);setSelected(selected);setHistory(h);setVersion(v=>v+1);setStatus('ready');}catch(err){if(n===epoch.current){setError(err.message);setStatus('error');onFailure(err);}}},[api,ctx,onFailure]);
  useEffect(()=>{if(can(ctx,'inspections:read'))void load();return()=>{epoch.current++;};},[load,ctx]);useEffect(()=>{heading.current?.focus();},[selected?.id,mode,status]);
  if(!can(ctx,'inspections:read'))return <Notice>This session does not permit inspection access.</Notice>;

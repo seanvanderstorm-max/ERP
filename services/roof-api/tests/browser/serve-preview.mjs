@@ -17,7 +17,7 @@ import {registerWeb} from '../../dist/src/http/web.js';
 // Test-only local preview. Preserve existing synthetic records; never reset fixtures here.
 if(process.env.ROOF_BROWSER_SYNTHETIC!=='roof_phase1d_synthetic')throw Error('Explicit synthetic preview opt-in required');
 const cfg=databaseEnvironment(),url=new URL(cfg.databaseUrl);
-if(!cfg.testDatabase||url.hostname!=='127.0.0.1'||url.port!=='55439')throw Error('Marked loopback synthetic database required');
+if(!cfg.testDatabase||url.hostname!=='127.0.0.1'||url.port!==(process.env.ROOF_LOCAL_TEST_PORT??'55439'))throw Error('Marked explicitly configured loopback synthetic database required');
 const owner=new Pool({connectionString:cfg.migrationUrl}),pool=new Pool({connectionString:cfg.databaseUrl});
 let issuer,app,worker;
 try{

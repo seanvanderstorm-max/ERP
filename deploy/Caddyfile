@@ -1,8 +1,4 @@
 # Public front door for RoofUs. Only erp.seanharris.net is served; anything else gets 404.
-{
-	email {$CADDY_EMAIL:seanvanderstorm@gmail.com}
-}
-
 erp.seanharris.net {
 	encode zstd gzip
 	header {
@@ -29,4 +25,12 @@ erp.seanharris.net {
 
 :80, :443 {
 	respond 404
+}
+
+# Preserve the already-deployed authenticated gateway alongside RoofUs.
+ai-origin.seanharris.net {
+    reverse_proxy 172.20.0.1:8771 {
+        flush_interval -1
+        header_up X-Forwarded-For {remote_host}
+    }
 }

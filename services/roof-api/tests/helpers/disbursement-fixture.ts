@@ -3,7 +3,7 @@ import {shadowFixture} from './shadow-fixture.js';
 import {financeCommand} from '../../src/finance/service.js';
 import {disbursementCommand as command,disbursementRead as read} from '../../src/disbursements/service.js';
 /** A posted supplier bill (5,450 cents) plus a chart that also declares a bank account. */
-export async function disbursementFixture(db:{pool:Pool;owner:Pool},post=true){const f=await shadowFixture(db),day=f.sourceData.accountingDate;
+export async function disbursementFixture(db:{pool:Pool;owner:Pool},post=true,subcontractRetainage?:{rateBps:number;agreementReference:string}){const f=await shadowFixture(db,false,subcontractRetainage),day=f.sourceData.accountingDate;
  if(post){const e=(await f.createShadow('entry',f.entryData,'ap-entry')).result.record;await f.approveShadow(e.id,1,'ap-entry');await f.postShadow(e.id);}
  const chart:any=await f.getFinance(f.foundation.chart.id),chartData={...chart.data,accounts:[...chart.data.accounts,{code:'1000-BANK',name:'Declared operating bank',type:'asset',control:'bank',active:true,postable:true,parentCode:null},{code:'1300-UNAPPLIED-PAY',name:'Unapplied supplier payments',type:'asset',control:'none',active:true,postable:true,parentCode:null}]};
  await financeCommand(db.pool,f.writer,'revise',{reason:'Declare bank preparation control'},'d-chart-revise',chart.id,chart.revision);await financeCommand(db.pool,f.writer,'update',{data:chartData},'d-chart-update',chart.id,chart.revision+1);const ca=await f.acceptFinance(chart.id,chart.revision+2,'d-chart');

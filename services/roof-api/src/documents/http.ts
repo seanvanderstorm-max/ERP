@@ -3,9 +3,13 @@ import type {FastifyInstance,FastifyRequest} from 'fastify';
 import {requireGrant,uuidPattern,type RequestContext} from '../auth/context.js';
 import {ApiError} from '../domain/errors.js';
 import {listQuery} from '../http/schemas.js';
-import {uploadDocument,listDocuments,listVersions,downloadDocument,retireDocument,MAX_DOCUMENT_BYTES,type DocumentOptions} from './service.js';
+import {evidenceRecoveryBasis} from './recovery-basis.js';
+import {documentReviewUsage} from './review-usage.js';
+import {scannerAvailability,uploadDocument,rescanDocument,listDocuments,listVersions,downloadDocument,retireDocument,MAX_DOCUMENT_BYTES,type DocumentOptions} from './service.js';
 
 export function registerDocuments(app:FastifyInstance,pool:Pool,guard:(request:FastifyRequest)=>Promise<void>,context:(request:FastifyRequest)=>RequestContext,options:DocumentOptions){
+  app.get('/v1/documents/recovery-basis',{preHandler:guard},async(req,reply)=>reply.header('Cache-Control','private, no-store').send(await evidenceRecoveryBasis(pool,context(req))));
+  app.get('/v1/documents/scanning-availability',{preHandler:guard},async(req,reply)=>{requireGrant(context(req),'documents:read');return reply.header('Cache-Control','private, no-store').send({status:await scannerAvailability(options)});});
   for(const inspection of [false,true])app.register(async files=>{
     // Authentication and cookie CSRF run before the binary request body is buffered.
     files.addHook('onRequest',async request=>{await guard(request);const ctx=context(request),read=['GET','HEAD'].includes(request.method);requireGrant(ctx,read?'documents:read':request.method==='DELETE'?'documents:delete':'documents:upload');if(inspection){requireGrant(ctx,'inspections:read');if(!read)requireGrant(ctx,'inspections:update');}});
@@ -20,6 +24,7 @@ export function registerDocuments(app:FastifyInstance,pool:Pool,guard:(request:F
     const query=(request:FastifyRequest)=>{const q=request.query as {limit?:string;afterId?:string};return {limit:q.limit===undefined?undefined:Number(q.limit),afterId:q.afterId};};
     const base=inspection?'/v1/inspections/:ownerId/documents':'/v1/jobs/:ownerId/documents';
     const owner=(id:string)=>inspection?{inspectionId:id}:id;
+    if(!inspection)files.get(base+'/:documentId/versions/:versionId/review-usage',{schema:{params:params(['ownerId','documentId','versionId']),querystring:listQuery}},request=>{const p=request.params as Params;return documentReviewUsage(pool,context(request),p.ownerId,p.documentId,p.versionId,request.query as Record<string,any>);});
     files.get(base,{schema:{params:params(['ownerId']),querystring:listQuery}},request=>listDocuments(pool,context(request),owner((request.params as Params).ownerId),query(request)));
     for(const append of [false,true]){
       files.post(append?base+'/:documentId/versions':base,{bodyLimit:MAX_DOCUMENT_BYTES,schema:{params:params(append?['ownerId','documentId']:['ownerId']),querystring:{type:'object',additionalProperties:false}}},async(request,reply)=>{
@@ -32,6 +37,12 @@ export function registerDocuments(app:FastifyInstance,pool:Pool,guard:(request:F
       });
     }
     files.get(base+'/:documentId/versions',{schema:{params:params(['ownerId','documentId']),querystring:listQuery}},request=>{const p=request.params as Params;return listVersions(pool,context(request),owner(p.ownerId),p.documentId,query(request));});
+    files.post(base+'/:documentId/versions/:versionId/rescan',{schema:{params:params(['ownerId','documentId','versionId']),querystring:{type:'object',additionalProperties:false},body:{type:'object',additionalProperties:false,maxProperties:0}}},async(request,reply)=>{
+      const p=request.params as Params,key=request.headers['idempotency-key'];
+      if(typeof key!=='string')throw new ApiError('INVALID_REQUEST',400,'Idempotency-Key required');
+      const outcome=await rescanDocument(pool,context(request),owner(p.ownerId),p.documentId,p.versionId,revision(request),key,options);
+      return reply.code(outcome.replayed?200:201).send(outcome.result);
+    });
     files.get(base+'/:documentId/versions/:versionId/content',{schema:{params:params(['ownerId','documentId','versionId']),querystring:{type:'object',additionalProperties:false}}},async(request,reply)=>{
       const p=request.params as Params,result=await downloadDocument(pool,context(request),owner(p.ownerId),p.documentId,p.versionId,options);
       return reply.type('application/octet-stream').header('content-disposition',`attachment; filename="${result.version.filename}"`).header('content-security-policy',"sandbox; default-src 'none'").header('content-length',result.bytes.length).send(result.bytes);

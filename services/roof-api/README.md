@@ -1,4 +1,8 @@
-# RoofUs operational API — phased development through Phase 3C
+# RoofUs API · P12CU
+
+Start with the [current handoff](../../MODEL-HANDOFF-START-HERE.md) for Node 24, test setup and focused checks. SQL migrations run from source. The browser needs a separate build at the project root. The earlier development notes below describe the features as they arrived.
+
+## Historical development notes
 
 Implemented development foundation for synthetic Texas roofing records. The existing public React demo and calculation backend remain separate. See the [accepted implementation plan](../../docs/superpowers/plans/2026-10-16-roof-phase-1a-foundation.md) and [design](../../docs/rollout/PHASE-1A-DESIGN.md).
 
@@ -25,6 +29,7 @@ From this directory:
 npm ci
 ./scripts/setup-local-postgres.ps1
 node --env-file=.local/development.env scripts/prepare-isolated-tests.mjs
+# The full historical suite runs thousands of files. For focused checks see the root guide.
 npm test
 ```
 
@@ -40,7 +45,7 @@ npm test
 
 The local development env file and admin bootstrap credentials remain under ignored `.local/`. Do not copy them into application source, reports, exports, or logs. `npm test`, `npm migrate`, and seed/export scripts read the generated env file. Explicitly set process environment values take precedence. For an external isolated development instance, set separate `DATABASE_URL` and `MIGRATION_DATABASE_URL` with matching host/database and distinct users.
 
-The integration test helper additionally requires database name `roof_phase1a_test`, the matching database comment marker, and `ROOF_TEST_DATABASE=roof_phase1a_synthetic`. It resets only scoped fixtures in that marked database. It refuses to reset an inferred or unmarked database. The recovery helper is further limited to the workspace loopback cluster and separately marked restore database.
+The integration test helper requires `roof_phase2a_test`, its database comment and `ROOF_TEST_DATABASE=roof_phase2a_synthetic`. The preparation command creates this separate database from the local development configuration. It resets only scoped fixtures in that marked database. It refuses to reset an inferred or unmarked database. The recovery helper is further limited to the workspace loopback cluster and separately marked restore database.
 
 The operational migration expects the explicit `roof_ops_runtime` role to exist. Owner credentials must be able to create the `roof_ops` schema; runtime role must be `NOSUPERUSER NOBYPASSRLS`, not an owner. This development setup supplies both. Do not treat the unexecuted root financial SQL as this package's migration.
 

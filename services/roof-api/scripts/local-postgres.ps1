@@ -25,8 +25,16 @@ if ($Action -eq 'init') {
 }
 if (!(Test-Path $marker)) { throw 'Synthetic-only cluster marker is required.' }
 if ($Action -eq 'start' -or $Action -eq 'init') {
-  & (Join-Path $bin 'pg_ctl.exe') -D $data -l (Join-Path $base 'postgres.log') -w start
-  if ($LASTEXITCODE -ne 0) { throw 'pg_ctl start failed' }
+  # Wait only for pg_ctl. When output is redirected, the background postgres
+  # process can otherwise inherit PowerShell's pipe and stall role creation.
+  $logPath = Join-Path $base 'postgres.log'
+  $ctl = Start-Process -FilePath (Join-Path $bin 'pg_ctl.exe') -ArgumentList @(
+    '-D', ('"' + $data + '"'), '-l', ('"' + $logPath + '"'), '-w', 'start'
+  ) -WindowStyle Hidden -PassThru
+  try {
+    $ctl.WaitForExit()
+    if ($ctl.ExitCode -ne 0) { throw "pg_ctl start failed. Inspect $logPath" }
+  } finally { $ctl.Dispose() }
 }
 if ($Action -eq 'init') {
   $secrets = Get-Content (Join-Path $base 'admin.json') -Raw | ConvertFrom-Json

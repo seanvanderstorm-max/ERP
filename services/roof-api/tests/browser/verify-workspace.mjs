@@ -16,7 +16,7 @@ import {uploadDocument} from '../../dist/src/documents/service.js';
 
 // Explicit opt-in, marked local synthetic DB, loopback issuer. Never imported by application startup.
 if(process.env.ROOF_BROWSER_SYNTHETIC!=='roof_phase1d_synthetic')throw Error('Explicit synthetic browser-test opt-in required');
-const {chromium}=await import(process.env.ROOF_PLAYWRIGHT_MODULE??'file:///C:/Users/Sean/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
+const {chromium}=await import(process.env.ROOF_PLAYWRIGHT_MODULE??'playwright');
 const root=path.resolve('../..'),artifacts=path.join(root,'artifacts/browser/phase1d');await fs.mkdir(artifacts,{recursive:true});
 const db=await setupDatabase(),issuer=await testIssuer(),origin='http://127.0.0.1:8787';
 let app,browser,page;const report={checks:[],pageErrors:[]};
@@ -30,7 +30,7 @@ async function closeApp(){if(app){app.server.closeAllConnections();await app.clo
 async function signIn(page){await page.goto(origin);await page.getByRole('link',{name:'Sign in to RoofUs',exact:true}).click();await page.getByRole('heading',{name:'Your workspace',exact:true}).waitFor();}
 async function nav(page,name){if(await page.getByRole('button',{name:'Open navigation',exact:true}).isVisible())await page.getByRole('button',{name:'Open navigation',exact:true}).click();await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name,exact:true}).click();}
 try{
-  await start();browser=await chromium.launch({executablePath:process.env.ROOF_CHROME_PATH??'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+  await start();browser=await chromium.launch({executablePath:process.env.ROOF_CHROME_PATH ?? process.env.ROOF_CHROME,headless:true});
   const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>report.pageErrors.push(e.message));
   await page.goto(origin);await page.getByRole('heading',{name:'One workspace. Every roof.'}).waitFor();check('signed-out screen; no sample-data fallback');
   await signIn(page);check('OIDC browser login and scoped workspace');

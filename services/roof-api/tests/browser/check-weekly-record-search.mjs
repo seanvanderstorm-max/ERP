@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {measures} from '../../dist/src/operating-baselines/definitions.js';
+import {baselineExample} from '../../dist/tests/helpers/baseline-example.js';
+import {branchAId} from '../../dist/tests/helpers/principals.js';
+
+export async function checkWeeklyRecordSearchBrowser({phase,key,db,login,errors}){
+  const m=measures.find(item=>item.key===key),fixture=await baselineExample(db,m,true);
+  const {page}=await login('weekly-record-reviewer');
+  await page.getByText('Operating baselines',{exact:true}).click();
+  await page.getByLabel('Operating branch').selectOption(branchAId);
+  await page.getByLabel('Operating measure',{exact:true}).selectOption(key);
+  await page.getByLabel('Operating cutoff date').fill('2025-02-07');
+  await page.getByText('Compare operating weeks',{exact:true}).click();
+  await page.getByText('Review against a time target',{exact:true}).click();
+  await page.getByLabel('Target duration').fill(m.to?'3':'42');
+  await page.getByRole('button',{name:'Review time target',exact:true}).click();
+  const region=page.getByRole('region',{name:'Time target results'});
+  await region.getByLabel('Week to inspect').selectOption('previous');
+  await region.getByRole('combobox',{name:/^Observation outcome/}).selectOption('all');
+  await region.getByRole('button',{name:'Group by record'}).click();
+  const summary=region.getByRole('region',{name:'Weekly record summary'});
+  const input=summary.getByRole('searchbox',{name:'Find a record'}),list=summary.getByRole('list',{name:'Records by total time over target'});
+  const caption=await list.getByRole('button').innerText();
+  const term=caption.startsWith('PO-')?caption.split(' · ')[0].toLowerCase():fixture.id.toUpperCase();
+  await input.fill('missing-'+fixture.id);await input.press('Enter');
+  await summary.getByText(/0 records · 0 observations matching/).waitFor();
+  await input.fill(term);await summary.getByRole('button',{name:'Search records'}).click();
+  await summary.getByText(m.to?/1 record · 2 observations matching/:/1 record · 1 observation matching/).waitFor();
+  await list.getByRole('button').click();
+  await summary.getByText('Source revisions',{exact:true}).first().click();
+  await summary.getByRole('list',{name:'Retained source revisions'}).waitFor();
+  await summary.getByRole('button',{name:'Back to records'}).click();
+  assert.equal(await input.inputValue(),term);
+  await list.getByText('Record '+fixture.id,{exact:true}).waitFor();
+  await summary.getByRole('button',{name:'Clear search'}).click();
+  assert.equal(await input.inputValue(),'');
+  await summary.getByText(m.to?'1 record · 2 observations':'1 record · 1 observation',{exact:true}).waitFor();
+  await input.fill('old search');await region.getByLabel('Week to inspect').selectOption('selected');
+  assert.equal(await input.inputValue(),'');assert.deepEqual(errors,[]);
+  if(phase==='P9ANC')assert.ok(await summary.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Search overflowed the phone');
+  console.log(phase+' signed-in Chromium searched weekly records for '+m.title+', checked empty results, opened source revisions and restored the search.');
+}

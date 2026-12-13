@@ -1,0 +1,2 @@
+import {invoiceHistoryFixture} from './invoice-collection-history.js';import {holdInvoice} from './hold-invoice.js';
+export async function operatingExceptions(db:Parameters<typeof invoiceHistoryFixture>[0]){const d=await invoiceHistoryFixture(db);const dispute=await holdInvoice(db.pool,d);return {...d,dispute};}

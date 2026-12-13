@@ -50,12 +50,12 @@ if [[ "$action" == "init" ]]; then
   OWNER=$(sed -n 's/.*"ownerPassword":"\([0-9a-f]*\)".*/\1/p' "$BASE/admin.json")
   RUNTIME=$(sed -n 's/.*"runtimePassword":"\([0-9a-f]*\)".*/\1/p' "$BASE/admin.json")
   export PGPASSWORD="$ADMIN"
-  P="$PGBIN/psql -h 127.0.0.1 -p $PORT -U postgres -v ON_ERROR_STOP=1"
-  $P -d postgres -c "CREATE ROLE roof_ops_owner LOGIN PASSWORD '$OWNER' NOSUPERUSER NOBYPASSRLS" \
+  P=("$PGBIN/psql" -h 127.0.0.1 -p "$PORT" -U postgres -v ON_ERROR_STOP=1)
+  "${P[@]}" -d postgres -c "CREATE ROLE roof_ops_owner LOGIN PASSWORD '$OWNER' NOSUPERUSER NOBYPASSRLS" \
      -c "CREATE ROLE roof_ops_runtime LOGIN PASSWORD '$RUNTIME' NOSUPERUSER NOBYPASSRLS" \
      -c 'CREATE DATABASE roof_phase1a_test OWNER roof_ops_owner' -c 'CREATE DATABASE roof_phase1a_restore OWNER roof_ops_owner' >/dev/null
-  $P -d roof_phase1a_test -c 'REVOKE CREATE ON SCHEMA public FROM PUBLIC' -c "COMMENT ON DATABASE roof_phase1a_test IS 'roof_phase1a_synthetic'" >/dev/null
-  $P -d roof_phase1a_restore -c 'REVOKE CREATE ON SCHEMA public FROM PUBLIC' -c "COMMENT ON DATABASE roof_phase1a_restore IS 'roof_phase1a_synthetic_restore'" >/dev/null
+  "${P[@]}" -d roof_phase1a_test -c 'REVOKE CREATE ON SCHEMA public FROM PUBLIC' -c "COMMENT ON DATABASE roof_phase1a_test IS 'roof_phase1a_synthetic'" >/dev/null
+  "${P[@]}" -d roof_phase1a_restore -c 'REVOKE CREATE ON SCHEMA public FROM PUBLIC' -c "COMMENT ON DATABASE roof_phase1a_restore IS 'roof_phase1a_synthetic_restore'" >/dev/null
   unset PGPASSWORD
   echo "Synthetic cluster initialised on 127.0.0.1:$PORT; env in .local/development.env"
 fi

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setupDatabase} from './helpers/database.js';
+import {documentReviewFixture} from './helpers/document-review.js';
+import {rescanDocument,listVersions} from '../src/documents/service.js';
+import {receiptScanner} from './helpers/material-receipt-fixture.js';
+test('P9HX controlled rescan retries recover one new verdict and retain the original',async()=>{const db=await setupDatabase();try{const f=await documentReviewFixture(db),q=f.quarantine;
+ const scan=(options:any)=>rescanDocument(db.pool,f.writer,f.job.id,q.document.id,q.version.id,q.document.revision,'queue-rescan-'+q.version.id,options);
+ await assert.rejects(scan({}),{code:'DOCUMENT_SCANNER_UNAVAILABLE'});const checked=await scan({scanner:receiptScanner});const again=await scan({scanner:receiptScanner});assert.equal(again.result.version.id,checked.result.version.id);
+ const versions=(await listVersions(db.pool,f.writer,f.job.id,q.document.id)).records;assert.deepEqual(versions.map(v=>v.scanState).sort(),['clean','quarantined']);
+ }finally{await db.close();}});

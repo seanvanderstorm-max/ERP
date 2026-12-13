@@ -1,12 +1,8 @@
-# Current RoofUs developer setup
-
-[Download the P12CU source archive](https://github.com/seanvanderstorm-max/ERP/raw/refs/heads/main/RoofUs-Source-P12CU-2026-12-12.zip) and extract it into a new folder. **Run the commands inside the extracted RoofUs folder.** The loose repository files predate P12CU.
-
 # RoofUs developer handoff · P12CU
 
-**December 12, 2026** · [Live sign-in](https://erp.seanharris.net/workspace) · [Hosted demo](https://erp.seanharris.net/demo) · Release history inside the ZIP at `docs/rollout/PHASE-12CU-RELEASE-HISTORY.md`
+**December 12, 2026** · [Live sign-in](https://erp.seanharris.net/workspace) · [Hosted demo](https://erp.seanharris.net/demo) · [Deployed baseline](docs/rollout/PHASE-12CU-RELEASE-HISTORY.md)
 
-Use a new directory for this checkout or ZIP. Mixing it with P9BRN can leave old modules and compiled tests behind. Start at the top-level `package.json`. GitHub's Download ZIP adds a folder above the source. Node 24 and npm are required. These steps were checked on Windows using Node 24.21.0 and npm 11.19.0.
+Clone the repository into an empty directory and work from its root. You can leave both ZIP files untouched. Avoid overlaying older snapshots on the checkout. Node 24 and npm are required. These steps were checked on Windows using Node 24.21.0 and npm 11.19.0.
 
 ## 1. Start with the web app
 
@@ -89,4 +85,3 @@ If an error persists, share the operating system, Node and npm versions, exact c
 - `docs` contains product documentation and historical records. This developer package excludes the owner's private closeout evidence and original production state.
 
 The live application remains on P12CU. Developer setup fixes in this handoff do not authorize real company data, external integrations or accounting cutover.
-

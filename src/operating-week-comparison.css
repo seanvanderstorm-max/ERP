@@ -1,0 +1,26 @@
+.operating-week-comparison table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.operating-week-comparison caption {
+  padding-block: .5rem;
+  text-align: left;
+}
+
+@media (max-width: 650px) {
+  .operating-week-comparison {
+    overflow-wrap: anywhere;
+  }
+  .operating-week-comparison table {
+    table-layout: fixed;
+  }
+  .operating-week-comparison :is(td, th) {
+    padding: .5rem .25rem;
+    white-space: normal;
+    vertical-align: top;
+  }
+  .operating-week-comparison th:first-child {
+    width: 35%;
+  }
+}

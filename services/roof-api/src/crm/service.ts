@@ -1,4 +1,5 @@
 import {createHash,randomUUID} from 'node:crypto';
+import {leadListColumns} from './lead-list.js';
 import type {Pool,PoolClient} from 'pg';
 import {requireGrant,uuidPattern,type RequestContext} from '../auth/context.js';
 import {withScope} from '../db/scope.js';
@@ -48,8 +49,8 @@ async function candidates(c:PoolClient,ctx:RequestContext,p:Values){
  requireGrant(ctx,'leads:read',p.branchId);
  return (await c.query(`SELECT id,title,stage_code,revision FROM roof_ops.lead WHERE tenant_id=$1 AND entity_id=$2 AND branch_id=$3 AND customer_id=$4 AND property_id=$5 AND stage_code NOT IN('won','lost') ORDER BY id LIMIT 100`,[...scope(ctx),p.branchId,p.customerId,p.propertyId])).rows.map(mapRow);
 }
-async function history(c:PoolClient,ctx:RequestContext,action:string,before:Values|null,after:Values,note='',stage=false){
- const id=randomUUID();await c.query('INSERT INTO roof_ops.lead_activity(tenant_id,entity_id,id,lead_id,stage_code,action,note,actor,request_id,before_snapshot,after_snapshot) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)',[...scope(ctx),id,stage?null:after.id,stage?after.code:null,action,note,ctx.subject,ctx.requestId,before,after]);return id;
+async function history(c:PoolClient,ctx:RequestContext,action:string,before:Values|null,after:Values,note='',stage=false,contact?:{channel:string;outcome:string},correctsId?:string){
+ const id=randomUUID();await c.query('INSERT INTO roof_ops.lead_activity(tenant_id,entity_id,id,lead_id,stage_code,action,note,actor,request_id,before_snapshot,after_snapshot,contact_channel,contact_outcome,corrects_contact_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)',[...scope(ctx),id,stage?null:after.id,stage?after.code:null,action,note,ctx.subject,ctx.requestId,before,after,contact?.channel??null,contact?.outcome??null,correctsId??null]);return id;
 }
 export async function crmRead(pool:Pool,ctx:RequestContext,kind:'stages'|'owners'|'leads'|'lead'|'activities'|'duplicates',query:Values={}){
  requireGrant(ctx,'leads:read');
@@ -66,11 +67,11 @@ export async function crmRead(pool:Pool,ctx:RequestContext,kind:'stages'|'owners
   }
   const limit=Number(query.limit??100);if(!Number.isInteger(limit)||limit<1||limit>100)invalid('Invalid list limit');
   if(query.afterId)uuid(query.afterId);
-  const r=await c.query(`SELECT *,to_char(due_date,'YYYY-MM-DD') AS due_date FROM roof_ops.lead WHERE branch_id=ANY($1::uuid[]) AND ($2::uuid IS NULL OR id>$2) ORDER BY id LIMIT $3`,[ctx.branchIds,query.afterId??null,limit+1]);
+  const r=await c.query(`SELECT ${leadListColumns} FROM roof_ops.lead l WHERE l.branch_id=ANY($1::uuid[]) AND ($2::uuid IS NULL OR l.id>$2) ORDER BY l.id LIMIT $3`,[ctx.branchIds,query.afterId??null,limit+1]);
   const records=r.rows.slice(0,limit).map(mapRow);return {records,nextCursor:r.rows.length>limit?records.at(-1)!.id:null};
  });
 }
-export async function crmCommand(pool:Pool,ctx:RequestContext,action:'create'|'update'|'note'|'stage.configure',input:Values,key:string,id?:string,revision?:number){
+export async function crmCommand(pool:Pool,ctx:RequestContext,action:'create'|'update'|'note'|'contact'|'contact.correct'|'callback.offer'|'callback.accept'|'callback.cancel'|'callback.reschedule'|'stage.configure',input:Values,key:string,id?:string,revision?:number){
  const grant=action==='stage.configure'?'leads:configure':action==='create'?'leads:create':'leads:update';requireGrant(ctx,grant);requireGrant(ctx,'leads:read');
  if(typeof key!=='string'||!key.trim()||key.length>200||key.trim()!==key||/[\x00-\x1f\x7f]/.test(key))invalid('Valid Idempotency-Key required');
  if(action!=='create'&&(!Number.isSafeInteger(revision)||revision!<1))invalid('Positive If-Match revision required');
@@ -78,6 +79,24 @@ export async function crmCommand(pool:Pool,ctx:RequestContext,action:'create'|'u
  if(action==='stage.configure'){
   if(!stages.includes(String(id))||!input||Object.keys(input).sort().join(',')!=='enabled,label,position'||typeof input.enabled!=='boolean'||!Number.isInteger(input.position)||input.position<0||input.position>1000)invalid('Invalid stage settings');
   p={label:text(input.label,80,true),position:input.position,enabled:input.enabled};
+ }else if(action==='callback.reschedule'){
+  if(!input||Object.keys(input).sort().join(',')!=='dueDate,reason,timeZone')invalid('A new date, time zone and reason are required');
+  const dueDate=validate({dueDate:input.dueDate}).dueDate;
+  if(!dueDate||typeof input.timeZone!=='string'||input.timeZone.length>100)invalid('Choose a due date and time zone');
+  try{new Intl.DateTimeFormat('en-US',{timeZone:input.timeZone});}catch{invalid('Use a valid time zone');}
+  p={dueDate,reason:text(input.reason,2000,true),timeZone:input.timeZone};id=uuid(id);
+ }else if(action==='callback.offer'){
+  if(!input||Object.keys(input).join(',')!=='recipientId')invalid('Choose one callback recipient');
+  p={recipientId:uuid(input.recipientId)};id=uuid(id);
+ }else if(action==='callback.accept'||action==='callback.cancel'){
+  if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length)invalid('No handoff fields expected');
+  p={};id=uuid(id);
+ }else if(action==='contact.correct'){
+  if(!input||Object.keys(input).sort().join(',')!=='activityId,note')invalid('Choose a logged contact and explain the correction');
+  p={activityId:uuid(input.activityId),note:text(input.note,4000,true)};id=uuid(id);
+ }else if(action==='contact'){
+  if(!input||Object.keys(input).sort().join(',')!=='channel,note,outcome'||!['phone','text','email','in_person'].includes(input.channel)||!['attempted','connected'].includes(input.outcome))invalid('Choose a supported contact channel and outcome');
+  p={channel:input.channel,outcome:input.outcome,note:text(input.note,4000)};id=uuid(id);
  }else if(action==='note'){
   if(!input||Object.keys(input).join(',')!=='note')invalid('Only note is permitted');p={note:text(input.note,4000,true)};uuid(id);
  }else{p=validate(input,action==='create');if(id)id=uuid(id);}
@@ -109,17 +128,41 @@ export async function crmCommand(pool:Pool,ctx:RequestContext,action:'create'|'u
   }else{
    before=await fetchLead(c,ctx,id!,true);requireGrant(ctx,grant,before.branchId);
    if(before.revision!==revision)throw new ApiError('REVISION_CONFLICT',409,'Lead changed; refresh and review');
-   if(action==='note'){note=p.note;after=mapRow((await c.query(`UPDATE roof_ops.lead SET revision=revision+1,updated_at=clock_timestamp() WHERE tenant_id=$1 AND entity_id=$2 AND id=$3 RETURNING *,to_char(due_date,'YYYY-MM-DD') AS due_date`,[...scope(ctx),id])).rows[0]);}
+   if(action==='contact'&&['won','lost'].includes(before.stageCode))throw new ApiError('CLOSED_FOLLOWUP',422,'Reopen this lead before recording contact');
+   if(action==='contact.correct'){
+    const source=await c.query(`SELECT 1 FROM roof_ops.lead_activity a WHERE a.tenant_id=$1 AND a.entity_id=$2 AND a.lead_id=$3 AND a.id=$4
+      AND a.contact_outcome IS NOT NULL AND NOT EXISTS(SELECT 1 FROM roof_ops.lead_activity x WHERE x.tenant_id=a.tenant_id AND x.entity_id=a.entity_id AND x.corrects_contact_id=a.id)`,[...scope(ctx),id,p.activityId]);
+    if(!source.rowCount)throw new ApiError('CONTACT_CHANGED',409,'Select an active contact on this lead');
+   }
+   if(action==='callback.reschedule'){
+    const localDay=new Intl.DateTimeFormat('en-CA',{timeZone:p.timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    if(before.pendingCallbackOwnerId||!before.nextAction||!before.dueDate||['won','lost'].includes(before.stageCode)||p.dueDate<=before.dueDate||p.dueDate<localDay)throw new ApiError('CALLBACK_DATE_CONFLICT',422,'Choose a later callback date on or after today and resolve any handoff first');
+    await c.query('UPDATE roof_ops.lead SET due_date=$4,revision=revision+1,updated_at=clock_timestamp() WHERE tenant_id=$1 AND entity_id=$2 AND id=$3',[...scope(ctx),id,p.dueDate]);
+    after=await fetchLead(c,ctx,id!);note=p.reason;
+   }else if(action==='callback.offer'||action==='callback.accept'||action==='callback.cancel'){
+    if(action==='callback.offer'&&(before.pendingCallbackOwnerId||p.recipientId===before.ownerId||!before.nextAction||['won','lost'].includes(before.stageCode)))throw new ApiError('CALLBACK_UNAVAILABLE',409,'Choose an open callback and a different owner');
+    if(action!=='callback.offer'&&!before.pendingCallbackOwnerId)throw new ApiError('CALLBACK_CHANGED',409,'No callback handoff is pending');
+    if(action==='callback.accept'&&ctx.subject!==before.pendingCallbackOwnerId)throw new ApiError('FORBIDDEN',403,'Only the assigned recipient may accept');
+    const recipient=action==='callback.offer'?p.recipientId:before.pendingCallbackOwnerId;
+    if(action!=='callback.cancel'){
+      const member=await c.query("SELECT id FROM roof_ops.lock_processing_member($3) WHERE tenant_id=$1 AND entity_id=$2 AND $4=ANY(branch_ids) AND grants @> ARRAY['leads:read','leads:update']::text[]",[...scope(ctx),recipient,before.branchId]);
+      if(!member.rowCount)throw new ApiError('INVALID_RECIPIENT',422,'An active lead editor in this branch is required');
+    }
+    await c.query('UPDATE roof_ops.lead SET pending_callback_owner_id=$4, owner_id=$5,revision=revision+1,updated_at=clock_timestamp() WHERE tenant_id=$1 AND entity_id=$2 AND id=$3',[...scope(ctx),id,action==='callback.offer'?recipient:null,action==='callback.accept'?recipient:before.ownerId]);
+    after=await fetchLead(c,ctx,id!);
+    note=action==='callback.offer'?'Callback handoff requested':action==='callback.accept'?'Callback handoff accepted':'Callback handoff canceled';
+   }else if(action==='note'||action==='contact'||action==='contact.correct'){note=p.note;after=mapRow((await c.query(`UPDATE roof_ops.lead SET revision=revision+1,updated_at=clock_timestamp() WHERE tenant_id=$1 AND entity_id=$2 AND id=$3 RETURNING *,to_char(due_date,'YYYY-MM-DD') AS due_date`,[...scope(ctx),id])).rows[0]);}
    else{
     if(['won','lost'].includes(before.stageCode)&&p.stageCode&&p.stageCode!==before.stageCode&&!p.reopen)throw new ApiError('REOPEN_REVIEW_REQUIRED',422,'Explicit review is required to change a closed disposition');
     if(p.reopen&&(!['won','lost'].includes(before.stageCode)||!p.stageCode||['won','lost'].includes(p.stageCode)))throw new ApiError('INVALID_REOPEN',422,'Choose an open stage when reopening');
     const merged={...before,...p};await relationships(c,ctx,merged,grant);
+    if(before.pendingCallbackOwnerId&&(merged.nextAction!==before.nextAction||merged.dueDate!==before.dueDate||merged.ownerId!==before.ownerId||['won','lost'].includes(merged.stageCode)))throw new ApiError('CALLBACK_PENDING',409,'Resolve the pending callback handoff before changing its assignment or terms');
     const keys=Object.keys(p).filter(k=>k!=='reopen');if(!keys.length)invalid('Changes required');
     after=mapRow((await c.query(`UPDATE roof_ops.lead SET ${keys.map((k,i)=>fields[k]+'=$'+(i+4)).join(',')},revision=revision+1,updated_at=clock_timestamp() WHERE tenant_id=$1 AND entity_id=$2 AND id=$3 RETURNING *,to_char(due_date,'YYYY-MM-DD') AS due_date`,[...scope(ctx),id,...keys.map(k=>p[k])])).rows[0]);
     if(p.reopen)note='Closed disposition reviewed and reopened';
    }
   }
-  const activityId=await history(c,ctx,action,before,after,note,stage),result={record:after,activityId};
+  const activityId=await history(c,ctx,action.startsWith('callback.')?'update':action==='contact'||action==='contact.correct'?'note':action,before,after,note,stage,action==='contact'?{channel:p.channel,outcome:p.outcome}:undefined,action==='contact.correct'?p.activityId:undefined),result={record:after,activityId};
   await c.query('INSERT INTO roof_ops.lead_receipt(tenant_id,entity_id,subject,key,request_hash,lead_id,stage_code,response) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[...receiptScope,hash,stage?null:after.id,stage?after.code:null,result]);
   return {result,replayed:false};
  });}catch(e){if(attempt<2&&['40P01','40001'].includes((e as any).code))continue;throw safeDatabaseError(e);}

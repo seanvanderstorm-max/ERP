@@ -1,0 +1,24 @@
+CREATE TABLE roof_ops.wip_obligation_event (
+  tenant_id uuid NOT NULL, entity_id uuid NOT NULL, branch_id uuid NOT NULL, job_id uuid NOT NULL, customer_id uuid NOT NULL,
+  id uuid NOT NULL, revision integer NOT NULL CHECK(revision>0), actor uuid NOT NULL, previous_revision integer, previous_sha256 text,
+  facts_revision integer NOT NULL, facts_sha256 text NOT NULL, event jsonb NOT NULL, event_sha256 text NOT NULL CHECK(event_sha256~'^[0-9a-f]{64}$'),
+  request_key text NOT NULL CHECK(length(request_key) BETWEEN 1 AND 180), request_sha256 text NOT NULL CHECK(request_sha256~'^[0-9a-f]{64}$'),
+  PRIMARY KEY(tenant_id,entity_id,job_id,revision), UNIQUE(tenant_id,entity_id,id), UNIQUE(tenant_id,entity_id,actor,request_key),
+  UNIQUE(tenant_id,entity_id,job_id,revision,event_sha256),
+  FOREIGN KEY(tenant_id,entity_id,job_id,facts_revision,facts_sha256) REFERENCES roof_ops.wip_contract_fact_event(tenant_id,entity_id,job_id,revision,event_sha256),
+  FOREIGN KEY(tenant_id,entity_id,job_id,previous_revision,previous_sha256) REFERENCES roof_ops.wip_obligation_event(tenant_id,entity_id,job_id,revision,event_sha256),
+  FOREIGN KEY(tenant_id,entity_id,branch_id) REFERENCES roof_ops.branch(tenant_id,entity_id,id),
+  FOREIGN KEY(tenant_id,entity_id,customer_id) REFERENCES roof_ops.customer(tenant_id,entity_id,id),
+  CHECK((revision=1 AND previous_revision IS NULL AND previous_sha256 IS NULL) OR (revision>1 AND previous_revision=revision-1 AND previous_sha256 IS NOT NULL)),
+  CHECK(event ?& ARRAY['id','jobId','branchId','customerId','actor','action','revision','previousSha256','base','facts','data','createdAt','financialEffect'] AND
+        event->>'id'=id::text AND event->>'jobId'=job_id::text AND event->>'branchId'=branch_id::text AND event->>'customerId'=customer_id::text AND
+        event->>'actor'=actor::text AND (event->>'revision')::int=revision AND event->>'action'='assign_obligations' AND event->>'financialEffect'='none' AND
+        (event#>>'{facts,revision}')::int=facts_revision AND event#>>'{facts,sha256}'=facts_sha256)
+);
+ALTER TABLE roof_ops.wip_obligation_event ENABLE ROW LEVEL SECURITY;
+ALTER TABLE roof_ops.wip_obligation_event FORCE ROW LEVEL SECURITY;
+CREATE POLICY scope ON roof_ops.wip_obligation_event USING (
+  tenant_id=nullif(current_setting('app.tenant_id',true),'')::uuid AND entity_id=nullif(current_setting('app.entity_id',true),'')::uuid
+) WITH CHECK (tenant_id=nullif(current_setting('app.tenant_id',true),'')::uuid AND entity_id=nullif(current_setting('app.entity_id',true),'')::uuid);
+REVOKE ALL ON roof_ops.wip_obligation_event FROM PUBLIC,roof_ops_runtime;
+GRANT SELECT,INSERT ON roof_ops.wip_obligation_event TO roof_ops_runtime;

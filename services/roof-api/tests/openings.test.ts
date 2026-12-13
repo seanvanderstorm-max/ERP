@@ -1,3 +1,4 @@
+import {writeSyntheticEvidence} from './helpers/synthetic-evidence.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Pool} from 'pg';
@@ -101,7 +102,7 @@ test('report shows the accepted declaration, disclosed non-posting, and later ov
 
 test('coherent restore retains accepted and pending declarations and exact command replay',async()=>{const db=await setupDatabase();try{const f=await fixture(db),r=(await f.createOpening(f.openingData({title:'Restore accepted'}),'restore-create')).result.record;await f.approveOpening(r.id);const pending=(await f.createOpening(f.openingData({title:'Restore pending'}),'restore-pending')).result.record;await command(db.pool,f.writer,'submit',{reason:'Pending review survives restore'},'restore-submit',pending.id,1);
  const request:any={kind:'jobs',key:'opening-restore-job',payload:{branchId:f.job.branchId,customerId:f.job.customerId,propertyId:f.job.propertyId,number:'OPENING-REPLAY',name:'Synthetic opening restore replay',state:'draft'}};await createRecord(db.pool,f.ctx,request);
- const result=await verifyRestore({context:f.writer,replayContext:f.ctx,request,replaceSyntheticSchema:true});assert.equal(result.openingMatch,true);assert.equal(result.openingRecords,2);assert.equal(result.openingVersions,5);await writeFile('../../docs/rollout/phase5i-restore-verification.json',JSON.stringify(result,null,2)+'\n');
+ const result=await verifyRestore({collectionCoverage:{mode:'legacy_not_checked'},context:f.writer,replayContext:f.ctx,request,replaceSyntheticSchema:true});assert.equal(result.openingMatch,true);assert.equal(result.openingRecords,2);assert.equal(result.openingVersions,5);await writeSyntheticEvidence('phase5i-restore-verification.json',JSON.stringify(result,null,2)+'\n');
  const cfg=databaseEnvironment(),url=new URL(cfg.databaseUrl);url.pathname='/roof_phase2a_restore';const restored=new Pool({connectionString:url.toString()});try{const replay=await command(restored,f.writer,'create',{kind:'opening_balance',data:f.openingData({title:'Restore accepted'})},'restore-create');assert.equal(replay.replayed,true);assert.equal(replay.result.record.id,r.id);const m=await openingManifest(restored,f.writer);assert.equal(m.records.length,2);assert.equal((await read(restored,f.writer,'get',{id:r.id}) as any).packet.basisSha256,r.packet.basisSha256);}finally{await restored.end();}}finally{await db.close();}});
 
 test('restore verification detects a tampered declared line',async()=>{const db=await setupDatabase();try{const f=await fixture(db),r=(await f.createOpening(f.openingData())).result.record;await f.approveOpening(r.id);

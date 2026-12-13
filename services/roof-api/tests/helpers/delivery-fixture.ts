@@ -6,8 +6,8 @@ import {proposalCommand} from '../../src/proposals/service.js';
 import {emptyContent} from '../../src/proposals/presentation.js';
 import {deliveryCommand} from '../../src/deliveries/service.js';
 import {syntheticDeliveryAdapter} from './delivery-adapter.js';
-export async function deliveryFixture(db:{pool:Pool;owner:Pool}){
- const f=await completedEstimateSource(db),ctx=f.ctx,reviewer={...ctx,subject:'independent-delivery-reviewer'};
+export async function deliveryFixture(db:{pool:Pool;owner:Pool},existingSource?:Awaited<ReturnType<typeof completedEstimateSource>>){
+ const f=existingSource??await completedEstimateSource(db),ctx=f.ctx,reviewer={...ctx,subject:'independent-delivery-reviewer'};
  const estimate=(await estimateCommand(db.pool,ctx,'create',{title:'Delivery estimate',inspectionId:f.inspection.id,sourceRevision:3,commercial:f.commercial},'delivery-source-estimate')).result.record;
  await estimateCommand(db.pool,ctx,'submit',{reason:'Fixture reviewed'},'delivery-source-submit',estimate.id,1);await estimateCommand(db.pool,reviewer,'approve',{notes:'Fixture approved',acknowledgeLoss:false},'delivery-source-approve',estimate.id,2);
  const proposal=(await proposalCommand(db.pool,ctx,'create',{title:'Frozen roof proposal',estimateId:estimate.id,sourceRevision:3},'delivery-source-proposal')).result.record;

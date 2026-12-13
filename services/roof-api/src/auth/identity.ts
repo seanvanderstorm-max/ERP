@@ -64,8 +64,13 @@ export async function createIdentityService(pool:Pool,config:IdentityConfig){
       AND m.disabled_at IS NULL AND m.issuer=$2 RETURNING m.*`,[hash(token),config.issuer])).rows[0];
     if(!member)throw unauthorized();
     const context:RequestContext={subject:member.id,tenantId:member.tenant_id,entityId:member.entity_id,branchIds:member.branch_ids,grants:member.grants,requestId:request.id};
-    // Branch deactivation/removal takes effect without trusting a browser claim.
-    const branches=await withScope(pool,context,async c=>(await c.query('SELECT id FROM roof_ops.branch WHERE id=ANY($1::uuid[]) AND disabled_at IS NULL',[context.branchIds])).rows.map(r=>r.id as string));
+    // Tenant suspension and branch deactivation take effect without trusting a browser claim.
+    const branches=await withScope(pool,context,async c=>{
+      await c.query('SELECT pg_advisory_xact_lock_shared(hashtextextended($1,0))',[JSON.stringify(['tenant-lifecycle',context.tenantId])]);
+      const tenant=(await c.query('SELECT lifecycle_state FROM roof_ops.tenant WHERE id=$1',[context.tenantId])).rows[0];
+      if(tenant?.lifecycle_state!=='active')throw unauthorized();
+      return (await c.query('SELECT id FROM roof_ops.branch WHERE id=ANY($1::uuid[]) AND disabled_at IS NULL',[context.branchIds])).rows.map(r=>r.id as string);
+    });
     if(!branches.length)throw unauthorized();
     return {...context,branchIds:branches};
   }
@@ -95,8 +100,12 @@ export async function createIdentityService(pool:Pool,config:IdentityConfig){
         }catch{throw unauthorized();}
         const sessionToken=random(),previous=cookieToken(request,sessionName);
         await transaction(async c=>{
-          const member=(await c.query('SELECT id FROM roof_ops.identity_member WHERE issuer=$1 AND provider_subject=$2 AND disabled_at IS NULL',[config.issuer,subject])).rows[0];
+          const member=(await c.query('SELECT id,tenant_id,entity_id FROM roof_ops.identity_member WHERE issuer=$1 AND provider_subject=$2 AND disabled_at IS NULL',[config.issuer,subject])).rows[0];
           if(!member)throw new ApiError('FORBIDDEN',403,'Account has no active workspace assignment');
+          await c.query("SELECT set_config('app.tenant_id',$1,true),set_config('app.entity_id',$2,true)",[member.tenant_id,member.entity_id]);
+          await c.query('SELECT pg_advisory_xact_lock_shared(hashtextextended($1,0))',[JSON.stringify(['tenant-lifecycle',member.tenant_id])]);
+          const tenant=(await c.query('SELECT lifecycle_state FROM roof_ops.tenant WHERE id=$1',[member.tenant_id])).rows[0];
+          if(tenant?.lifecycle_state!=='active')throw new ApiError('FORBIDDEN',403,'The workspace is not active');
           if(previous)await c.query('UPDATE roof_ops.identity_session SET revoked_at=clock_timestamp() WHERE token_hash=$1',[hash(previous)]);
           await c.query('INSERT INTO roof_ops.identity_session(token_hash,member_id) VALUES($1,$2)',[hash(sessionToken),member.id]);
           await c.query("INSERT INTO roof_ops.identity_audit(id,member_id,action,actor,reason) VALUES($1,$2::uuid,'login',$2::text,'Validated OIDC authorization code')",[randomUUID(),member.id]);

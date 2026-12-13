@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setupDatabase} from './helpers/database.js';
+import {documentReviewFixture} from './helpers/document-review.js';
+import {listDocuments,listVersions} from '../src/documents/service.js';
+test('P9HV pending upload selection uses the current scoped document edition',async()=>{const db=await setupDatabase();try{const f=await documentReviewFixture(db);
+ const roots=(await listDocuments(db.pool,f.writer,f.job.id)).records;const versions=await listVersions(db.pool,f.writer,f.job.id,f.quarantine.document.id);
+ assert.equal(versions.records.find(v=>v.number===roots.find(d=>d.id===v.documentId)?.revision)?.scanState,'quarantined');
+ await assert.rejects(listVersions(db.pool,{...f.writer,branchIds:[]},f.job.id,f.quarantine.document.id));
+ }finally{await db.close();}});

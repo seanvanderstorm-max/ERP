@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {afterToday} from './collection-promise-fixture.mjs';
+import {createWipAssignment} from './wip-assignment-fixture.mjs';
+import {recordCostSource,verifyCostSources,selectCostInventory} from './wip-cost-fixture.mjs';
+import {readOnClick} from './wip-bridge-fixture.mjs';
+import {worksheetButton as button} from './scope-worksheet-browser.mjs';
+
+export async function verifyCostCutoffExceptions(page,fixture){
+  const today=afterToday(0),endOfPriorMonth=new Date(today+'T12:00:00Z');endOfPriorMonth.setUTCDate(0);
+  const cutoff=endOfPriorMonth.toISOString().slice(0,10);
+  const setup=await createWipAssignment(page,fixture,{cutoff,signedDate:afterToday(-62)});
+  const terms={serviceDate:cutoff,accountingDate:today};
+  const base=await recordCostSource(page,fixture,{...terms,ref:'INV-10',amount:'100.00',accountingDate:cutoff});
+  const late=await recordCostSource(page,fixture,{...terms,ref:'LATE-11',amount:'1000.00',description:'Crew worked at period end; invoice entered in the next month.'});
+  const mirror=await recordCostSource(page,fixture,{...terms,ref:'LATE-11',amount:'1000.00',system:'Operations ledger',description:late.description});
+  const credit=await recordCostSource(page,fixture,{...terms,ref:'CR-12',kind:'credit',amount:'-125.00',description:'Credit for work performed by prior period end.'});
+  const unknown=await recordCostSource(page,fixture,{...terms,ref:'UND-13',amount:'75.00',serviceDate:null,description:'Delivery report does not identify service date.'});
+  const current=await recordCostSource(page,fixture,{...terms,ref:'NEW-14',amount:'200.00',serviceDate:today,description:'Work performed wholly in the later period.'});
+  const checked=await verifyCostSources(page,fixture,[base,late,mirror,credit,unknown,current]);
+  const inv=await selectCostInventory(page,fixture,setup,[base]);
+  assert.equal(inv.event.totalCents,'10000');
+  await inv.area.getByRole('region',{name:'Saved cost inventory edition 1',exact:true}).waitFor();
+  const panel=inv.area.getByRole('region',{name:'Cost cutoff exceptions',exact:true});
+  await panel.getByLabel('Look for costs through',{exact:true}).fill(today);
+  const report=await readOnClick(page,inv.path+'/cutoff-exceptions',button(panel,'Review cost cutoff exceptions'));
+  const {items,totals}=report;
+  assert.deepEqual([totals.earlierServiceCount,totals.unknownServiceDateCount,totals.conflictingEvidenceCount,totals.externallyRecordedCents,totals.nativeOnlyCents],[2,1,0,'87500','0']);
+  const known=items.find(v=>v.source?.reference==='LATE-11'),gap=items.find(v=>v.source?.reference==='UND-13');
+  assert.deepEqual([known.status,known.serviceDate,known.servicePeriod,known.accountingDate,known.accountingPeriod],['earlier_service',cutoff,cutoff.slice(0,7),today,today.slice(0,7)]);
+  assert.deepEqual(known.reports.map(r=>r.sha256).sort(),[checked[1].sha256,checked[2].sha256].sort());
+  assert.equal(gap.status,'unknown_service_date');assert.equal(gap.serviceDate,null);assert.equal(gap.servicePeriod,null);
+  assert.ok(!items.some(v=>v.source?.reference==='NEW-14'||v.source?.reference==='INV-10'));
+  await button(panel,'Inspect reports LATE-11 · 1').click();
+  await button(panel,'Open cost evidence Operations ledger · LATE-11 · 1').click();
+  const proof=panel.getByRole('region',{name:'Original cost source evidence',exact:true});
+  await proof.getByText(mirror.event.data.evidence.sha256,{exact:true}).waitFor();
+  const old=await readOnClick(page,inv.path+'/revisions/1',button(inv.area,'Open cost inventory edition'));
+  assert.equal(old.event.sha256,inv.event.sha256);assert.equal(old.event.totalCents,'10000');
+  console.log('P7JZ signed-in Chromium traced $875 of net late-booked prior-period work, counting a mirrored $1,000 invoice once and its separate −$125 credit. A $75 item with unknown service date stayed separate, and the earlier $100 inventory was preserved.');
+}

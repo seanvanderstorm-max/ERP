@@ -14,12 +14,18 @@ export function registerCrm(app:FastifyInstance,pool:Pool,guard:(r:FastifyReques
   {method:'POST',url:'/leads',action:'create'},
   {method:'PATCH',url:'/leads/:id',action:'update'},
   {method:'POST',url:'/leads/:id/activities',action:'note'},
+  {method:'POST',url:'/leads/:id/contacts',action:'contact'},
+  {method:'POST',url:'/leads/:id/contact-corrections',action:'contact.correct'},
+  {method:'POST',url:'/leads/:id/callback-handoff/offer',action:'callback.offer'},
+  {method:'POST',url:'/leads/:id/callback-handoff/accept',action:'callback.accept'},
+  {method:'POST',url:'/leads/:id/callback-handoff/cancel',action:'callback.cancel'},
+  {method:'POST',url:'/leads/:id/callback-handoff/reschedule',action:'callback.reschedule'},
   {method:'PATCH',url:'/stages/:id',action:'stage.configure'},
  ] as const)app.route({method:spec.method,url:base+spec.url,preHandler:guard,handler:async(r,reply)=>{
   const key=r.headers['idempotency-key'];if(typeof key!=='string')throw new ApiError('INVALID_REQUEST',400,'Idempotency-Key required');
   const match=r.headers['if-match'],parsed=typeof match==='string'?/^(?:"([1-9]\d*)"|([1-9]\d*))$/.exec(match):null;
   const revision=parsed?Number(parsed[1]??parsed[2]):undefined;
   const outcome=await crmCommand(pool,context(r),spec.action,r.body as Record<string,unknown>,key,(r.params as {id?:string}).id,revision);
-  return reply.code(!outcome.replayed&&['create','note'].includes(spec.action)?201:200).send(outcome.result);
+  return reply.code(!outcome.replayed&&['create','note','contact','contact.correct'].includes(spec.action)?201:200).send(outcome.result);
  }});
 }

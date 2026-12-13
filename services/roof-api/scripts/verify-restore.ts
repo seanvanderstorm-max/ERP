@@ -1,3 +1,13 @@
+import {collectionObservationsManifest,scopedCollectionObservationsManifest} from '../src/claim-collections/manifest.js';
+import {supplementEvidenceManifest,scopedSupplementEvidenceManifest} from '../src/supplement-evidence/manifest.js';
+import {supplementsManifest,scopedSupplementsManifest} from '../src/supplements/manifest.js';
+import {claimsManifest,scopedClaimsManifest} from '../src/claims/manifest.js';
+import {bankAdjustmentShadowManifest,scopedBankAdjustmentShadowManifest} from '../src/bank-adjustment-shadow/manifest.js';
+import {jobIdentityManifest,scopedJobIdentityManifest} from '../src/job-identity/manifest.js';
+import {bankAdjustmentManifest,scopedBankAdjustmentManifest} from '../src/bank-adjustments/manifest.js';
+import {bankReviewManifest,scopedBankReviewManifest} from '../src/bank-reviews/manifest.js';
+import {bankPreparationManifest,scopedBankPreparationManifest} from '../src/bank-preparation/manifest.js';
+import {vendorStatementManifest,scopedVendorStatementManifest} from '../src/vendor-statements/manifest.js';
 import {statementManifest,scopedStatementManifest} from '../src/statements/manifest.js';
 import {openingManifest,scopedOpeningManifest} from '../src/openings/manifest.js';
 import {disbursementManifest,scopedDisbursementManifest} from '../src/disbursements/manifest.js';
@@ -40,15 +50,27 @@ import {takeoffManifest,scopedTakeoffManifest} from '../src/takeoffs/service.js'
 import {extractionManifest,scopedExtractionManifest,recoverExtractionLeases} from '../src/extraction/manifest.js';
 import {processingManifest,scopedProcessingManifest,recoverProcessingLeases} from '../src/takeoffs/processing.js';
 import {contractManifest,scopedContractManifest} from '../src/contracts/service.js';
-export async function verifyRestore({context,request,replaceSyntheticSchema=false,replayContext=context}:{context:RequestContext;request:CreateRequest;replaceSyntheticSchema?:boolean;replayContext?:RequestContext}){
+// This helper only runs against the marked synthetic cluster. Callers must
+// choose whether they are explicitly verifying collection observations; the
+// legacy subset is reported as partial and never as full recovery coverage.
+export type CollectionCoverage={mode:'full';context:RequestContext}|{mode:'legacy_not_checked'};
+export async function verifyRestore({context,request,replaceSyntheticSchema=false,replayContext=context,collectionCoverage}:{context:RequestContext;request:CreateRequest;replaceSyntheticSchema?:boolean;replayContext?:RequestContext;collectionCoverage:CollectionCoverage}){
+  if(!collectionCoverage||!['full','legacy_not_checked'].includes(collectionCoverage.mode)||
+     Object.keys(collectionCoverage).sort().join(',')!==(collectionCoverage.mode==='full'?'context,mode':'mode'))throw Error('Explicit collection recovery coverage required');
+  const collectionContext=collectionCoverage.mode==='full'?collectionCoverage.context:null;
+  if(collectionCoverage.mode==='full'){
+    const same=(a:readonly string[],b:readonly string[])=>a.length===b.length&&new Set(a.map(x=>x.toLowerCase())).size===a.length&&new Set(b.map(x=>x.toLowerCase())).size===b.length&&JSON.stringify(a.map(x=>x.toLowerCase()).sort())===JSON.stringify(b.map(x=>x.toLowerCase()).sort());
+    if(!collectionContext||typeof collectionContext.tenantId!=='string'||typeof collectionContext.entityId!=='string'||!Array.isArray(collectionContext.branchIds)||!Array.isArray(context.branchIds)||!context.branchIds.length||!collectionContext.branchIds.every(x=>typeof x==='string')||!context.branchIds.every(x=>typeof x==='string')||collectionContext.tenantId.toLowerCase()!==context.tenantId.toLowerCase()||collectionContext.entityId.toLowerCase()!==context.entityId.toLowerCase()||!same(collectionContext.branchIds,context.branchIds))throw Error('Collection recovery requires the exact exported tenant, entity and nonempty branch scope');
+  }
   if(replayContext.tenantId!==context.tenantId||replayContext.entityId!==context.entityId||replayContext.branchIds.some(id=>!context.branchIds.includes(id)))throw Error('Recovery replay must remain inside the exported entity/branch scope');
   const cfg=databaseEnvironment();if(!cfg.testDatabase)throw Error('Dedicated synthetic source database required');
   const source=new URL(cfg.migrationUrl),restoreName=cfg.restoreName;
-  if(source.hostname!=='127.0.0.1'||source.port!=='55439'||source.pathname!=='/'+cfg.testName)throw Error('Recovery helper is restricted to the workspace-only synthetic cluster');
+  const localPort=process.env.ROOF_LOCAL_TEST_PORT??'55439';
+  if(!/^[1-9]\d{3,4}$/.test(localPort)||Number(localPort)>65535||source.hostname!=='127.0.0.1'||source.port!==localPort||source.pathname!=='/'+cfg.testName)throw Error('Recovery helper is restricted to the explicitly configured workspace-only synthetic cluster');
   const local=resolve(dirname(fileURLToPath(import.meta.url)),'../../.local');
   await readFile(resolve(local,'SYNTHETIC-ONLY'),'utf8');
   const secrets=JSON.parse(await readFile(resolve(local,'admin.json'),'utf8')) as {password:string};
-  const admin=new Pool({host:'127.0.0.1',port:55439,user:'postgres',password:secrets.password,database:restoreName});
+  const admin=new Pool({host:'127.0.0.1',port:Number(localPort),user:'postgres',password:secrets.password,database:restoreName});
   const sourcePool=new Pool({connectionString:cfg.databaseUrl});
   const restoreRuntime=new URL(cfg.databaseUrl);restoreRuntime.pathname='/'+restoreName;
   const restoredPool=new Pool({connectionString:restoreRuntime.href});
@@ -60,10 +82,15 @@ export async function verifyRestore({context,request,replaceSyntheticSchema=fals
     if(exists&&!replaceSyntheticSchema)throw Error('Restore target is not empty; explicit synthetic-schema replacement required');
     const archive=resolve(local,'synthetic-restore.dump'),bin=process.env.ROOF_PG_BIN??resolve(local,'postgres/bin'),exe=process.platform==='win32'?'.exe':'';
     const env={...process.env,PGPASSWORD:secrets.password};
-    const common=['-h','127.0.0.1','-p','55439','-U','postgres'];
+    const common=['-h','127.0.0.1','-p',localPort,'-U','postgres'];
     // Both manifests and pg_dump observe one exported repeatable-read snapshot.
-    const {disbursementShadowBefore,disbursementBefore,openingBefore,before,documentsBefore,crmBefore,inspectionsBefore,estimatesBefore,proposalsBefore,deliveriesBefore,contractsBefore,takeoffsBefore,processingBefore,extractionBefore,purchasingBefore,issuanceBefore,materialReceiptsBefore,casesBefore,productionBefore,fieldBefore,completionBefore,costBefore,handoffBefore,financeBefore,payableBefore,shadowBefore,billingBefore,arShadowBefore,cashBefore,cashShadowBefore,statementBefore}=await withScope(sourcePool,context,async c=>{
+    const {collectionsBefore,evidenceBefore,supplementsBefore,claimsBefore,jobIdentityBefore,bankAdjustmentShadowBefore,bankAdjustmentBefore,bankReviewBefore,bankPreparationBefore,vendorStatementBefore,disbursementShadowBefore,disbursementBefore,openingBefore,before,documentsBefore,crmBefore,inspectionsBefore,estimatesBefore,proposalsBefore,deliveriesBefore,contractsBefore,takeoffsBefore,processingBefore,extractionBefore,purchasingBefore,issuanceBefore,materialReceiptsBefore,casesBefore,productionBefore,fieldBefore,completionBefore,costBefore,handoffBefore,financeBefore,payableBefore,shadowBefore,billingBefore,arShadowBefore,cashBefore,cashShadowBefore,statementBefore}=await withScope(sourcePool,context,async c=>{
       const snapshot=(await c.query('SELECT pg_export_snapshot() AS id')).rows[0].id as string;
+      const collectionsBefore=collectionContext?await scopedCollectionObservationsManifest(c,collectionContext):null;
+      const evidenceBefore=await scopedSupplementEvidenceManifest(c,context);
+      const supplementsBefore=await scopedSupplementsManifest(c,context);
+      const claimsBefore=await scopedClaimsManifest(c,context);
+      const jobIdentityBefore=await scopedJobIdentityManifest(c,context);
       const before=await exportScopedRecords(c,context),documentsBefore=await scopedDocumentManifest(c,context);
       const crmBefore=await scopedCrmManifest(c,context);
       const inspectionsBefore=await scopedInspectionManifest(c,context);
@@ -87,6 +114,11 @@ export async function verifyRestore({context,request,replaceSyntheticSchema=fals
       const cashBefore=await scopedCashManifest(c,context);
       const cashShadowBefore=await scopedCashShadowManifest(c,context);
       const statementBefore=await scopedStatementManifest(c,context);
+      const vendorStatementBefore=await scopedVendorStatementManifest(c,context);
+      const bankPreparationBefore=await scopedBankPreparationManifest(c,context);
+      const bankReviewBefore=await scopedBankReviewManifest(c,context);
+      const bankAdjustmentBefore=await scopedBankAdjustmentManifest(c,context);
+      const bankAdjustmentShadowBefore=await scopedBankAdjustmentShadowManifest(c,context);
       const openingBefore=await scopedOpeningManifest(c,context);
       const disbursementBefore=await scopedDisbursementManifest(c,context);
       const disbursementShadowBefore=await scopedDisbursementShadowManifest(c,context);
@@ -95,7 +127,7 @@ export async function verifyRestore({context,request,replaceSyntheticSchema=fals
       const casesBefore=await scopedCaseManifest(c,context);
       const materialReceiptsBefore=await scopedMaterialReceiptManifest(c,context);
       execFileSync(resolve(bin,'pg_dump'+exe),[...common,'-d',cfg.testName,'-n','roof_ops','--snapshot',snapshot,'-Fc','-f',archive],{env,stdio:'pipe',timeout:60000});
-      return {disbursementShadowBefore,disbursementBefore,openingBefore,before,documentsBefore,crmBefore,inspectionsBefore,estimatesBefore,proposalsBefore,deliveriesBefore,contractsBefore,takeoffsBefore,processingBefore,extractionBefore,purchasingBefore,issuanceBefore,materialReceiptsBefore,casesBefore,productionBefore,fieldBefore,completionBefore,costBefore,handoffBefore,financeBefore,payableBefore,shadowBefore,billingBefore,arShadowBefore,cashBefore,cashShadowBefore,statementBefore};
+      return {collectionsBefore,evidenceBefore,supplementsBefore,claimsBefore,jobIdentityBefore,bankAdjustmentShadowBefore,bankAdjustmentBefore,bankReviewBefore,bankPreparationBefore,vendorStatementBefore,disbursementShadowBefore,disbursementBefore,openingBefore,before,documentsBefore,crmBefore,inspectionsBefore,estimatesBefore,proposalsBefore,deliveriesBefore,contractsBefore,takeoffsBefore,processingBefore,extractionBefore,purchasingBefore,issuanceBefore,materialReceiptsBefore,casesBefore,productionBefore,fieldBefore,completionBefore,costBefore,handoffBefore,financeBefore,payableBefore,shadowBefore,billingBefore,arShadowBefore,cashBefore,cashShadowBefore,statementBefore};
     },true);
     if(exists)await admin.query('DROP SCHEMA roof_ops CASCADE');
     execFileSync(resolve(bin,'pg_restore'+exe),[...common,'-d',restoreName,'--no-owner','--role=roof_ops_owner','--exit-on-error',archive],{env,stdio:'pipe',timeout:60000});
@@ -128,6 +160,26 @@ export async function verifyRestore({context,request,replaceSyntheticSchema=fals
     if(JSON.stringify(processingBefore)!==JSON.stringify(processingAfter))throw Error('Restored processing manifest does not match source');
     const cashShadowAfter=await cashShadowManifest(restoredPool,context);
     if(JSON.stringify(cashShadowBefore)!==JSON.stringify(cashShadowAfter))throw Error("Restored cash shadow manifest differs");
+    const collectionsAfter=collectionContext?await collectionObservationsManifest(restoredPool,collectionContext):null;
+    if(collectionsBefore&&collectionsAfter&&collectionsBefore.sha256!==collectionsAfter.sha256)throw Error('Restored collection observation manifest does not match source');
+    const evidenceAfter=await supplementEvidenceManifest(restoredPool,context);
+    if(evidenceBefore.sha256!==evidenceAfter.sha256)throw Error('Restored evidence manifest does not match source');
+    const supplementsAfter=await supplementsManifest(restoredPool,context);
+    if(supplementsBefore.sha256!==supplementsAfter.sha256)throw Error('Restored supplement manifest does not match source');
+    const claimsAfter=await claimsManifest(restoredPool,context);
+    if(claimsBefore.sha256!==claimsAfter.sha256)throw Error('Restored claim manifest does not match source');
+    const jobIdentityAfter=await jobIdentityManifest(restoredPool,context);
+    if(JSON.stringify(jobIdentityBefore)!==JSON.stringify(jobIdentityAfter))throw Error('Restored job identity request manifest differs');
+    const bankAdjustmentShadowAfter=await bankAdjustmentShadowManifest(restoredPool,context);
+    if(JSON.stringify(bankAdjustmentShadowBefore)!==JSON.stringify(bankAdjustmentShadowAfter))throw Error("Restored bank adjustment shadow manifest differs");
+    const bankAdjustmentAfter=await bankAdjustmentManifest(restoredPool,context);
+    if(JSON.stringify(bankAdjustmentBefore)!==JSON.stringify(bankAdjustmentAfter))throw Error("Restored bank adjustment manifest differs");
+    const bankReviewAfter=await bankReviewManifest(restoredPool,context);
+    if(JSON.stringify(bankReviewBefore)!==JSON.stringify(bankReviewAfter))throw Error("Restored bank review manifest differs");
+    const bankPreparationAfter=await bankPreparationManifest(restoredPool,context);
+    if(JSON.stringify(bankPreparationBefore)!==JSON.stringify(bankPreparationAfter))throw Error("Restored bank preparation manifest differs");
+    const vendorStatementAfter=await vendorStatementManifest(restoredPool,context);
+    if(JSON.stringify(vendorStatementBefore)!==JSON.stringify(vendorStatementAfter))throw Error("Restored supplier statement manifest differs");
     const statementAfter=await statementManifest(restoredPool,context);
     if(JSON.stringify(statementBefore)!==JSON.stringify(statementAfter))throw Error("Restored statement manifest differs");
     const disbursementShadowAfter=await disbursementShadowManifest(restoredPool,context);
@@ -188,7 +240,7 @@ export async function verifyRestore({context,request,replaceSyntheticSchema=fals
     if(role.rolsuper||role.rolbypassrls||!auditDenied)throw Error('Restored runtime permissions are not restricted');
     const boundEstimateLines=estimatesBefore.estimates.reduce((n,e)=>n+e.commercial.assemblies.reduce((sum:number,a:any)=>sum+a.lines.filter((l:any)=>l.takeoffBinding).length,0),0);
     const geometryPackages=takeoffsBefore.takeoffs.filter(t=>t.input.geometry).length;
-    const report={disbursementShadowMatch:true,disbursementShadowRecords:disbursementShadowBefore.records.length,disbursementShadowJournals:disbursementShadowBefore.journals.length,disbursementMatch:true,disbursementRecords:disbursementBefore.records.length,disbursementVersions:disbursementBefore.versions.length,openingMatch:true,openingRecords:openingBefore.records.length,openingVersions:openingBefore.versions.length,statementMatch:true,statementRecords:statementBefore.records.length,statementVersions:statementBefore.versions.length,cashShadowMatch:true,cashShadowRecords:cashShadowBefore.records.length,cashShadowVersions:cashShadowBefore.versions.length,cashShadowJournals:cashShadowBefore.journals.length,cashMatch:true,cashRecords:cashBefore.records.length,cashVersions:cashBefore.versions.length,arShadowMatch:true,arShadowRecords:arShadowBefore.records.length,arShadowVersions:arShadowBefore.versions.length,arShadowJournals:arShadowBefore.journals.length,billingMatch:true,billingRecords:billingBefore.records.length,billingVersions:billingBefore.versions.length,shadowMatch:true,shadowRecords:shadowBefore.records.length,shadowVersions:shadowBefore.versions.length,shadowJournals:shadowBefore.journals.length,payableMatch:true,payableRecords:payableBefore.records.length,payableVersions:payableBefore.versions.length,financeMatch:true,financeRecords:financeBefore.records.length,financeVersions:financeBefore.versions.length,handoffMatch:true,handoffRecords:handoffBefore.records.length,handoffVersions:handoffBefore.versions.length,costMatch:true,costRecords:costBefore.records.length,costVersions:costBefore.versions.length,completionMatch:true,completionRecords:completionBefore.records.length,completionVersions:completionBefore.versions.length,fieldMatch:true,fieldRecords:fieldBefore.records.length,fieldVersions:fieldBefore.versions.length,productionMatch:true,productionRecords:productionBefore.records.length,productionVersions:productionBefore.versions.length,deliveryCasesMatch:true,deliveryCases:casesBefore.records.length,deliveryCaseVersions:casesBefore.versions.length,materialReceiptsMatch:true,materialReceipts:materialReceiptsBefore.records.length,materialReceiptVersions:materialReceiptsBefore.versions.length,issuanceMatch:true,issuances:issuanceBefore.issues.length,issuanceEvents:issuanceBefore.events.length,issuanceEffects:issuanceBefore.effects.length,issuanceLeasesFenced,purchasingMatch:true,purchasingRecords:purchasingBefore.records.length,purchasingVersions:purchasingBefore.versions.length,extractionMatch:true,extractionTasks:extractionBefore.tasks.length,extractionEvents:extractionBefore.events.length,extractionEffects:extractionBefore.effects.length,extractionLeasesFenced,processingMatch:true,processingTasks:processingBefore.tasks.length,processingEvents:processingBefore.events.length,processingLeasesFenced,geometryCalculationsReproduced:true,geometryPackages,estimateBindingsReproduced:true,boundEstimateLines,takeoffsMatch:true,takeoffs:takeoffsBefore.takeoffs.length,takeoffVersions:takeoffsBefore.versions.length,takeoffCalculationsReproduced:true,contractsMatch:true,contracts:contractsBefore.contracts.length,contractVersions:contractsBefore.versions.length,jobConversions:contractsBefore.conversions.length,contractHandoffsReproduced:true,deliveriesMatch:true,deliveries:deliveriesBefore.deliveries.length,deliveryVersions:deliveriesBefore.versions.length,deliveryArtifactsReproduced:true,recipientLinksInvalidated:true,proposalsMatch:true,proposals:proposalsBefore.proposals.length,proposalVersions:proposalsBefore.versions.length,proposalPresentationsReproduced:true,estimatesMatch:true,estimates:estimatesBefore.estimates.length,estimateVersions:estimatesBefore.versions.length,estimateCalculationsReproduced:true,inspectionsMatch:true,inspections:inspectionsBefore.inspections.length,inspectionHistory:inspectionsBefore.history.length,crmMatch:true,crmLeads:crmBefore.leads.length,crmActivities:crmBefore.activities.length,source:cfg.testName,target:restoreName,restoredSessionsInvalidated:true,documentsMatch:true,documentManifestSha256:documentsBefore.sha256,documentVersions:documentsBefore.versions,documentBytes:documentsBefore.bytes,coherentSnapshot:true,manifestsMatch:true,manifestSha256:before.sha256,counts:before.counts,dumpSha256:createHash('sha256').update(await readFile(archive)).digest('hex'),replayedCommandId:retried.result.commandId,auditCountAfterReplay:after.counts.audit_event,runtimeRoleRestricted:true,elapsedMilliseconds:Math.round(performance.now()-started),tool:execFileSync(resolve(bin,'pg_dump'+exe),['--version'],{encoding:'utf8'}).trim(),externalEffects:0};
+    const report={recoveryCoverage:collectionsBefore?'complete_for_requested_scope':'partial_collection_not_checked',legacyManifestsMatch:true,collectionObservationsVerified:!!collectionsBefore,collectionObservationsMatch:collectionsBefore?true:null,collectionObservationRecords:collectionsBefore?.records.length??null,collectionObservationVersions:collectionsBefore?.versions.length??null,collectionObservationCommands:collectionsBefore?.commands.length??null,evidenceMatch:true,evidenceRecords:evidenceBefore.records.length,evidenceVersions:evidenceBefore.versions.length,supplementsMatch:true,supplementRecords:supplementsBefore.records.length,supplementVersions:supplementsBefore.versions.length,claimsMatch:true,claimRecords:claimsBefore.records.length,claimVersions:claimsBefore.versions.length,jobIdentityMatch:true,jobIdentityRequests:jobIdentityBefore.records.length,jobIdentityVersions:jobIdentityBefore.versions.length,bankAdjustmentShadowMatch:true,bankAdjustmentShadowRecords:bankAdjustmentShadowBefore.records.length,bankAdjustmentShadowVersions:bankAdjustmentShadowBefore.versions.length,bankAdjustmentShadowJournals:bankAdjustmentShadowBefore.journals.length,bankAdjustmentMatch:true,bankAdjustmentRecords:bankAdjustmentBefore.records.length,bankAdjustmentVersions:bankAdjustmentBefore.versions.length,bankReviewMatch:true,bankReviewRecords:bankReviewBefore.records.length,bankReviewVersions:bankReviewBefore.versions.length,bankPreparationMatch:true,bankPreparationRecords:bankPreparationBefore.records.length,bankPreparationVersions:bankPreparationBefore.versions.length,vendorStatementMatch:true,vendorStatementRecords:vendorStatementBefore.records.length,vendorStatementVersions:vendorStatementBefore.versions.length,disbursementShadowMatch:true,disbursementShadowRecords:disbursementShadowBefore.records.length,disbursementShadowJournals:disbursementShadowBefore.journals.length,disbursementMatch:true,disbursementRecords:disbursementBefore.records.length,disbursementVersions:disbursementBefore.versions.length,openingMatch:true,openingRecords:openingBefore.records.length,openingVersions:openingBefore.versions.length,statementMatch:true,statementRecords:statementBefore.records.length,statementVersions:statementBefore.versions.length,cashShadowMatch:true,cashShadowRecords:cashShadowBefore.records.length,cashShadowVersions:cashShadowBefore.versions.length,cashShadowJournals:cashShadowBefore.journals.length,cashMatch:true,cashRecords:cashBefore.records.length,cashVersions:cashBefore.versions.length,arShadowMatch:true,arShadowRecords:arShadowBefore.records.length,arShadowVersions:arShadowBefore.versions.length,arShadowJournals:arShadowBefore.journals.length,billingMatch:true,billingRecords:billingBefore.records.length,billingVersions:billingBefore.versions.length,shadowMatch:true,shadowRecords:shadowBefore.records.length,shadowVersions:shadowBefore.versions.length,shadowJournals:shadowBefore.journals.length,payableMatch:true,payableRecords:payableBefore.records.length,payableVersions:payableBefore.versions.length,financeMatch:true,financeRecords:financeBefore.records.length,financeVersions:financeBefore.versions.length,handoffMatch:true,handoffRecords:handoffBefore.records.length,handoffVersions:handoffBefore.versions.length,costMatch:true,costRecords:costBefore.records.length,costVersions:costBefore.versions.length,completionMatch:true,completionRecords:completionBefore.records.length,completionVersions:completionBefore.versions.length,fieldMatch:true,fieldRecords:fieldBefore.records.length,fieldVersions:fieldBefore.versions.length,productionMatch:true,productionRecords:productionBefore.records.length,productionVersions:productionBefore.versions.length,deliveryCasesMatch:true,deliveryCases:casesBefore.records.length,deliveryCaseVersions:casesBefore.versions.length,materialReceiptsMatch:true,materialReceipts:materialReceiptsBefore.records.length,materialReceiptVersions:materialReceiptsBefore.versions.length,issuanceMatch:true,issuances:issuanceBefore.issues.length,issuanceEvents:issuanceBefore.events.length,issuanceEffects:issuanceBefore.effects.length,issuanceLeasesFenced,purchasingMatch:true,purchasingRecords:purchasingBefore.records.length,purchasingVersions:purchasingBefore.versions.length,extractionMatch:true,extractionTasks:extractionBefore.tasks.length,extractionEvents:extractionBefore.events.length,extractionEffects:extractionBefore.effects.length,extractionLeasesFenced,processingMatch:true,processingTasks:processingBefore.tasks.length,processingEvents:processingBefore.events.length,processingLeasesFenced,geometryCalculationsReproduced:true,geometryPackages,estimateBindingsReproduced:true,boundEstimateLines,takeoffsMatch:true,takeoffs:takeoffsBefore.takeoffs.length,takeoffVersions:takeoffsBefore.versions.length,takeoffCalculationsReproduced:true,contractsMatch:true,contracts:contractsBefore.contracts.length,contractVersions:contractsBefore.versions.length,jobConversions:contractsBefore.conversions.length,contractHandoffsReproduced:true,deliveriesMatch:true,deliveries:deliveriesBefore.deliveries.length,deliveryVersions:deliveriesBefore.versions.length,deliveryArtifactsReproduced:true,recipientLinksInvalidated:true,proposalsMatch:true,proposals:proposalsBefore.proposals.length,proposalVersions:proposalsBefore.versions.length,proposalPresentationsReproduced:true,estimatesMatch:true,estimates:estimatesBefore.estimates.length,estimateVersions:estimatesBefore.versions.length,estimateCalculationsReproduced:true,inspectionsMatch:true,inspections:inspectionsBefore.inspections.length,inspectionHistory:inspectionsBefore.history.length,crmMatch:true,crmLeads:crmBefore.leads.length,crmActivities:crmBefore.activities.length,source:cfg.testName,target:restoreName,restoredSessionsInvalidated:true,documentsMatch:true,documentManifestSha256:documentsBefore.sha256,documentVersions:documentsBefore.versions,documentBytes:documentsBefore.bytes,coherentSnapshot:true,manifestsMatch:!!collectionsBefore,manifestSha256:before.sha256,counts:before.counts,dumpSha256:createHash('sha256').update(await readFile(archive)).digest('hex'),replayedCommandId:retried.result.commandId,auditCountAfterReplay:after.counts.audit_event,runtimeRoleRestricted:true,elapsedMilliseconds:Math.round(performance.now()-started),tool:execFileSync(resolve(bin,'pg_dump'+exe),['--version'],{encoding:'utf8'}).trim(),externalEffects:0};
     await writeFile(resolve(local,'restore-verification.json'),JSON.stringify(report,null,2)+'\n');
     return report;
   }finally{await sourcePool.end();await restoredPool.end();await admin.end();}
@@ -196,10 +248,11 @@ export async function verifyRestore({context,request,replaceSyntheticSchema=fals
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const input=process.argv[2];
   if(!input||input.startsWith('--'))throw Error('Supply a synthetic JSON replay case containing context and an already accepted request');
-  const {context,request}=JSON.parse(await readFile(resolve(input),'utf8')) as {context:RequestContext;request:CreateRequest};
-  const report=await verifyRestore({context,request,replaceSyntheticSchema:process.argv.includes('--replace-synthetic-schema')});
+  const {context,request,collectionCoverage}=JSON.parse(await readFile(resolve(input),'utf8')) as {context:RequestContext;request:CreateRequest;collectionCoverage:CollectionCoverage};
+  const report=await verifyRestore({context,request,collectionCoverage,replaceSyntheticSchema:process.argv.includes('--replace-synthetic-schema')});
   console.log(JSON.stringify(report,null,2));
 }
+
 
 
 

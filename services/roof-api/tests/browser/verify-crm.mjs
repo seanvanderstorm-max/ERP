@@ -14,7 +14,7 @@ import {crmCommand,crmRead} from '../../dist/src/crm/service.js';
 import {withScope} from '../../dist/src/db/scope.js';
 
 if(process.env.ROOF_BROWSER_SYNTHETIC!=='roof_phase2a_synthetic'||databaseEnvironment().testName!=='roof_phase2a_test')throw Error('Explicit isolated CRM test database and opt-in required; preview cannot be reset');
-const {chromium}=await import('file:///C:/Users/Sean/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
+const {chromium}=await import('playwright');
 const root=path.resolve('../..'),artifacts=path.join(root,'artifacts/browser/phase2a');await fs.mkdir(artifacts,{recursive:true});
 const db=await setupDatabase(),issuer=await testIssuer(),origin='http://127.0.0.1:8788',report={checks:[],pageErrors:[],previewDatabaseReset:false};
 const ctx={...tenantAWriter,grants:[...operatingGrants]},check=name=>{report.checks.push(name);console.log('PASS '+name);};
@@ -27,7 +27,7 @@ async function close(){if(app){app.server.closeAllConnections();await app.close(
 async function nav(name){if(await page.getByRole('button',{name:'Open navigation',exact:true}).isVisible())await page.getByRole('button',{name:'Open navigation',exact:true}).click();await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name,exact:true}).click();}
 async function fillLead(title){await page.getByLabel('Lead title',{exact:true}).fill(title);await page.getByLabel('Property',{exact:true}).selectOption(property.id);await page.getByLabel('Lead source',{exact:true}).fill('Referral');await page.getByLabel('Lead owner',{exact:true}).selectOption(member.id);}
 try{
- await start();browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000}});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>report.pageErrors.push(e.message));
+ await start();browser=await chromium.launch({executablePath:process.env.ROOF_CHROME,headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000}});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>report.pageErrors.push(e.message));
  await page.goto(origin);await page.getByRole('link',{name:'Sign in to RoofUs',exact:true}).click();await page.getByRole('heading',{name:'Your workspace',exact:true}).waitFor();await nav('Leads');await page.getByRole('heading',{name:'No leads yet',exact:true}).waitFor();check('protected OIDC workspace exposes an empty scoped pipeline');
  await page.getByRole('button',{name:'New lead',exact:true}).click();await fillLead('Synthetic Browser Roof Inquiry');await page.getByLabel('Next action',{exact:true}).fill('Call homeowner');await page.getByLabel('Follow-up date',{exact:true}).fill('2026-01-01');
  let lost=false;await page.route('**/v1/crm/leads',async route=>{if(route.request().method()==='POST'&&!lost){lost=true;await route.fetch();await route.abort('failed');}else await route.continue();});await page.getByRole('button',{name:'Save lead',exact:true}).click();await page.getByRole('button',{name:'Retry lead save',exact:true}).waitFor();assert.equal(await page.getByLabel('Lead title',{exact:true}).isDisabled(),true);await page.getByRole('button',{name:'Retry lead save',exact:true}).click();await page.getByText('Synthetic Browser Roof Inquiry',{exact:true}).waitFor();await page.unroute('**/v1/crm/leads');

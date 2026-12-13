@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-const {chromium}=await import('file:///C:/Users/Sean/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
-const origin='http://127.0.0.1:8787',browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+const {chromium}=await import('playwright');
+const origin='http://127.0.0.1:8787',browser=await chromium.launch({executablePath:process.env.ROOF_CHROME,headless:true});
 try{const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin+'/workspace');await page.getByRole('link',{name:'Sign in to RoofUs',exact:true}).click();await page.getByLabel('Username',{exact:true}).fill('admin');await page.getByLabel('Password',{exact:true}).fill('admin');await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.getByRole('heading',{name:'Your workspace',exact:true}).waitFor();const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
  await nav.getByRole('button',{name:'Customers',exact:true}).click();const customers=await page.locator('.protected-records article').count();assert.ok(customers>=1);const jobs=(await (await page.request.get(origin+'/v1/operating-records/jobs')).json()).records;assert.ok(jobs.length>=1);

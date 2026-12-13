@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "customers": [{"id": "SYNTHETIC-CUSTOMER"}],
+    "properties": [{"id": "SYNTHETIC-PROPERTY", "customerId": "SYNTHETIC-CUSTOMER"}],
+    "jobs": [{"id": "SYNTHETIC-JOB", "customerId": "SYNTHETIC-CUSTOMER", "propertyId": "SYNTHETIC-PROPERTY", "branchId": "SYNTHETIC-BRANCH"}]
+  },
+  "destinations": {
+    "customers": [{"id": "00000000-0000-4000-8000-000000000001"}],
+    "properties": [{"id": "00000000-0000-4000-8000-000000000002", "customerId": "00000000-0000-4000-8000-000000000001"}],
+    "branches": [{"id": "00000000-0000-4000-8000-000000000003"}]
+  },
+  "crosswalk": {
+    "customers": [{"sourceId": "SYNTHETIC-CUSTOMER", "destinationId": "00000000-0000-4000-8000-000000000001"}],
+    "properties": [{"sourceId": "SYNTHETIC-PROPERTY", "destinationId": "00000000-0000-4000-8000-000000000002"}],
+    "branches": [{"sourceId": "SYNTHETIC-BRANCH", "destinationId": "00000000-0000-4000-8000-000000000003"}]
+  }
+}

@@ -47,12 +47,35 @@ async function currentSource(c:PoolClient,ctx:RequestContext,p:V){
 }
 function sourceRequest(input:V){return {jobId:uuid(input.jobId),jobRevision:revision(input.jobRevision),vendorId:uuid(input.vendorId),vendorRevision:revision(input.vendorRevision),estimateId:uuid(input.estimateId),sourceRevision:revision(input.sourceRevision)};}
 const sourceFields=['jobId','jobRevision','vendorId','vendorRevision','estimateId','sourceRevision'];
+import {withPurchaseOrderNumbers} from './po-numbers.js';
 export async function purchasingRead(pool:Pool,ctx:RequestContext,kind:Kind,mode:'list'|'get'|'versions',q:V={}){
  access(ctx);return withScope(pool,ctx,async c=>{
-  if(mode==='get'){const record=await fetch(c,ctx,q.id,kind);return {...record,sha256:proposalHash(record)};}
+  if(mode==='get'){const record=await fetch(c,ctx,q.id,kind);const presentation=kind==='order'?(await withPurchaseOrderNumbers(c,[record],r=>r.id))[0]:record;return {...presentation,sha256:proposalHash(record)};}
   const limit=Number(q.limit??100);if(!Number.isInteger(limit)||limit<1||limit>100)invalid('Limit must be 1 to 100');
   if(mode==='versions'){await fetch(c,ctx,q.id,kind);const after=Number(q.afterVersion??0);if(!Number.isSafeInteger(after)||after<0)invalid('Invalid history cursor');const rows=(await c.query('SELECT * FROM roof_ops.purchase_version WHERE record_id=$1 AND number>$2 ORDER BY number LIMIT $3',[q.id,after,limit+1])).rows,records=rows.slice(0,limit).map(mapRow);return {records,nextVersion:rows.length>limit?records.at(-1)!.number:null};}
-  if(q.afterId)uuid(q.afterId);const rows=(await c.query('SELECT p.* FROM roof_ops.purchase_record p JOIN roof_ops.branch b ON b.tenant_id=p.tenant_id AND b.entity_id=p.entity_id AND b.id=p.branch_id WHERE p.kind=$1 AND p.branch_id=ANY($2::uuid[]) AND b.disabled_at IS NULL AND($3::uuid IS NULL OR p.id>$3) ORDER BY p.id LIMIT $4',[kind,ctx.branchIds,q.afterId??null,limit+1])).rows,records=rows.slice(0,limit).map(mapRow);return {records,nextCursor:rows.length>limit?records.at(-1)!.id:null};
+  if(q.afterId)uuid(q.afterId);const rows=(await c.query('SELECT p.* FROM roof_ops.purchase_record p JOIN roof_ops.branch b ON b.tenant_id=p.tenant_id AND b.entity_id=p.entity_id AND b.id=p.branch_id WHERE p.kind=$1 AND p.branch_id=ANY($2::uuid[]) AND b.disabled_at IS NULL AND($3::uuid IS NULL OR p.id>$3) ORDER BY p.id LIMIT $4',[kind,ctx.branchIds,q.afterId??null,limit+1])).rows,page=rows.slice(0,limit).map(mapRow);
+  if(kind==='vendor')return {records:page,nextCursor:rows.length>limit?page.at(-1)!.id:null};
+  const orders=await withPurchaseOrderNumbers(c,page,r=>r.id);
+  const pending=new Set<string>();
+  const references=new Map<string,string[]>();
+  if(orders.length){
+    const hits=await c.query<{purchase_id:string;reference:string;pending:boolean}>(`
+      SELECT i.purchase_id,i.receipt->>'reference' AS reference,
+        bool_or(i.state='sent' AND i.purchase_revision=p.revision AND p.state='prepared') AS pending
+      FROM roof_ops.purchase_issue i JOIN roof_ops.purchase_record p ON
+        (p.tenant_id,p.entity_id,p.id)=(i.tenant_id,i.entity_id,i.purchase_id)
+      WHERE i.purchase_id=ANY($1::uuid[]) AND i.branch_id=ANY($2::uuid[])
+        AND i.state IN ('sent','acknowledged') AND i.receipt->>'reference' IS NOT NULL
+      GROUP BY i.purchase_id,i.receipt->>'reference' ORDER BY i.purchase_id,reference`,[orders.map(row=>row.id),ctx.branchIds]);
+    for(const hit of hits.rows){
+      if(hit.pending)pending.add(hit.purchase_id);
+      const matches=references.get(hit.purchase_id)??[];
+      matches.push(hit.reference);
+      references.set(hit.purchase_id,matches);
+    }
+  }
+  const records=orders.map(row=>({...row,supplierReferences:references.get(row.id)??[],awaitingSupplierConfirmation:pending.has(row.id)}));
+  return {records,nextCursor:rows.length>limit?records.at(-1)!.id:null};
  });
 }
 export async function purchasingCommand(pool:Pool,ctx:RequestContext,kind:Kind,action:'create'|'update'|'submit'|'prepare'|'reject'|'revise',input:V,key:string,id?:string,expected?:number){
@@ -104,6 +127,7 @@ export async function scopedPurchasingManifest(c:PoolClient,ctx:RequestContext){
   if(!ev||ev.snapshot.state!=='approved'||ev.snapshot_sha256!==s.source.estimateSha256||proposalHash(ev.snapshot)!==ev.snapshot_sha256||stableJSON(ev.snapshot)!==stableJSON(s.source.estimate)||!vv||stableJSON(vv.snapshot)!==stableJSON(s.source.vendor))bad();
  }}
  const seen=new Set();for(const r of receipts){const v=versions.find(v=>v.id===r.response?.versionId);if(!v||seen.has(v.id)||v.record_id!==r.record_id||v.actor!==r.subject||stableJSON(v.snapshot)!==stableJSON(r.response.record))bad();seen.add(v.id);}if(seen.size!==versions.length)bad();
- return {records,versions,receipts};
+ const orderNumbers=await withPurchaseOrderNumbers(c,records.filter(r=>r.kind==='order').map(r=>({purchaseId:String(r.id)})),r=>r.purchaseId);
+ return {records,versions,receipts,orderNumbers};
 }
 export async function purchasingManifest(pool:Pool,ctx:RequestContext){return withScope(pool,ctx,c=>scopedPurchasingManifest(c,ctx),true);}

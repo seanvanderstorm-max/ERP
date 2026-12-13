@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {build} from 'esbuild';
+import {setupDatabase} from '../../dist/tests/helpers/database.js';
+import {testIssuer} from '../../dist/tests/helpers/issuer.js';
+import {cashFixture} from '../../dist/tests/helpers/cash-fixture.js';
+import {createIdentityService,identityEnvironment} from '../../dist/src/auth/identity.js';
+import {createApp} from '../../dist/src/http/app.js';
+import {provisionMembership,operatingGrants} from '../../dist/scripts/provision-identity.js';
+if(process.env.ROOF_BROWSER_SYNTHETIC!=='roof_p7ak_synthetic')throw Error('Marked synthetic split-payment browser fixture required.');
+process.env.ROOF_AR_SHADOW_POSTING='synthetic_only';
+const root=path.resolve('../..'),origin='http://127.0.0.1:8843';
+const bundle=await build({absWorkingDir:root,bundle:true,write:false,format:'esm',platform:'browser',jsx:'automatic',loader:{'.css':'empty'},stdin:{contents:"import React from 'react';import{createRoot}from'react-dom/client';import Workspace from './src/ProtectedWorkspace.jsx';createRoot(document.getElementById('root')).render(<Workspace/>);",resolveDir:root,loader:'jsx'}});
+const {chromium}=await import(process.env.ROOF_PLAYWRIGHT??'playwright');
+const db=await setupDatabase(),issuer=await testIssuer();
+let app,browser;
+try {
+  const f=await cashFixture(db),policy=await f.preparePolicy();
+  for(const [role,name,amount] of [['carrier','Fixture carrier','45000'],['homeowner','Fixture homeowner','9000']]){
+    const payer={role,name,fundsStage:'reported_received'};
+    const receipt=await f.createCash('receipt',{...f.receiptData(policy,role,amount),payer},role);
+    const accepted=await f.acceptCash(receipt.result.record.id);
+    const application=await f.createCash('application',f.applicationData(policy,{id:receipt.result.record.id,versionId:accepted.result.versionId},role+'-app',amount),role+'-app');
+    await f.acceptCash(application.result.record.id);
+  }
+  await provisionMembership(db.owner,{issuer:issuer.url,subject:'test-user-a',tenantId:f.writer.tenantId,entityId:f.writer.entityId,branchIds:f.writer.branchIds,grants:[...operatingGrants],operator:'payer-browser-test',reason:'Synthetic split payment review'});
+  const identity=await createIdentityService(db.pool,{...identityEnvironment({NODE_ENV:'test',ROOF_AUTH_ORIGIN:origin,ROOF_OIDC_ISSUER:issuer.url,ROOF_OIDC_CLIENT_ID:'roof-test',ROOF_AUTH_INSECURE_LOOPBACK:'true'}),afterLogin:'/workspace'});
+  app=createApp({pool:db.pool,identity});
+  app.get('/workspace',async(_,reply)=>reply.type('text/html').send('<div id="root"></div><script type="module" src="/fixture.js"></script>'));
+  app.get('/fixture.js',async(_,reply)=>reply.type('text/javascript').send(bundle.outputFiles[0].contents));
+  await app.listen({host:'127.0.0.1',port:8843});
+  browser=await chromium.launch({executablePath:process.env.ROOF_CHROME,headless:true});
+  const page=await browser.newPage(),errors=[];
+  page.setDefaultTimeout(12000);
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(origin+'/workspace');
+  await page.getByRole('link',{name:'Sign in to RoofUs',exact:true}).click();
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Cash preparation',exact:true}).click();
+  const review=page.getByRole('region',{name:'Invoice payer breakdown'});
+  await review.getByLabel('Invoice to review').selectOption(f.invoice.id);
+  await review.getByText('Fixture carrier',{exact:false}).waitFor();
+  await review.getByText('Fixture homeowner',{exact:false}).waitFor();
+  const amount=label=>review.locator('dt',{hasText:label}).locator('..').locator('dd').innerText();
+  assert.equal(await amount(/^Carrier$/),'$450.00');
+  assert.equal(await amount(/^Homeowner$/),'$90.00');
+  assert.equal(await amount('Remaining preparation capacity'),'$0.00');
+  await page.getByRole('button',{name:'New receipt evidence',exact:true}).click();
+  await page.getByLabel('Payer role',{exact:true}).selectOption('carrier');
+  await page.getByLabel('Payer name',{exact:true}).fill('Sample insurer');
+  await page.getByLabel('Reported funds stage',{exact:true}).selectOption('reported_held');
+  assert.deepEqual(errors,[]);
+  console.log('Passed signed-in split-payment browser workflow, both payer amounts on one invoice, remaining capacity, and held-receipt form.');
+} finally {await browser?.close();app?.server.closeAllConnections();await app?.close();await issuer.close();await db.close();}

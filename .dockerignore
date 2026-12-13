@@ -1,0 +1,14 @@
+**/.git
+**/.local
+**/.private
+**/node_modules
+**/dist
+**/.env*
+**/*.log
+**/*.zip
+**/*.pem
+**/*.key
+**/*.dump
+releases
+reports
+artifacts

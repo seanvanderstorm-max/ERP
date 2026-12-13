@@ -13,7 +13,7 @@ import {provisionMembership,operatingGrants} from '../../dist/scripts/provision-
 if(process.env.ROOF_BROWSER_SYNTHETIC!=='roof_phase6b_synthetic'||databaseEnvironment().testName!=='roof_phase2a_test')throw Error('Explicit isolated supplier payment shadow browser opt-in required');
 process.env.ROOF_SHADOW_POSTING='synthetic_only';process.env.ROOF_DISBURSEMENT_SHADOW_POSTING='synthetic_only';
 // Playwright/Chrome locations: ROOF_PLAYWRIGHT (module path) and ROOF_CHROME (executable) override the Windows defaults so the same script runs on Linux.
-const playwrightModule=process.env.ROOF_PLAYWRIGHT??'file:///C:/Users/Sean/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs',chromePath=process.env.ROOF_CHROME??'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const playwrightModule=process.env.ROOF_PLAYWRIGHT??'playwright',chromePath=process.env.ROOF_CHROME;
 const {chromium}=await import(playwrightModule);
 const root=path.resolve('../..'),artifacts=path.join(root,'artifacts/browser/phase6b');await fs.mkdir(artifacts,{recursive:true});const db=await setupDatabase(),f=await disbursementFixture(db),issuer=await testIssuer(),origin='http://127.0.0.1:8788',report={checks:[],pageErrors:[],previewDatabaseReset:false};let app,browser,page,reviewer;
 const check=s=>{report.checks.push(s);console.log('PASS '+s);},reason=(p,s)=>p.getByLabel('Payment shadow action reason',{exact:true}).fill(s);

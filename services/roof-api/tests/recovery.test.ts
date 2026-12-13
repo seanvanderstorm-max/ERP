@@ -113,8 +113,8 @@ test('synthetic export and isolated PostgreSQL dump/restore preserve identity an
     const adoptCandidate=(await runExtraction(db.pool,extractWorker,candidateOptions,adoptTask.id)).task;
     await extractionCommand(db.pool,processingUser,candidateOptions,'adopt',adoptTask.id,adoptCandidate.revision,{reason:'Compared exact synthetic source, calibration and pitch before adoption',confirmSourceComparison:true,outputSha256:adoptCandidate.outputSha256},'restore-adopt-command');
     assert.equal((await extractionManifest(db.pool,exporter)).tasks.length,3);
-    const report=await verifyRestore({context:exporter,request,replaceSyntheticSchema:true});
-    assert.equal(report.manifestsMatch,true);assert.equal(report.extractionMatch,true);assert.equal(report.extractionTasks,3);assert.equal(report.extractionEvents,14);assert.equal(report.extractionEffects,3);assert.equal(report.extractionLeasesFenced,1);assert.equal(report.processingMatch,true);assert.equal(report.processingTasks,2);assert.equal(report.processingEvents,5);assert.equal(report.processingLeasesFenced,1);
+    const report=await verifyRestore({collectionCoverage:{mode:'legacy_not_checked'},context:exporter,request,replaceSyntheticSchema:true});
+    assert.equal(report.manifestsMatch,false);assert.equal(report.legacyManifestsMatch,true);assert.equal(report.recoveryCoverage,'partial_collection_not_checked');assert.equal(report.collectionObservationsVerified,false);assert.equal(report.collectionObservationsMatch,null);assert.equal(report.extractionMatch,true);assert.equal(report.extractionTasks,3);assert.equal(report.extractionEvents,14);assert.equal(report.extractionEffects,3);assert.equal(report.extractionLeasesFenced,1);assert.equal(report.processingMatch,true);assert.equal(report.processingTasks,2);assert.equal(report.processingEvents,5);assert.equal(report.processingLeasesFenced,1);
     assert.equal(report.replayedCommandId,first.result.commandId);
     assert.equal(report.auditCountAfterReplay,5);
     assert.equal(report.runtimeRoleRestricted,true);
@@ -162,7 +162,7 @@ test('synthetic export and isolated PostgreSQL dump/restore preserve identity an
     }finally{await restored.end();}
     // Corruption is detected before a new restore is accepted.
     await withScope(db.owner,exporter,c=>c.query("UPDATE roof_ops.document_content SET bytes=$1",[Buffer.from('corrupt')]));
-    try{await assert.rejects(verifyRestore({context:exporter,request,replaceSyntheticSchema:true}),/integrity/i);}
+    try{await assert.rejects(verifyRestore({collectionCoverage:{mode:'legacy_not_checked'},context:exporter,request,replaceSyntheticSchema:true}),/integrity/i);}
     finally{await withScope(db.owner,exporter,c=>c.query('UPDATE roof_ops.document_content SET bytes=$1',[bytes]));}
   }finally{await db.close();}
 });

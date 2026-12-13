@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {measures} from '../../dist/src/operating-baselines/definitions.js';
+import {baselineExample} from '../../dist/tests/helpers/baseline-example.js';
+import {branchAId,branchA2Id} from '../../dist/tests/helpers/principals.js';
+
+export async function checkWeeklyRecordSummaryBrowser({phase,key,db,login,errors}){
+  const m=measures.find(item=>item.key===key),fixture=await baselineExample(db,m,true);
+  const {page}=await login('weekly-record-reviewer');
+  await page.getByText('Operating baselines',{exact:true}).click();
+  await page.getByLabel('Operating branch').selectOption(branchAId);
+  await page.getByLabel('Operating measure',{exact:true}).selectOption(key);
+  await page.getByLabel('Operating cutoff date').fill('2025-02-07');
+  await page.getByText('Compare operating weeks',{exact:true}).click();
+  await page.getByText('Review against a time target',{exact:true}).click();
+  await page.getByLabel('Target duration').fill(m.to?'3':'42');
+  await page.getByRole('button',{name:'Review time target',exact:true}).click();
+  const region=page.getByRole('region',{name:'Time target results',exact:true});
+  await region.getByLabel('Week to inspect').selectOption('previous');
+  const outcome=region.getByRole('combobox',{name:/^Observation outcome/});
+  await outcome.selectOption('all');
+  const toggle=region.getByRole('button',{name:'Group by record',exact:true});await toggle.click();
+  const summary=region.getByRole('region',{name:'Weekly record summary',exact:true});
+  await summary.getByText(m.to?'1 record · 2 observations':'1 record · 1 observation',{exact:true}).waitFor();
+  await summary.getByText(m.to?'1 within target · 1 over target':'1 within target · 0 over target',{exact:true}).waitFor();
+  const records=summary.getByRole('list',{name:'Records by total time over target'});
+  await records.getByRole('button').click();
+  const visits=summary.getByRole('list',{name:'Measured observations'});await visits.waitFor();
+  assert.equal(await visits.locator(':scope > li').count(),m.to?2:1);
+  await visits.getByText('Source revisions',{exact:true}).last().click();
+  await visits.getByRole('list',{name:'Retained source revisions'}).waitFor();
+  await summary.getByRole('button',{name:'Back to records'}).click();
+  await records.getByText('Record '+fixture.id,{exact:true}).waitFor();
+  await outcome.selectOption('within');await summary.getByText('1 record · 1 observation',{exact:true}).waitFor();
+  if(phase==='P9AJH')assert.ok(await summary.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Grouped records overflowed the phone');
+  await region.getByLabel('Week to inspect').selectOption('selected');
+  await summary.getByText('0 records · 0 observations',{exact:true}).waitFor();
+  await toggle.click();await region.getByText('No observations were within the target.').waitFor();
+  await page.getByLabel('Operating branch').selectOption(branchA2Id);assert.equal(await summary.count(),0);
+  assert.deepEqual(errors,[]);
+  console.log(phase+' signed-in Chromium reconciled weekly record totals for '+m.title+', opened the contributing visits and source revisions, and checked week and outcome changes.');
+}

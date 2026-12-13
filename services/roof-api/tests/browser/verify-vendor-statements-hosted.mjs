@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const {chromium}=await import(process.env.ROOF_PLAYWRIGHT??'playwright');
+const origin='https://erp.seanharris.net',dir='../../artifacts/browser/phase6c';
+await fs.mkdir(dir,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.ROOF_CHROME,headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ const h=await page.request.get(origin+'/health');assert.equal(h.status(),200);const health=await h.json();assert.equal(health.phase,'P6C');assert.equal(health.realDataReady,false);
+ const r=await page.request.get(origin+'/ready');assert.equal(r.status(),200);
+ for(const path of ['/v1/supplier-statements','/v1/supplier-statements/sources','/v1/supplier-statements/report'])assert.equal((await page.request.get(origin+path)).status(),401);
+ for(const path of ['/.env','/deploy/verify-preservation.mjs','/docs/rollout/rollout-status.json','/src/vendor-statements/service.ts'])assert.equal((await page.request.get(origin+path)).status(),404);
+ await page.goto(origin+'/workspace');await page.getByRole('link',{name:'Sign in to RoofUs',exact:true}).waitFor();
+ assert.equal(await page.getByText('Synthetic supplier statement',{exact:true}).count(),0);
+ await page.screenshot({path:dir+'/hosted-workspace-gate.png',animations:'disabled'});
+ await page.getByRole('link',{name:'Sign in to RoofUs',exact:true}).click();
+ await page.waitForURL(url=>url.pathname.startsWith('/dex/'),{timeout:30000});
+ assert.equal(new URL(page.url()).origin,origin);const providerSignIn=await page.locator('input[type=password]').isVisible();assert.equal(providerSignIn,true);
+ await page.goto(origin+'/demo');await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name:'Financials',exact:true}).click();await page.getByRole('heading',{name:'Financials',exact:true}).waitFor();
+ await page.screenshot({path:dir+'/hosted-accounting-demo.png',animations:'disabled'});
+ await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await page.screenshot({path:dir+'/hosted-accounting-mobile.png',animations:'disabled'});
+ assert.deepEqual(errors,[]);
+ const evidence={verifiedAt:new Date().toISOString(),origin,health,readyStatus:r.status(),supplierRoutesAuthenticated:true,privatePathsDenied:true,workspaceGate:true,providerSignIn,accountingDemoRetained:true,mobileOverflow:false,pageErrors:errors,realUserCredentialsUsed:false};
+ await fs.writeFile('../../docs/rollout/phase6c-hosted-browser.json',JSON.stringify(evidence,null,2)+'\n');console.log(JSON.stringify(evidence));
+}finally{await browser.close();}

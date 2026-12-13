@@ -12,7 +12,7 @@ export async function seedDevelopment(owner:Pool){
     const id=(n:number)=>`${prefix}0000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
     const context={subject:'development-seed',tenantId:id(1),entityId:id(2),branchIds:[id(3),id(4)],grants:[],requestId:'seed'};
     await withScope(owner,context,async c=>{
-      await c.query('INSERT INTO roof_ops.tenant(id,slug) VALUES($1,$2) ON CONFLICT DO NOTHING',[id(1),`synthetic-texas-${prefix}`]);
+      await c.query("INSERT INTO roof_ops.tenant(id,slug,lifecycle_state) VALUES($1,$2,'active') ON CONFLICT DO NOTHING",[id(1),`synthetic-texas-${prefix}`]);
       await c.query('INSERT INTO roof_ops.legal_entity(tenant_id,id,code,name) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',[id(1),id(2),'SYNTHETIC',`Synthetic Texas ${prefix}`]);
       await seedInspectionChecklist(c,id(1),id(2));
       for(const n of [3,4])await c.query('INSERT INTO roof_ops.branch(tenant_id,entity_id,id,code,name) VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING',[id(1),id(2),id(n),`TEST-${n}`,`Synthetic Branch ${n}`]);

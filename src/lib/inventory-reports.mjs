@@ -1,0 +1,1 @@
+export const inventoryReports=[{path:'overdue-reservations',title:'Overdue reservations'},{path:'job-pick-list',title:'Job pick list',job:true},{path:'in-transit',title:'In-transit stock'},{path:'transfer-reconciliation',title:'Transfer reconciliation'}];

@@ -49,6 +49,12 @@ test('uncertain effects retry with stable provider identity; withdrawal and expi
   await assert.rejects(dispatchDelivery(db.pool,f.ctx,id,2,'dispatch',o),e=>(e as ApiError).code==='DELIVERY_UNCERTAIN');assert.equal((await deliveryRead(db.pool,f.ctx,'get',{id},o)).state,'authorized');assert.equal((await dispatchDelivery(db.pool,f.ctx,id,2,'dispatch',o)).result.record.state,'sent');assert.equal(calls,1);assert.equal(effects.size,1);
   const a=token();await deliveryCommand(db.pool,f.ctx,'link',{tokenHash:sha(a)},'link-a',id,3,o);const b=token();await deliveryCommand(db.pool,f.ctx,'link',{tokenHash:sha(b)},'link-b',id,4,o);await assert.rejects(recipientRead(db.pool,a,o),e=>(e as ApiError).status===410);
   const expired={...o,now:()=>Date.parse(f.input.expiresAt)};await assert.rejects(recipientRead(db.pool,b,expired),e=>(e as ApiError).status===410);await assert.rejects(recipientAction(db.pool,b,{action:'sign',artifactSha256:r.artifactSha256,name:f.input.recipient.name,email:f.input.recipient.email,consent:true},'late-sign',expired),e=>(e as ApiError).status===410);
+  const before=await deliveryRead(db.pool,f.ctx,'list',{}, {...o,now:()=>Date.parse(f.input.expiresAt)-1});
+  assert.equal(before.records.find((entry:any)=>entry.id===id).effectiveState,'sent');
+  const current=await deliveryRead(db.pool,f.ctx,'list',{},expired),listed=current.records.find((entry:any)=>entry.id===id);
+  assert.equal(listed.state,'sent');
+  assert.equal(listed.effectiveState,'expired');
+  assert.equal((await deliveryRead(db.pool,f.ctx,'get',{id},expired)).effectiveState,listed.effectiveState);
   const ended=await deliveryCommand(db.pool,f.ctx,'expire',{reason:'Delivery expiry observed'},'expiry',id,5,expired);assert.equal(ended.result.record.state,'expired');assert.equal((await deliveryManifest(db.pool,f.ctx)).versions.length,6);
  }finally{await db.close();}
 });

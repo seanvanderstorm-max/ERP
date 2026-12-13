@@ -17,6 +17,10 @@ function uuid(v:any){if(typeof v!=='string'||!uuidPattern.test(v))invalid('UUID 
 function rev(v:any){if(!Number.isSafeInteger(v)||v<1)invalid('Positive revision required');return Number(v);}
 function key(v:any){if(typeof v!=='string'||!v.trim()||v.trim()!==v||v.length>200||/[\x00-\x1f\x7f]/.test(v))invalid('Valid Idempotency-Key required');return v;}
 const now=(o:DeliveryOptions)=>o.now?.()??Date.now();
+function deliveryStateAt(record:V,at:number){
+ const terminal=['executed','declined','withdrawn','expired'].includes(record.state);
+ return !terminal&&at>=Date.parse(record.expiresAt)?'expired':record.state;
+}
 function access(ctx:RequestContext){for(const g of ['deliveries:read','proposals:read','estimates:read','inspections:read','customers:read','properties:read'])requireGrant(ctx,g);}
 function configured(o:DeliveryOptions){if(!o.adapter||o.adapter.mode!=='synthetic'||o.adapter.provider!=='synthetic-v1')error('DELIVERY_NOT_CONFIGURED',503,'No delivery provider is configured; use an explicitly configured synthetic test adapter');return o.adapter!;}
 function person(p:V){exact(p,['name','email']);const name=estimateText(p.name,200,true),email=estimateText(p.email,254,true).toLowerCase();if(!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.invalid$/.test(email))invalid('Synthetic delivery requires an address ending in .invalid');return {name,email};}
@@ -35,10 +39,15 @@ async function update(c:PoolClient,ctx:RequestContext,r:V,change:V){
  return fetchDelivery(c,ctx,r.id);
 }
 export async function deliveryRead(pool:Pool,ctx:RequestContext,kind:'list'|'get'|'versions'|'artifact',q:V={},o:DeliveryOptions={}):Promise<V>{access(ctx);return withScope(pool,ctx,async c=>{
- if(kind==='get'||kind==='artifact'){const r=await fetchDelivery(c,ctx,q.id);assertArtifact(r);if(kind==='artifact')return {html:r.artifactHtml,sha256:r.artifactSha256};const p=(await c.query('SELECT revision,state FROM roof_ops.proposal WHERE id=$1',[r.proposalId])).rows[0],outbox=(await c.query('SELECT state,attempts,last_error FROM roof_ops.delivery_outbox WHERE delivery_id=$1',[r.id])).rows[0];return {...r,currentSourceRevision:p?.revision,currentSourceState:p?.state,outbox:outbox?mapRow(outbox):null,adapterConfigured:!!o.adapter,effectiveState:!['executed','declined','withdrawn'].includes(r.state)&&now(o)>=Date.parse(r.expiresAt)?'expired':r.state};}
+ if(kind==='get'||kind==='artifact'){const r=await fetchDelivery(c,ctx,q.id);assertArtifact(r);if(kind==='artifact')return {html:r.artifactHtml,sha256:r.artifactSha256};const p=(await c.query('SELECT revision,state FROM roof_ops.proposal WHERE id=$1',[r.proposalId])).rows[0],outbox=(await c.query('SELECT state,attempts,last_error FROM roof_ops.delivery_outbox WHERE delivery_id=$1',[r.id])).rows[0];return {...r,currentSourceRevision:p?.revision,currentSourceState:p?.state,outbox:outbox?mapRow(outbox):null,adapterConfigured:!!o.adapter,effectiveState:deliveryStateAt(r,now(o))};}
  const limit=Number(q.limit??100);if(!Number.isSafeInteger(limit)||limit<1||limit>100)invalid('Limit must be 1 to 100');
  if(kind==='versions'){await fetchDelivery(c,ctx,q.id);const after=Number(q.afterVersion??0);if(!Number.isSafeInteger(after)||after<0)invalid('Invalid version cursor');const rows=(await c.query('SELECT * FROM roof_ops.delivery_version WHERE delivery_id=$1 AND number>$2 ORDER BY number LIMIT $3',[q.id,after,limit+1])).rows,records=rows.slice(0,limit).map(mapRow);return {records,nextVersion:rows.length>limit?records.at(-1)!.number:null};}
- if(q.afterId)uuid(q.afterId);const rows=(await c.query(`SELECT d.* FROM roof_ops.delivery d JOIN roof_ops.branch b ON b.tenant_id=d.tenant_id AND b.entity_id=d.entity_id AND b.id=d.branch_id WHERE d.branch_id=ANY($1::uuid[]) AND b.disabled_at IS NULL AND($2::uuid IS NULL OR d.id>$2) ORDER BY d.id LIMIT $3`,[ctx.branchIds,q.afterId??null,limit+1])).rows,records=rows.slice(0,limit).map(mapRow);return {records,nextCursor:rows.length>limit?records.at(-1)!.id:null,adapterConfigured:!!o.adapter,mode:'synthetic'};
+ if(q.afterId)uuid(q.afterId);const rows=(await c.query(`SELECT d.* FROM roof_ops.delivery d JOIN roof_ops.branch b ON b.tenant_id=d.tenant_id AND b.entity_id=d.entity_id AND b.id=d.branch_id WHERE d.branch_id=ANY($1::uuid[]) AND b.disabled_at IS NULL AND($2::uuid IS NULL OR d.id>$2) ORDER BY d.id LIMIT $3`,[ctx.branchIds,q.afterId??null,limit+1])).rows,at=now(o);
+ const records=rows.slice(0,limit).map(row=>{
+  const record=mapRow(row);
+  return {...record,effectiveState:deliveryStateAt(record,at)};
+ });
+ return {records,nextCursor:rows.length>limit?records.at(-1)!.id:null,adapterConfigured:!!o.adapter,mode:'synthetic'};
  });}
 export async function deliveryCommand(pool:Pool,ctx:RequestContext,action:'create'|'authorize'|'withdraw'|'expire'|'link',input:V,k:string,id?:string,expected?:number,o:DeliveryOptions={}){
  access(ctx);const grant=action==='create'?'deliveries:create':action==='authorize'?'deliveries:authorize':action==='link'?'deliveries:dispatch':'deliveries:withdraw';requireGrant(ctx,grant);key(k);if(action!=='create'){id=uuid(id);rev(expected);}let p:V;

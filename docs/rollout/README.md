@@ -1,4 +1,8 @@
-# ROOF ERP phased rollout — active control record
+# RoofUs rollout archive
+
+See the [P12CU release](PHASE-12CU-RELEASE-HISTORY.md) and [current setup guide](../../MODEL-HANDOFF-START-HERE.md). The notes below describe earlier checkpoints.
+
+## Original control record
 
 Updated October 21, 2026. Pilot: Texas roofing company using QuickBooks and AccuLynx.
 

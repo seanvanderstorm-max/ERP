@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setupDatabase} from './helpers/database.js';
+import {documentReviewFixture} from './helpers/document-review.js';
+import {downloadDocument} from '../src/documents/service.js';
+test('P9HY historical evidence stays pinned when the new edition is quarantined',async()=>{const db=await setupDatabase();try{const f=await documentReviewFixture(db),old=f.clean;
+ const next=await f.put('replacement.png',{}, {documentId:old.document.id,expectedRevision:1});
+ assert.notEqual(next.version.id,old.version.id);assert.equal((await downloadDocument(db.pool,f.writer,f.job.id,old.document.id,old.version.id,{})).version.sha256,old.version.sha256);
+ await assert.rejects(downloadDocument(db.pool,f.writer,f.job.id,old.document.id,next.version.id,{}),{code:'DOCUMENT_QUARANTINED'});
+ }finally{await db.close();}});

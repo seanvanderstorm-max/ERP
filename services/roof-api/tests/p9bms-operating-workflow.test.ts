@@ -1,0 +1,6 @@
+import test from 'node:test';
+import {checkWeeklyWorksheet} from './helpers/check-weekly-worksheet.js';
+
+test("P9BMS Worksheet difference tracing \u00b7 Time to submit a job-cost source", async () => {
+  await checkWeeklyWorksheet("source-draft-to-in-review", "draft", "in_review", true, true);
+});

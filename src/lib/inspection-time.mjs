@@ -11,3 +11,24 @@ export function resolveInspectionTime(local,zone,occurrence=''){
  if(matches.length>1&&!['earlier','later'].includes(occurrence))throw Error('This local time occurs twice. Choose the earlier or later occurrence.');
  return new Date(occurrence==='later'?matches.at(-1):matches[0]).toISOString();
 }
+
+export function savedOccurrence(instant,zone){
+ if(!instant)return '';
+ const local=inspectionLocalTime(instant,zone);
+ const earlier=resolveInspectionTime(local,zone,'earlier'),later=resolveInspectionTime(local,zone,'later');
+ if(earlier===later)return '';
+ return Math.floor(Date.parse(instant)/60000)===Date.parse(later)/60000?'later':'earlier';
+}
+
+export function resolveEditedTime(local,zone,occurrence,original){
+ const selected=resolveInspectionTime(local,zone,occurrence);
+ if(original&&Math.floor(Date.parse(original)/60000)===Date.parse(selected)/60000)
+   return new Date(original).toISOString();
+ return selected;
+}
+
+export function editableInterval(interval,zone){
+ const {start,end}=interval;
+ return {start:start?inspectionLocalTime(start,zone):'',end:end?inspectionLocalTime(end,zone):'',
+   startOccurrence:savedOccurrence(start,zone),endOccurrence:savedOccurrence(end,zone),original:interval};
+}

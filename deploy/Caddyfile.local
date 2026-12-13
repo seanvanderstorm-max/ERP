@@ -1,0 +1,12 @@
+{
+	admin off
+	auto_https off
+}
+
+http://:18787 {
+	reverse_proxy 127.0.0.1:8787
+}
+
+http://:15556 {
+	reverse_proxy 127.0.0.1:5556
+}

@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {measures} from '../../dist/src/operating-baselines/definitions.js';
+import {baselineExample} from '../../dist/tests/helpers/baseline-example.js';
+import {branchAId} from '../../dist/tests/helpers/principals.js';
+
+export async function checkRecordMovementBrowser({phase,key,db,login,errors}){
+  const m=measures.find(item=>item.key===key),fixture=await baselineExample(db,m,true);
+  const {page}=await login('weekly-record-reviewer');
+  await page.getByText('Operating baselines',{exact:true}).click();
+  await page.getByLabel('Operating branch').selectOption(branchAId);
+  await page.getByLabel('Operating measure',{exact:true}).selectOption(key);
+  await page.getByLabel('Operating cutoff date').fill('2025-02-07');
+  await page.getByText('Compare operating weeks',{exact:true}).click();
+  await page.getByText('Review against a time target',{exact:true}).click();
+  await page.getByLabel('Target duration').fill(m.to?'3':'42');
+  await page.getByRole('button',{name:'Review time target',exact:true}).click();
+  const region=page.getByRole('region',{name:'Time target results'});
+  await region.getByRole('button',{name:'Review changes across records'}).click();
+  const register=region.getByRole('region',{name:'Weekly record movement'});
+  const choose=register.getByRole('combobox',{name:'Record change'});
+  await choose.selectOption('previous_only');
+  await register.getByText(/0 records · Weeks ending/).waitFor();
+  await choose.selectOption(m.to?'decreased':'increased');
+  const list=register.getByRole('list',{name:'Records by weekly change'});
+  await list.getByText(m.to?'5 hr less over target':'24 hr more over target',{exact:true}).waitFor();
+  const caption=await list.getByRole('button').innerText();await list.getByRole('button').click();
+  const comparison=register.getByRole('region',{name:'Record week comparison'});
+  const week=comparison.getByRole('region',{name:'Selected week',exact:true});
+  await week.getByRole('button',{name:'View visits (1)'}).click();
+  const visits=week.getByRole('list',{name:'Measured observations'});
+  await visits.getByText('Source revisions',{exact:true}).click();
+  await visits.getByRole('list',{name:'Retained source revisions'}).waitFor();
+  assert.ok((await visits.innerText()).includes(fixture.id));
+  if(caption.startsWith('PO-'))assert.ok((await visits.innerText()).includes(caption.split(' · ')[0]));
+  await register.getByRole('button',{name:'Back to record changes'}).click();
+  await list.getByRole('button',{name:caption,exact:true}).waitFor();
+  assert.equal(await choose.inputValue(),m.to?'decreased':'increased');
+  if(phase==='P9AUS')assert.ok(await register.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Register overflowed the phone');
+  await region.getByRole('button',{name:'Return to weekly observations'}).click();
+  await region.getByLabel('Week to inspect').waitFor();assert.deepEqual(errors,[]);
+  console.log(phase+' signed-in Chromium ranked record changes for '+m.title+', checked an empty group, traced the selected record to its source and restored the ranking.');
+}

@@ -3,8 +3,8 @@ import {randomBytes,createHash} from 'node:crypto';
 import {deliveryFixture} from './delivery-fixture.js';
 import {deliveryCommand,dispatchDelivery,recipientAction,deliveryRead} from '../../src/deliveries/service.js';
 import {contractCommand} from '../../src/contracts/service.js';
-export async function contractFixture(db:{pool:Pool;owner:Pool}){
- const f=await deliveryFixture(db),d=(await f.create()).result.record;
+export async function contractFixture(db:{pool:Pool;owner:Pool},existingSource?:Parameters<typeof deliveryFixture>[1]){
+ const f=await deliveryFixture(db,existingSource),d=(await f.create()).result.record;
  await deliveryCommand(db.pool,f.reviewer,'authorize',{artifactSha256:d.artifactSha256,verifiedRecipient:true,acknowledgeSynthetic:true,reason:'Synthetic recipient and artifact verified'},'contract-delivery-auth',d.id,1,f.options);
  await dispatchDelivery(db.pool,f.ctx,d.id,2,'contract-delivery-dispatch',f.options);
  const token=randomBytes(32).toString('base64url');await deliveryCommand(db.pool,f.ctx,'link',{tokenHash:createHash('sha256').update(token).digest('hex')},'contract-recipient-link',d.id,3,f.options);

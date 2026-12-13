@@ -2,6 +2,7 @@ import {proposalHash} from '../proposals/presentation.js';
 type V=Record<string,any>;
 const escape=(v:unknown)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const money=(v:string)=>{const n=BigInt(v),a=n<0n?-n:n;return `${n<0n?'-':''}$${a/100n}.${String(a%100n).padStart(2,'0')}`;};
+export {escape as escapeHtml,money as formatUsd};
 export function deliveryArtifact(p:V){
  const text=(title:string,value:string)=>`<h2>${escape(title)}</h2><p>${escape(value)}</p>`;
  const scope=text(p.template.headings.scope,p.includedScope)+text(p.template.headings.exclusions,p.exclusions)+text(p.template.headings.alternatives,p.alternativesNote);

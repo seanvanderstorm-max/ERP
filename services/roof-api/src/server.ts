@@ -1,7 +1,8 @@
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {Pool} from 'pg';
-import {runtimeEnvironment} from './config.js';
+import {documentScannerEnvironment,runtimeEnvironment} from './config.js';
+import {createQualifiedClamavScanner} from './documents/qualified-clamav.js';
 import type {Authenticator} from './auth/context.js';
 import {createApp} from './http/app.js';
 import {createIdentityService,identityEnvironment} from './auth/identity.js';
@@ -9,9 +10,11 @@ import {registerWeb} from './http/web.js';
 export async function startServer(authenticate?:Authenticator){
   // Resolve identity configuration before opening the pool; there is no fallback login.
   const identityConfig=authenticate?undefined:{...identityEnvironment(),afterLogin:process.env.ROOF_WEB_ROOT?'/workspace' as const:'/auth/session' as const};
-  const config=runtimeEnvironment(),pool=new Pool({connectionString:config.databaseUrl});
+  const scannerConfig=documentScannerEnvironment(),config=runtimeEnvironment();
+  const scanner=scannerConfig?createQualifiedClamavScanner(scannerConfig):undefined;
+  const pool=new Pool({connectionString:config.databaseUrl});
   let app;
-  try{app=createApp({pool,...(authenticate?{authenticate}:{identity:await createIdentityService(pool,identityConfig!)})});}
+  try{app=createApp({pool,documents:{scanner},...(authenticate?{authenticate}:{identity:await createIdentityService(pool,identityConfig!)})});}
   catch(e){await pool.end();throw e;}
   if(process.env.ROOF_WEB_ROOT)try{await registerWeb(app,process.env.ROOF_WEB_ROOT);}catch(e){await app.close();await pool.end();throw e;}
   const port=Number(process.env.ROOF_API_PORT??8787);
@@ -23,5 +26,5 @@ export async function startServer(authenticate?:Authenticator){
   return app;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
-  try{await startServer();}catch{console.error('API startup refused: a real authenticator and valid database configuration are required.');process.exitCode=1;}
+  try{await startServer();}catch{console.error('API startup refused: verify identity, database and scanner configuration.');process.exitCode=1;}
 }

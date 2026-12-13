@@ -4,19 +4,38 @@ import {requireGrant,uuidPattern,type RequestContext} from '../auth/context.js';
 import {ApiError} from '../domain/errors.js';
 import {withScope} from '../db/scope.js';
 import {mapRow} from '../records/repository.js';
+import {stableJSON} from '../estimates/service.js';
 
 export const MAX_DOCUMENT_BYTES=5*1024*1024;
+export const MAX_CSV_DOCUMENT_BYTES=1024*1024;
 type ScanState='clean'|'quarantined'|'rejected';
-export interface DocumentScanner {name:string;scan(bytes:Buffer,mediaType:string):Promise<ScanState>}
-// The initial seam is transactional: a remote object adapter needs its own commit/recovery contract.
+export interface DocumentScanner {name:string;qualificationIdentity?:string|null;scan(bytes:Buffer,mediaType:string):Promise<ScanState>}
+export type ScannerStatus='available'|'unavailable'|'unconfigured';
+export type ScannerQualification={status:ScannerStatus;identity:string|null};
+export interface PrivateDocumentObjectRef {
+  tenantId:string;
+  entityId:string;
+  objectId:string;
+  key:string;
+}
+/** Build the only object key shape allowed for tenant-owned document content. */
+export function privateDocumentObjectRef(scope:Pick<RequestContext,'tenantId'|'entityId'>,objectId:string):PrivateDocumentObjectRef{
+  if(!scope||!uuidPattern.test(scope.tenantId)||!uuidPattern.test(scope.entityId)||!uuidPattern.test(objectId))
+    throw new ApiError('CONTENT_INTEGRITY',503,'Private document storage scope is invalid');
+  const tenantId=scope.tenantId.toLowerCase(),entityId=scope.entityId.toLowerCase(),canonicalObjectId=objectId.toLowerCase();
+  return Object.freeze({tenantId,entityId,objectId:canonicalObjectId,
+    key:`v1/tenants/${tenantId}/entities/${entityId}/document-content/${canonicalObjectId}`});
+}
+// The initial adapter remains transactional in PostgreSQL. A remote object adapter must use ref.key
+// and define a separate commit/recovery contract before it can be activated.
 export interface DocumentContentStore {
-  put(client:PoolClient,ctx:RequestContext,id:string,bytes:Buffer):Promise<void>;
-  get(client:PoolClient,ctx:RequestContext,id:string):Promise<Buffer>;
+  put(client:PoolClient,ref:PrivateDocumentObjectRef,bytes:Buffer):Promise<void>;
+  get(client:PoolClient,ref:PrivateDocumentObjectRef):Promise<Buffer>;
 }
 export type DocumentOptions={scanner?:DocumentScanner;store?:DocumentContentStore};
 export const postgresContentStore:DocumentContentStore={
-  async put(c,ctx,id,bytes){await c.query('INSERT INTO roof_ops.document_content(tenant_id,entity_id,id,bytes) VALUES($1,$2,$3,$4)',[ctx.tenantId,ctx.entityId,id,bytes]);},
-  async get(c,ctx,id){const row=(await c.query('SELECT bytes FROM roof_ops.document_content WHERE tenant_id=$1 AND entity_id=$2 AND id=$3',[ctx.tenantId,ctx.entityId,id])).rows[0];if(!row)throw new ApiError('CONTENT_UNAVAILABLE',503,'Document content is unavailable');return row.bytes as Buffer;},
+  async put(c,ref,bytes){await c.query('INSERT INTO roof_ops.document_content(tenant_id,entity_id,id,bytes) VALUES($1,$2,$3,$4)',[ref.tenantId,ref.entityId,ref.objectId,bytes]);},
+  async get(c,ref){const row=(await c.query('SELECT bytes FROM roof_ops.document_content WHERE tenant_id=$1 AND entity_id=$2 AND id=$3',[ref.tenantId,ref.entityId,ref.objectId])).rows[0];if(!row)throw new ApiError('CONTENT_UNAVAILABLE',503,'Document content is unavailable');return row.bytes as Buffer;},
 };
 type Document={id:string;jobId:string|null;inspectionId:string|null;revision:number;createdAt:string};
 export type DocumentOwner=string|{inspectionId:string};
@@ -49,7 +68,7 @@ async function document(c:PoolClient,ctx:RequestContext,jobId:DocumentOwner,id:s
   const row=(await c.query(`SELECT id,job_id,inspection_id,revision,created_at FROM roof_ops.document WHERE tenant_id=$1 AND entity_id=$2 AND ${owner.column}=$3 AND id=$4 AND retired_at IS NULL${lock?' FOR UPDATE':''}`,[ctx.tenantId,ctx.entityId,owner.id,id])).rows[0];
   if(!row)throw new ApiError('NOT_FOUND',404,'Document not found');return mapRow(row) as unknown as Document;
 }
-async function audit(c:PoolClient,ctx:RequestContext,docId:string,versionId:string|null,action:'upload'|'download'|'retire'){
+async function audit(c:PoolClient,ctx:RequestContext,docId:string,versionId:string|null,action:'upload'|'download'|'retire'|'rescan'){
   await c.query('INSERT INTO roof_ops.document_audit(tenant_id,entity_id,id,document_id,version_id,action,actor,request_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[ctx.tenantId,ctx.entityId,randomUUID(),docId,versionId,action,ctx.subject,ctx.requestId]);
 }
 function validateUpload(input:Upload){
@@ -60,10 +79,15 @@ function validateUpload(input:Upload){
   if(!Buffer.isBuffer(input.bytes))throw new ApiError('UNSUPPORTED_MEDIA_TYPE',415,'Binary upload required');
   if(input.bytes.length<1||input.bytes.length>MAX_DOCUMENT_BYTES)throw new ApiError('PAYLOAD_TOO_LARGE',413,'File must contain 1 byte to 5 MiB');
   const b=input.bytes;
+  if(input.mediaType==='text/csv'&&b.length>MAX_CSV_DOCUMENT_BYTES)throw new ApiError('PAYLOAD_TOO_LARGE',413,'Private CSV must contain 1 byte to 1 MiB');
+  let csvText:string|null=null;
+  if(input.mediaType==='text/csv')try{csvText=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(b);}catch{/* Invalid UTF-8 fails the media check below. */}
   const signatures:Record<string,boolean>={
     'image/png':b.length>=24&&b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&b.subarray(12,16).toString('ascii')==='IHDR'&&/\.png$/i.test(input.filename),
     'image/jpeg':b.length>=4&&b[0]===255&&b[1]===216&&b[2]===255&&b.at(-2)===255&&b.at(-1)===217&&/\.jpe?g$/i.test(input.filename),
     'application/pdf':/^%PDF-(1\.[0-7]|2\.0)[\r\n]/.test(b.subarray(0,16).toString('ascii'))&&/%%EOF\s*$/.test(b.subarray(-1024).toString('ascii'))&&/\.pdf$/i.test(input.filename),
+    // Content-specific schema validation belongs to the importing workflow. The ordinary scanner still controls access.
+    'text/csv':csvText!==null&&!/[\x00-\x09\x0b\x0c\x0e-\x1f\x7f-\x9f]/.test(csvText)&&/\.csv$/i.test(input.filename),
   };
   if(!Object.hasOwn(signatures,input.mediaType)||!signatures[input.mediaType])throw new ApiError('INVALID_FILE',422,'File type, signature and extension must match');
   if(input.documentId)revision(input.expectedRevision);else if(input.expectedRevision!==undefined)throw new ApiError('INVALID_REQUEST',400,'Revision applies to a new version only');
@@ -75,6 +99,19 @@ async function scan(bytes:Buffer,mediaType:string,scanner?:DocumentScanner):Prom
     const state=await Promise.race([scanner.scan(Buffer.from(bytes),mediaType),new Promise<ScanState>(resolve=>{timer=setTimeout(()=>resolve('quarantined'),5000);timer.unref();})]);
     return {state:['clean','rejected'].includes(state)?state:'quarantined',engine:scanner.name};
   }catch{return {state:'quarantined',engine:scanner.name};}finally{if(timer)clearTimeout(timer);}
+}
+const scannerChecks=new WeakMap<DocumentScanner,{until:number;check:Promise<ScannerStatus>}>();
+export type ScannerFreshness='cached'|'fresh';
+export async function scannerAvailability(options:DocumentOptions,freshness:ScannerFreshness='cached'):Promise<ScannerStatus>{
+ const scanner=options.scanner;if(!scanner)return 'unconfigured';
+ const prior=scannerChecks.get(scanner);if(freshness==='cached'&&prior&&prior.until>Date.now())return prior.check;
+ const check=scan(Buffer.from('RoofUs scanner availability control'),'text/plain',scanner).then(r=>r.state==='clean'?'available' as const:'unavailable' as const);
+ scannerChecks.set(scanner,{until:Date.now()+30000,check});return check;
+}
+export async function scannerQualification(options:DocumentOptions,freshness:ScannerFreshness='cached'):Promise<ScannerQualification>{
+ const status=await scannerAvailability(options,freshness),candidate=options.scanner?.qualificationIdentity;
+ const identity=status==='available'&&typeof candidate==='string'&&/^[a-f0-9]{64}$/.test(candidate)?candidate:null;
+ return {status,identity};
 }
 export async function uploadDocument(pool:Pool,ctx:RequestContext,input:Upload,options:DocumentOptions={}):Promise<{result:Result;replayed:boolean}>{
   requireGrant(ctx,'documents:upload');validateUpload(input);
@@ -102,10 +139,69 @@ export async function uploadDocument(pool:Pool,ctx:RequestContext,input:Upload,o
       doc=mapRow((await c.query('UPDATE roof_ops.document SET revision=revision+1 WHERE tenant_id=$1 AND entity_id=$2 AND id=$3 RETURNING id,job_id,inspection_id,revision,created_at',[ctx.tenantId,ctx.entityId,id])).rows[0]) as unknown as Document;
     }else doc=mapRow((await c.query(`INSERT INTO roof_ops.document(tenant_id,entity_id,id,${ownerDetails.column},revision) VALUES($1,$2,$3,$4,1) RETURNING id,job_id,inspection_id,revision,created_at`,[ctx.tenantId,ctx.entityId,id,ownerDetails.id])).rows[0]) as unknown as Document;
     const verdict=await scan(bytes,input.mediaType,options.scanner),versionId=randomUUID(),objectId=randomUUID();
-    await store.put(c,ctx,objectId,bytes);
+    await store.put(c,privateDocumentObjectRef(ctx,objectId),bytes);
     const version=mapRow((await c.query(`INSERT INTO roof_ops.document_version(tenant_id,entity_id,id,document_id,number,object_id,filename,media_type,byte_length,sha256,scan_state,scan_engine,created_by) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING ${versionColumns}`,[ctx.tenantId,ctx.entityId,versionId,id,doc.revision,objectId,input.filename,input.mediaType,bytes.length,sha256,verdict.state,verdict.engine,ctx.subject])).rows[0]) as unknown as Version;
     await audit(c,ctx,id,versionId,'upload');const result={document:doc,version};
     await c.query('INSERT INTO roof_ops.document_receipt(tenant_id,entity_id,subject,key,request_hash,document_id,response) VALUES($1,$2,$3,$4,$5,$6,$7)',[...identity,requestHash,id,JSON.stringify(result)]);
+    return {result,replayed:false};
+  });
+}
+
+// A rescan always creates a fresh immutable version. The original verdict,
+// bytes and any historical evidence referring to it remain unchanged.
+export async function rescanDocument(pool:Pool,ctx:RequestContext,owner:DocumentOwner,docId:string,sourceVersionId:string,expectedRevision:number,key:string,options:DocumentOptions={}){
+  requireGrant(ctx,'documents:read');requireGrant(ctx,'documents:upload');
+  const ownerDetails=ownerInfo(owner);ids(ownerDetails.id,docId,sourceVersionId);revision(expectedRevision);
+  if(typeof key!=='string'||key.length<1||key.length>200||key.trim()!==key||/[\x00-\x1f\x7f]/.test(key))throw new ApiError('INVALID_REQUEST',400,'Valid Idempotency-Key required');
+  const ownerValue=ownerDetails.id.toLowerCase(),documentId=docId.toLowerCase(),sourceId=sourceVersionId.toLowerCase();
+  const requestHash=digest(Buffer.from(JSON.stringify({action:'rescan',ownerType:ownerDetails.column,ownerId:ownerValue,documentId,sourceVersionId:sourceId,expectedRevision})));
+  return withScope(pool,ctx,async c=>{
+    if(!uuidPattern.test(ctx.subject))throw new ApiError('FORBIDDEN',403,'Current membership required');
+    const member=(await c.query('SELECT * FROM roof_ops.lock_processing_member($1) WHERE tenant_id=$2 AND entity_id=$3',[ctx.subject,ctx.tenantId,ctx.entityId])).rows[0];
+    if(!member)throw new ApiError('FORBIDDEN',403,'Current membership required');
+    const now={...ctx,branchIds:ctx.branchIds.filter(b=>member.branch_ids.includes(b)),grants:ctx.grants.filter(g=>member.grants.includes(g))};
+    requireGrant(now,'documents:read');requireGrant(now,'documents:upload');
+    const identity=[ctx.tenantId.toLowerCase(),ctx.entityId.toLowerCase(),ctx.subject,key];
+    await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[JSON.stringify(['document',...identity])]);
+    const ownerTable=typeof owner==='string'?'job':'inspection';
+    const branch=(await c.query(`SELECT branch_id FROM roof_ops.${ownerTable} WHERE tenant_id=$1 AND entity_id=$2 AND id=$3 AND branch_id=ANY($4::uuid[])`,[ctx.tenantId,ctx.entityId,ownerDetails.id,now.branchIds])).rows[0];
+    if(!branch||(await c.query('SELECT id FROM roof_ops.lock_billing_branch($1)',[branch.branch_id])).rowCount!==1)throw new ApiError('NOT_FOUND',404,'Document owner not found');
+    // A replay confirms the original write and remains available after the
+    // owner closes, while new rescans below recheck current write eligibility.
+    if(typeof owner!=='string')requireGrant(now,'inspections:update');
+    await authorizeOwner(c,now,owner,'documents:read',true);
+    const lockedOwner=(await c.query(`SELECT branch_id FROM roof_ops.${ownerTable} WHERE tenant_id=$1 AND entity_id=$2 AND id=$3`,[ctx.tenantId,ctx.entityId,ownerDetails.id])).rows[0];
+    if(!lockedOwner||lockedOwner.branch_id!==branch.branch_id)throw new ApiError('REVISION_CONFLICT',409,'Document owner changed; refresh and retry');
+    const receipt=(await c.query('SELECT request_hash,document_id,response FROM roof_ops.document_receipt WHERE tenant_id=$1 AND entity_id=$2 AND subject=$3 AND key=$4',identity)).rows[0];
+    if(receipt){
+      if(receipt.request_hash!==requestHash||receipt.document_id!==documentId)throw new ApiError('IDEMPOTENCY_CONFLICT',409,'Idempotency key was used for different input');
+      await document(c,now,owner,documentId);
+      const result=receipt.response;
+      const proof=(await c.query('SELECT * FROM roof_ops.document_rescan WHERE tenant_id=$1 AND entity_id=$2 AND subject=$3 AND key=$4',identity)).rows[0];
+      const version=(await c.query(`SELECT ${versionColumns} FROM roof_ops.document_version WHERE tenant_id=$1 AND entity_id=$2 AND id=$3`,[ctx.tenantId,ctx.entityId,result?.version?.id])).rows[0];
+      const source=(await c.query(`SELECT ${versionColumns} FROM roof_ops.document_version WHERE tenant_id=$1 AND entity_id=$2 AND document_id=$3 AND id=$4`,[ctx.tenantId,ctx.entityId,documentId,sourceId])).rows[0];
+      const events=(await c.query("SELECT * FROM roof_ops.document_audit WHERE tenant_id=$1 AND entity_id=$2 AND document_id=$3 AND version_id=$4 AND action='rescan'",[ctx.tenantId,ctx.entityId,documentId,result?.version?.id])).rows;
+      if(!proof||proof.document_id!==documentId||proof.source_version_id!==sourceId||proof.result_version_id!==result?.version?.id||result?.sourceVersionId!==sourceId||!source||source.number!==expectedRevision||source.scan_state!=='quarantined'||!version||version.document_id!==documentId||version.number!==source.number+1||!['clean','rejected'].includes(version.scan_state)||!version.scan_engine||version.created_by!==ctx.subject||version.sha256!==source.sha256||version.byte_length!==source.byte_length||version.filename!==source.filename||version.media_type!==source.media_type||result?.document?.id!==documentId||result?.document?.revision!==version.number||result?.document?.[typeof owner==='string'?'jobId':'inspectionId']!==ownerValue||stableJSON(mapRow(version))!==stableJSON(result.version)||events.length!==1||events[0].actor!==ctx.subject||events[0].request_id!==proof.request_id)throw new ApiError('CONTENT_INTEGRITY',503,'Rescan receipt integrity failed');
+      return {result,replayed:true};
+    }
+    await authorizeOwner(c,now,owner,'documents:upload');
+    const doc=await document(c,now,owner,documentId,true);
+    if(doc.revision!==expectedRevision)throw new ApiError('REVISION_CONFLICT',409,'Document changed; refresh and review');
+    const source=(await c.query(`SELECT ${versionColumns},object_id FROM roof_ops.document_version WHERE tenant_id=$1 AND entity_id=$2 AND document_id=$3 AND id=$4`,[ctx.tenantId,ctx.entityId,documentId,sourceId])).rows[0];
+    if(!source)throw new ApiError('NOT_FOUND',404,'Document version not found');
+    if(source.number!==doc.revision||source.scan_state!=='quarantined')throw new ApiError('DOCUMENT_RESCAN_INELIGIBLE',409,'Only the current quarantined version may be rescanned');
+    if(!options.scanner||!/^[A-Za-z0-9._-]{1,80}$/.test(options.scanner.name))throw new ApiError('DOCUMENT_SCANNER_UNAVAILABLE',503,'Document scanner is not available');
+    const store=options.store??postgresContentStore,bytes=await store.get(c,privateDocumentObjectRef(ctx,source.object_id));
+    if(!Buffer.isBuffer(bytes)||bytes.length!==source.byte_length||digest(bytes)!==source.sha256)throw new ApiError('CONTENT_INTEGRITY',503,'Document content integrity check failed');
+    const verdict=await scan(bytes,source.media_type,options.scanner);
+    if(verdict.state==='quarantined')throw new ApiError('DOCUMENT_SCANNER_UNAVAILABLE',503,'Document scanner is not available');
+    const versionId=randomUUID(),objectId=randomUUID();await store.put(c,privateDocumentObjectRef(ctx,objectId),bytes);
+    const updated=mapRow((await c.query('UPDATE roof_ops.document SET revision=revision+1 WHERE tenant_id=$1 AND entity_id=$2 AND id=$3 AND revision=$4 RETURNING id,job_id,inspection_id,revision,created_at',[ctx.tenantId,ctx.entityId,documentId,expectedRevision])).rows[0]) as unknown as Document;
+    const version=mapRow((await c.query(`INSERT INTO roof_ops.document_version(tenant_id,entity_id,id,document_id,number,object_id,filename,media_type,byte_length,sha256,scan_state,scan_engine,created_by) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING ${versionColumns}`,[ctx.tenantId,ctx.entityId,versionId,documentId,updated.revision,objectId,source.filename,source.media_type,source.byte_length,source.sha256,verdict.state,verdict.engine,ctx.subject])).rows[0]) as unknown as Version;
+    await c.query('INSERT INTO roof_ops.document_rescan(tenant_id,entity_id,result_version_id,document_id,source_version_id,subject,key,request_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[ctx.tenantId,ctx.entityId,versionId,documentId,sourceId,ctx.subject,key,ctx.requestId]);
+    await audit(c,ctx,documentId,versionId,'rescan');
+    const result={document:updated,version,sourceVersionId:sourceId};
+    await c.query('INSERT INTO roof_ops.document_receipt(tenant_id,entity_id,subject,key,request_hash,document_id,response) VALUES($1,$2,$3,$4,$5,$6,$7)',[...identity,requestHash,documentId,JSON.stringify(result)]);
     return {result,replayed:false};
   });
 }
@@ -132,7 +228,7 @@ export async function downloadDocument(pool:Pool,ctx:RequestContext,jobId:Docume
     const row=(await c.query(`SELECT ${versionColumns},object_id FROM roof_ops.document_version WHERE tenant_id=$1 AND entity_id=$2 AND document_id=$3 AND id=$4`,[ctx.tenantId,ctx.entityId,documentId,versionId])).rows[0];
     if(!row)throw new ApiError('NOT_FOUND',404,'Version not found');
     if(row.scan_state!=='clean')throw new ApiError('DOCUMENT_QUARANTINED',409,'Document is not approved for download');
-    const bytes=await (options.store??postgresContentStore).get(c,ctx,row.object_id);
+    const bytes=await (options.store??postgresContentStore).get(c,privateDocumentObjectRef(ctx,row.object_id));
     if(bytes.length!==row.byte_length||digest(bytes)!==row.sha256)throw new ApiError('CONTENT_INTEGRITY',503,'Document integrity check failed');
     await audit(c,ctx,documentId,versionId,'download');delete row.object_id;
     return {bytes,version:mapRow(row) as unknown as Version};

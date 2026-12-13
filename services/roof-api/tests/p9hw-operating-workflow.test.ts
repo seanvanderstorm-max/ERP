@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setupDatabase} from './helpers/database.js';
+import {documentReviewFixture} from './helpers/document-review.js';
+import {uploadDocument,listVersions} from '../src/documents/service.js';
+import {receiptPng} from './helpers/material-receipt-fixture.js';
+import {randomUUID} from 'node:crypto';
+test('P9HW exact replay recovers one original edition',async()=>{const db=await setupDatabase();try{const f=await documentReviewFixture(db);
+ const payload={jobId:f.job.id,key:randomUUID(),filename:'retry.png',mediaType:'image/png',bytes:receiptPng};const a=await uploadDocument(db.pool,f.writer,payload);
+ assert.equal((await uploadDocument(db.pool,f.writer,payload)).result.version.id,a.result.version.id);await assert.rejects(uploadDocument(db.pool,f.writer,{...payload,filename:'other.png'}));
+ assert.equal((await listVersions(db.pool,f.writer,f.job.id,a.result.document.id)).records.length,1);
+ }finally{await db.close();}});

@@ -1,0 +1,20 @@
+.cash-forecast { min-width: 0; }
+.cash-forecast label { display: grid; gap: .35rem; font-weight: 600; }
+.cash-forecast :is(input,select,textarea) { width: 100%; min-width: 0; }
+.cash-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1rem; margin-bottom: 1.25rem; }
+.cash-toolbar > div { flex: 1 1 18rem; max-width: 42rem; }
+.cash-command { margin-block: 1.2rem; }
+.cash-command fieldset { padding: 1rem; margin: 0 0 1rem; border: 1px solid var(--ru-border); border-radius: .5rem; min-width: 0; }
+.cash-command legend { font-weight: 650; padding-inline: .4rem; }
+.cash-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem; }
+.cash-evidence { display: grid; gap: .65rem; }
+.cash-week-scroll { overflow-x: auto; margin: 1rem 0 1.25rem; }
+.cash-week-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cash-week-scroll :is(th,td) { text-align: right; white-space: nowrap; padding: .55rem .75rem; border-bottom: 1px solid var(--ru-border); }
+.cash-week-scroll :is(th,td):nth-child(-n+2) { text-align: left; }
+.cash-values { display: grid; grid-template-columns: minmax(0,10rem) minmax(0,1fr); gap: .4rem .8rem; }
+.cash-values dt { text-transform: capitalize; color: var(--ru-muted); }
+.cash-values dd { margin: 0; overflow-wrap: anywhere; }
+.cash-values .cash-values, .cash-values ol { margin: 0; }
+.cash-forecast details > summary { cursor: pointer; margin-top: 1rem; }
+@media(max-width: 760px) { .cash-values { grid-template-columns: minmax(0,1fr); } .cash-values dd { margin-bottom: .45rem; } }

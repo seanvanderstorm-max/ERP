@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {afterToday} from './collection-promise-fixture.mjs';
+import {externalProof} from './wip-billing-fixture.mjs';
+import {makeOpenReconcilingItem,loadReconcilingItems} from './wip-reconciling-fixture.mjs';
+import {readOnClick} from './wip-bridge-fixture.mjs';
+import {savedCommand} from './reviewed-supplement-fixture.mjs';
+import {worksheetButton as button} from './scope-worksheet-browser.mjs';
+
+export async function verifyReconcilingItem(page,fixture){
+  const start=afterToday(-2),handoff=afterToday(-1),today=afterToday(0);
+  const item=await makeOpenReconcilingItem(page,fixture,{cutoff:start,dueDate:handoff});
+  const {area,path,owner,control,event}=item,id=event.itemId,detail=path+'/'+id;
+  const open=await loadReconcilingItems(page,area,path,handoff);
+  assert.ok(open.items.some(i=>i.itemId===id));
+  await button(area,'Open reconciling item '+owner).click();
+  await button(area,'Reassign reconciling item').click();
+  const nextOwner='Controller review desk',nextRequest='Provide the dated adjusting journal for the $15.37 control discrepancy.';
+  for(const [label,value] of [['New item owner',nextOwner],['Updated due date',today],['Reassignment date',handoff]])await area.getByLabel(label,{exact:true}).fill(value);
+  await area.getByRole('textbox',{name:'Updated evidence request',exact:true}).fill(nextRequest);
+  await area.getByRole('textbox',{name:'Reassignment reason',exact:true}).fill('The posting requires the controller’s source journal.');
+  const {event:assigned}=await savedCommand(page,detail,()=>button(area,'Save item assignment').click());
+  await loadReconcilingItems(page,area,path,today);
+  await button(area,'Open reconciling item '+nextOwner).click();
+  await area.getByText(nextRequest,{exact:true}).first().waitFor();
+  await button(area,'Resolve reconciling item').click();
+  await area.getByRole('combobox',{name:'Item disposition',exact:true}).selectOption('reconciled');
+  await area.getByLabel('Disposition date',{exact:true}).fill(today);
+  await area.getByRole('textbox',{name:'Disposition reason',exact:true}).fill('Reconciled to journal entry QB-17 after confirming its effective date.');
+  const save=button(area,'Save item disposition');
+  await externalProof(save.locator('xpath=ancestor::form[1]'),'Controller journal detail QB-17 covering the $15.37 difference.');
+  const {event:resolved}=await savedCommand(page,detail,()=>save.click());
+  assert.ok(resolved.revision>assigned.revision);
+  const outstanding=await loadReconcilingItems(page,area,path,today);
+  assert.ok(!outstanding.items.some(i=>i.itemId===id));
+  const closed=await loadReconcilingItems(page,area,path,today,'resolved');
+  assert.ok(closed.items.some(i=>i.itemId===id));
+  const previous=await loadReconcilingItems(page,area,path,start);
+  const prior=previous.items.find(i=>i.itemId===id);
+  assert.deepEqual([prior.owner,prior.status,prior.dueDate,prior.event.sha256],[owner,'open',handoff,event.sha256]);
+  await button(area,'Open reconciling item '+owner).click();
+  const historical=area.getByRole('region',{name:'Item at selected cutoff',exact:true});
+  await historical.getByText(item.request,{exact:true}).waitFor();
+  const source=await readOnClick(page,control.path+'/revisions/'+control.accepted.revision,button(historical,'Open original control comparison'));
+  assert.equal(source.event.sha256,control.accepted.sha256);assert.equal(source.event.amounts.differenceCents,'1537');
+  console.log('P7KP signed-in Chromium carried a $15.37 reconciling item across cutoffs with its owner, due date and evidence request intact. Reassignment and supported disposition cleared the current open list while earlier cutoffs retained the original owner, request and signed-off control.');
+}

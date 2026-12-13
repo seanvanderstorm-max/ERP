@@ -1,0 +1,18 @@
+.group-reporting { min-width:0; }
+.group-toolbar,.group-buttons { display:flex; align-items:end; gap:.7rem; flex-wrap:wrap; }
+.group-picker { flex:1 1 24rem; max-width:42rem; }
+.group-reporting label { display:grid; gap:.35rem; font-weight:600; }
+.group-reporting :is(input,select,textarea) { width:100%; min-width:0; }
+.group-reporting :is(section,form,details) { margin-block:1rem; }
+.group-reporting summary { cursor:pointer; overflow-wrap:anywhere; }
+.group-command fieldset { min-width:0; border:1px solid var(--ru-border); border-radius:.5rem; padding:1rem; margin:0 0 1rem; }
+.group-command legend { padding-inline:.45rem; font-weight:650; }
+.group-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; }
+.group-facts { display:grid; grid-template-columns:minmax(5rem,11rem) minmax(0,1fr); gap:.4rem .8rem; }
+.group-facts dt { text-transform:capitalize; color:var(--ru-muted); }
+.group-facts dd { margin:0; overflow-wrap:anywhere; }
+.group-table { overflow:auto; margin-block:.75rem; }
+.group-table table { border-collapse:collapse; width:100%; }
+.group-table :is(td,th) { padding:.5rem .75rem; text-align:left; border-bottom:1px solid var(--ru-border); }
+.group-table [data-money] { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media(max-width:600px){.group-facts{grid-template-columns:minmax(0,1fr)}.group-facts dd{margin-bottom:.4rem}}

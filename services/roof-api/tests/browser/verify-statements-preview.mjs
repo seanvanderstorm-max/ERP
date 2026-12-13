@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-const {chromium}=await import(process.env.ROOF_PLAYWRIGHT??'file:///C:/Users/Sean/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
-const origin='http://127.0.0.1:8787',browser=await chromium.launch({executablePath:process.env.ROOF_CHROME??'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+const {chromium}=await import(process.env.ROOF_PLAYWRIGHT??'playwright');
+const origin='http://127.0.0.1:8787',browser=await chromium.launch({executablePath:process.env.ROOF_CHROME,headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin+'/workspace');await page.getByRole('link',{name:'Sign in to RoofUs',exact:true}).click();await page.getByLabel('Username',{exact:true}).fill('admin');await page.getByLabel('Password',{exact:true}).fill('admin');await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.getByRole('heading',{name:'Your workspace',exact:true}).waitFor();

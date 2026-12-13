@@ -15,7 +15,7 @@ import {inspectionCommand,inspectionRead} from '../../dist/src/inspections/servi
 import {withScope} from '../../dist/src/db/scope.js';
 import {uploadDocument} from '../../dist/src/documents/service.js';
 if(process.env.ROOF_BROWSER_SYNTHETIC!=='roof_phase2b_synthetic'||databaseEnvironment().testName!=='roof_phase2a_test')throw Error('Isolated inspection test database and explicit opt-in required');
-const {chromium}=await import('file:///C:/Users/Sean/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs');
+const {chromium}=await import('playwright');
 const root=path.resolve('../..'),artifacts=path.join(root,'artifacts/browser/phase2b');await fs.mkdir(artifacts,{recursive:true});
 const db=await setupDatabase(),issuer=await testIssuer(),origin='http://127.0.0.1:8788',ctx={...tenantAWriter,grants:[...operatingGrants]},report={checks:[],pageErrors:[],previewDatabaseReset:false};
 const check=name=>{report.checks.push(name);console.log('PASS '+name);};
@@ -29,7 +29,7 @@ async function close(){if(app){app.server.closeAllConnections();await app.close(
 async function nav(name){if(await page.getByRole('button',{name:'Open navigation',exact:true}).isVisible())await page.getByRole('button',{name:'Open navigation',exact:true}).click();await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name,exact:true}).click();}
 const revision=n=>page.locator('.protected-form').first().getByText('Revision '+n,{exact:true}).waitFor();
 try{
- await start();browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000}});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>report.pageErrors.push(e.message));
+ await start();browser=await chromium.launch({executablePath:process.env.ROOF_CHROME,headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000}});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>report.pageErrors.push(e.message));
  await page.goto(origin);await page.getByRole('link',{name:'Sign in to RoofUs',exact:true}).click();await page.getByRole('heading',{name:'Your workspace',exact:true}).waitFor();await nav('Inspections');await page.getByRole('heading',{name:'No inspections yet',exact:true}).waitFor();check('protected inspection workspace loads an empty scoped list');
  await page.getByRole('button',{name:'Schedule inspection',exact:true}).click();await page.getByLabel('Inspection title',{exact:true}).fill('Synthetic Browser Field Inspection');await page.getByLabel('Inspector',{exact:true}).selectOption(member.id);await page.getByLabel('Local appointment time',{exact:true}).fill('2026-03-08T02:30');await page.getByRole('button',{name:'Save inspection',exact:true}).click();await page.getByText(/local time does not exist/).waitFor();assert.equal((await inspectionRead(db.pool,ctx,'list')).records.length,0);
  await page.getByLabel('Local appointment time',{exact:true}).fill('2026-11-01T01:30');await page.getByRole('button',{name:'Save inspection',exact:true}).click();await page.getByText(/local time occurs twice/).waitFor();await page.getByLabel('Repeated clock time',{exact:true}).selectOption('later');check('DST gaps are rejected and repeated local times require an explicit occurrence');

@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import {fileAcceptedPacket,chicagoToday} from './depreciation-filing-fixture.mjs';
+import {recordDeficiency} from './depreciation-deficiency-fixture.mjs';
+import {readReviewFile} from './depreciation-review-fixture.mjs';
+import {sampleSignedFile} from './sample-signed-file.mjs';
+import {reopenSavedClaim} from './scope-source-entry.mjs';
+import {savedCommand} from './reviewed-supplement-fixture.mjs';
+import {worksheetButton as button} from './scope-worksheet-browser.mjs';
+
+export async function verifyDeficiencyReply(page,fixture){
+  const file=await fileAcceptedPacket(page,fixture);
+  const first=await recordDeficiency(page,file,{name:'Roof certificate',wording:'Return a corrected certificate with the actual roof completion date.'});
+  const other=await recordDeficiency(page,file,{name:'Paid invoice',wording:'Provide a receipt showing the customer paid the invoice.'});
+  const doc=await sampleSignedFile(page,fixture,'corrected-certificate','Corrected synthetic roofing completion certificate.');
+  const {article}=first;
+  await button(article,'Record deficiency reply').click();
+  await article.getByLabel('Deficiency reply date',{exact:true}).fill(chicagoToday());
+  await article.getByLabel('Deficiency reply wording',{exact:true}).fill('The replacement certificate includes the actual completion date.');
+  await article.getByLabel('Reply recipient',{exact:true}).fill('Carrier recovery desk');
+  await article.getByLabel('Reply delivery reference',{exact:true}).fill('Carrier reply upload R-301');
+  await article.getByRole('combobox',{name:'Corrected evidence source',exact:true}).selectOption('job_document');
+  await article.getByRole('combobox',{name:'Corrected evidence document',exact:true}).selectOption(doc.document.id);
+  await article.getByRole('combobox',{name:'Corrected evidence version',exact:true}).selectOption(doc.version.id);
+  const {event:reply}=await savedCommand(page,file.base,()=>button(article,'Save deficiency reply').click());
+  assert.equal(reply.data.evidence.sha256,doc.version.sha256);
+  await reopenSavedClaim(page);
+  const before=await readReviewFile(page,file.base);
+  assert.equal(before.report.replySummary.awaitingCarrierCount,1);assert.equal(before.report.replySummary.awaitingReplyCount,1);
+  assert.equal(before.report.deficiencies.openCount,2);
+  assert.equal(before.report.deficiencies.items.find(i=>i.deficiencyId===other.event.id).status,'open');
+  await article.getByText(/Carrier reply upload R-301/).first().waitFor();
+  await button(article,'Record carrier confirmation').click();
+  await article.getByLabel('Carrier confirmation date',{exact:true}).fill(chicagoToday());
+  await article.getByLabel('Confirmation reason',{exact:true}).fill('Carrier accepted the revised certificate for this filing.');
+  await article.getByRole('combobox',{name:'Confirmation evidence source',exact:true}).selectOption('external_reference');
+  await article.getByLabel('External evidence reference',{exact:true}).fill('Carrier acknowledgement ACK-302');
+  const {event:confirmation}=await savedCommand(page,file.base,()=>button(article,'Save carrier confirmation').click());
+  const {report}=await readReviewFile(page,file.base,{refresh:true});
+  assert.equal(report.replySummary.resolvedCount,1);assert.equal(report.replySummary.awaitingReplyCount,1);
+  assert.equal(report.deficiencies.openCount,1);
+  const entry=report.deficiencies.items.find(i=>i.deficiencyId===first.event.id);
+  assert.equal(entry.status,'resolved');assert.equal(entry.filing.sha256,file.filing.sha256);
+  for(const digest of [reply.sha256,doc.version.sha256,confirmation.sha256])assert.ok(JSON.stringify(entry).includes(digest));
+  await article.getByText(/ACK-302/).first().waitFor();
+  await other.article.getByText(/Provide a receipt showing the customer paid/).waitFor();
+  console.log('P7IZ signed-in Chromium attached the corrected certificate to its exact filing and deficiency, reopened the claim to verify it was awaiting the carrier, then recorded carrier confirmation while the other request remained open.');
+}

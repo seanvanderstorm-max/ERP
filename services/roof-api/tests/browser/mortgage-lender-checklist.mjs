@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {createMortgageCase,readMortgageCase} from './mortgage-case-fixture.mjs';
+import {addLenderDocument,completeLenderDocument,documentCard} from './mortgage-document-fixture.mjs';
+import {sampleSignedFile} from './sample-signed-file.mjs';
+import {savedCommand} from './reviewed-supplement-fixture.mjs';
+import {worksheetButton as button} from './scope-worksheet-browser.mjs';
+
+export async function verifyLenderChecklist(page,fixture){
+  const s=await createMortgageCase(page,fixture),current=await readMortgageCase(page,s.checks,s.base);
+  const today=current.report.documentChecklist.asOfDate,midnight=Date.parse(today+'T12:00:00Z');
+  const day=n=>new Date(midnight+n*86400000).toISOString().slice(0,10);
+  const expired=await addLenderDocument(page,s,{name:'Final roof inspection',owner:'Field supervisor',source:'Lender checklist line 4',due:day(-1)});
+  const dueToday=await addLenderDocument(page,s,{name:'Lien waiver',owner:'Vendor desk',source:'Loan servicing email 7',due:today});
+  const invoice=await addLenderDocument(page,s,{name:'Final contractor invoice',owner:'Project accounting',source:'Lender checklist line 8',requested:today});
+  const before=(await readMortgageCase(page,s.checks,s.base)).report.documentChecklist;
+  assert.equal(before.timeZone,'America/Chicago');assert.equal(before.overdueCount,1);assert.equal(before.openCount,3);
+  assert.equal(before.items.find(i=>i.itemId===invoice.id).dueDate,null);
+  const late=documentCard(s,expired.name);
+  await button(late,'Revise document request').click();
+  await late.getByLabel('Revised document owner',{exact:true}).fill('Independent inspection company');
+  await late.getByLabel('Revised document due date',{exact:true}).fill(day(-1));
+  await late.getByLabel('Revision reason',{exact:true}).fill('Lender identified the independent inspector as responsible.');
+  await late.getByLabel('Revised request source',{exact:true}).fill('Updated mortgage desk instructions 112');
+  const {event:revision}=await savedCommand(page,s.base,()=>button(late,'Save revised request').click());
+  assert.equal(revision.data.itemId,expired.id);
+  const pdf=await sampleSignedFile(page,fixture,'invoice','Synthetic final invoice supplied for lender review.');
+  const completion=await completeLenderDocument(page,s,invoice,today,pdf);
+  const {report}=await readMortgageCase(page,s.checks,s.base),check=report.documentChecklist;
+  const find=id=>check.items.find(i=>i.itemId===id);
+  assert.equal(check.openCount,2);assert.equal(check.completedCount,1);assert.equal(check.overdueCount,1);
+  assert.equal(find(expired.id).ownerName,'Independent inspection company');assert.equal(find(expired.id).overdue,true);
+  assert.equal(find(expired.id).originalRequest.sha256,expired.event.sha256);
+  assert.equal(find(dueToday.id).overdue,false);assert.equal(find(dueToday.id).status,'outstanding');
+  assert.equal(find(invoice.id).status,'completed');assert.equal(find(invoice.id).completion.event.sha256,completion.sha256);
+  assert.equal(find(invoice.id).completion.evidence.sha256,pdf.version.sha256);
+  await late.getByText(/Overdue/).first().waitFor();await late.getByText(/Independent inspection company/).first().waitFor();
+  await documentCard(s,dueToday.name).getByText(/Outstanding/).first().waitFor();
+  await documentCard(s,invoice.name).getByText(/Completed/).first().waitFor();
+  assert.equal(report.currentCheck.sha256,s.current.sha256);
+  console.log('P7IJ signed-in Chromium kept an overdue inspection, a waiver due today, and a completed invoice distinct on the lender checklist, preserved the original request after an owner correction, and linked the exact completed PDF version without changing the held-check balance.');
+}

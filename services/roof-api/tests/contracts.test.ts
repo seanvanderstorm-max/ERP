@@ -78,7 +78,7 @@ test('explicit existing job linking respects its reviewed revision and preserves
   await assert.rejects(contractCommand(db.pool,f.ctx,'convert',input,'stale-job',r.id,2,f.contractOptions),e=>(e as ApiError).code==='JOB_REVISION_CONFLICT');
   const linked=(await contractCommand(db.pool,f.ctx,'convert',{...input,jobRevision:2},'link',r.id,2,f.contractOptions)).result;assert.deepEqual(linked.job,renamed.record);assert.equal(linked.auditEventId,null);
   const otherProperty=(await createRecord(db.pool,f.ctx,{kind:'properties',key:'other-property',payload:{customerId:r.customerId,addressLine1:'Other property',city:'Austin',stateCode:'TX',postalCode:'78701'}})).result.record;
-  await assert.rejects(editRecord(db.pool,f.ctx,{kind:'jobs',id:j.id,expectedRevision:2,payload:{propertyId:otherProperty.id}}),e=>(e as ApiError).status===422);
+  await assert.rejects(editRecord(db.pool,f.ctx,{kind:'jobs',id:j.id,expectedRevision:2,payload:{propertyId:otherProperty.id}}),e=>(e as ApiError).status===409&&(e as ApiError).code==='JOB_IDENTITY_RETAINED');
   const edited=await editRecord(db.pool,f.ctx,{kind:'jobs',id:j.id,expectedRevision:2,payload:{name:'Later operational job name'}});assert.equal(edited.record.revision,3);assert.equal((await contractManifest(db.pool,f.ctx)).conversions[0].snapshot.job.name,'Reviewed newer name');
   assert.equal((await contractRead(db.pool,f.ctx,'job',{id:j.id})).record.id,r.id);
  }finally{await db.close();}

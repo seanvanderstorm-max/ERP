@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {measures} from '../../dist/src/operating-baselines/definitions.js';
+import {baselineExample} from '../../dist/tests/helpers/baseline-example.js';
+import {branchAId,branchA2Id} from '../../dist/tests/helpers/principals.js';
+
+export async function checkWeekStaysBrowser({phase,key,db,login,errors}){
+  const m=measures.find(item=>item.key===key);
+  await baselineExample(db,m,true);
+  const {page}=await login('weekly-observation-reviewer');
+  await page.getByText('Operating baselines',{exact:true}).click();
+  await page.getByLabel('Operating branch').selectOption(branchAId);
+  await page.getByLabel('Operating measure',{exact:true}).selectOption(key);
+  await page.getByLabel('Operating cutoff date').fill('2025-02-07');
+  await page.getByText('Compare operating weeks',{exact:true}).click();
+  await page.getByText('Review against a time target',{exact:true}).click();
+  await page.getByLabel('Target duration').fill(m.to?'3':'42');
+  await page.getByRole('button',{name:'Review time target',exact:true}).click();
+  await page.getByText('View target history',{exact:true}).click();
+  await page.getByLabel('History length').selectOption('4');
+  await page.getByText('Compare with the preceding period',{exact:true}).click();
+  const comparison=page.getByRole('region',{name:'Target period comparison',exact:true});
+  const buttons=comparison.getByRole('button',{name:/^Review (records over|over only)/});
+  await buttons.first().waitFor();
+  const groupButton=buttons.filter({hasText:'1 record'});
+  await groupButton.click();
+  const group=page.getByRole('region',{name:'Period record review',exact:true});
+  await group.getByRole('button').first().click();
+  const week=group.getByRole('button',{name:'Review observations for 2025-01-31'});
+  await week.click();
+  const evidence=group.getByRole('region',{name:'Observations for 2025-01-31'});
+  const items=evidence.getByRole('list',{name:'Individual observations'}).getByRole('listitem');
+  await items.first().waitFor();
+  assert.equal(await items.count(),m.to?2:1);
+  await items.first().getByText('Within target',{exact:true}).waitFor();
+  if(m.to)await items.last().getByText('6 h over target',{exact:true}).waitFor();
+  else await items.first().getByText(/Open at cutoff/).waitFor();
+  await items.last().getByText('Source revisions',{exact:true}).click();
+  await evidence.getByRole('list',{name:'Retained source revisions'}).waitFor();
+  if(phase==='P9ABR')assert.ok(await group.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Observation evidence overflowed the phone');
+  await week.click();
+  assert.equal(await evidence.count(),0);
+  await page.getByLabel('Operating branch').selectOption(branchA2Id);
+  assert.equal(await group.count(),0);
+  assert.deepEqual(errors,[]);
+  console.log(phase+' signed-in Chromium reviewed individual observations for '+m.title+', including duration, threshold, source history and branch switching.');
+}

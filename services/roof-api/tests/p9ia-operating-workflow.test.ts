@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setupDatabase} from './helpers/database.js';
+import {documentReviewFixture} from './helpers/document-review.js';
+import {documentReviewUsage} from '../src/documents/review-usage.js';
+import {randomUUID} from 'node:crypto';
+test('P9IA attachment use is independently scoped and paginated',async()=>{const db=await setupDatabase();try{const f=await documentReviewFixture(db);const data={...f.fieldData,documents:[{documentId:f.clean.document.id,versionId:f.clean.version.id}]};await f.createField({...data,title:'First roof review'},'usage-one');await f.createField({...data,title:'Second roof review',fieldDate:'2026-01-04',actualIntervals:[]},'usage-two');
+ const read=(ctx:any=f.writer,afterId?:string)=>documentReviewUsage(db.pool,ctx,f.job.id,f.clean.document.id,f.clean.version.id,{limit:'1',afterId});
+ const first=await read();assert.ok(first.nextAfterId);const second=await read(f.writer,first.nextAfterId);assert.notEqual(first.items[0]!.recordId,second.items[0]!.recordId);
+ assert.equal((await read({...f.writer,grants:f.writer.grants.filter(g=>g!=='field:read')})).items.length,0);
+ await assert.rejects(documentReviewUsage(db.pool,f.writer,randomUUID(),f.clean.document.id,f.clean.version.id,{}),{code:'NOT_FOUND'});
+ }finally{await db.close();}});

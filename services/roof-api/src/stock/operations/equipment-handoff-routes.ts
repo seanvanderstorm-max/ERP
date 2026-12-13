@@ -1,0 +1,20 @@
+import type {FastifyInstance,FastifyRequest} from 'fastify';
+import type {Pool} from 'pg';
+import {requireGrant,type RequestContext} from '../../auth/context.js';
+import {id,type V} from '../../claims/amendment-base.js';
+import {pageLimit} from '../../claim-collections/collection-job-journal.js';
+import {withScope} from '../../db/scope.js';
+import {exact} from '../../estimates/calculation.js';
+import {stockBranch} from '../count-journal.js';
+import {handoffAccess,handoffPage} from './p8ch.js';
+export function registerEquipmentHandoffs(app:FastifyInstance,pool:Pool,guard:(r:FastifyRequest)=>Promise<void>,context:(r:FastifyRequest)=>RequestContext){
+  app.get('/v1/branches/:branchId/equipment/job-cost-handoffs',{preHandler:guard},async(req,reply)=>{
+    const branchId=id((req.params as V).branchId),q=req.query as V;exact(q,['jobId','afterId','limit'],['jobId']);
+    const jobId=id(q.jobId),after=q.afterId===undefined?null:id(q.afterId),limit=pageLimit(q.limit);
+    const result=await withScope(pool,context(req),async c=>{const ctx=await stockBranch(c,context(req),branchId);
+      for(const g of handoffAccess)requireGrant(ctx,g,branchId);
+      return handoffPage({c,ctx,branchId},jobId,after,limit);
+    },true);
+    return reply.header('Cache-Control','private, no-store').send(result);
+  });
+}

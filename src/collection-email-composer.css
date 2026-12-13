@@ -1,0 +1,54 @@
+.collection-email {
+  min-width: 0;
+  margin-block: 0.75rem;
+  text-align: left;
+}
+.collection-email-toggle,
+.collection-email-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.collection-email-editor {
+  box-sizing: border-box;
+  width: min(100%, 42rem);
+  margin-top: 0.65rem;
+  padding: 1rem;
+  color: var(--ru-text, inherit);
+  background: var(--ru-panel, transparent);
+  border: 1px solid var(--ru-border, #aab3bc);
+  border-radius: 0.6rem;
+}
+.collection-email .collection-email-editor label {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.collection-email-editor input,
+.collection-email-editor select,
+.collection-email-editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  color: inherit;
+  background-color: var(--ru-bg, Canvas);
+  border: 1px solid var(--ru-border, #aab3bc);
+  border-radius: 0.35rem;
+  font: inherit;
+  font-weight: 400;
+}
+.collection-email-editor textarea { resize: vertical; line-height: 1.5; }
+.collection-email-editor p { margin: 0.6rem 0 0; font-size: 0.82rem; }
+.collection-email-actions { flex-wrap: wrap; }
+.collection-email-personalize { margin-bottom: 0.85rem; }
+.collection-email-preferences {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.collection-email-preferences legend { font-weight: 650; }
+.collection-email-preferences p { margin: 0.4rem 0 1rem; }

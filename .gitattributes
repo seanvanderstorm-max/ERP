@@ -1,0 +1,4 @@
+# Keep migration checksums identical across platforms.
+*.sql -text
+*.sh text eol=lf
+*.cmd text eol=crlf

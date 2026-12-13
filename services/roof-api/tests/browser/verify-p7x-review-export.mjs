@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {readFile} from 'node:fs/promises';
+import {parseBulkCsv} from '../../../../src/lib/bulk-csv.mjs';
+import {createApp} from '../../dist/src/http/app.js';
+import {registerWeb} from '../../dist/src/http/web.js';
+
+const origin='http://127.0.0.1:8823',root=path.resolve('../..');
+const {chromium}=await import(process.env.ROOF_PLAYWRIGHT??'playwright');
+const app=createApp({pool:{query(){throw Error('Unexpected database access');}},authenticate:async()=>{throw Error('Unexpected backend request');}});
+await registerWeb(app,path.join(root,'dist'));await app.listen({host:'127.0.0.1',port:8823});
+const uid=n=>`00000000-0000-4000-8000-${n.toString(16).padStart(12,'0')}`,identity={subject:uid(1),tenantId:uid(2),entityId:uid(3),branchIds:[uid(4)],grants:['scope:read','customers:read','customers:create']},errors=[],calls=[];
+let browser,fail=false;
+try{
+ browser=await chromium.launch({executablePath:process.env.ROOF_CHROME,headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(u.origin!==origin)return route.abort();
+  if(u.pathname==='/auth/session')return route.fulfill({status:200,json:{context:identity,csrfToken:'synthetic-csrf'}});
+  if(u.pathname==='/health')return route.fulfill({status:200,json:{service:'roof-operational-api',status:'ok',scannerConfigured:false,realDataReady:false}});
+  if(u.pathname==='/v1/operating-records/scope')return route.fulfill({status:200,json:{entities:[{id:identity.entityId,name:'Synthetic company'}],branches:[{id:identity.branchIds[0],name:'Main'}]}});
+  if(u.pathname==='/v1/workspace-catalog/customers')return route.fulfill({status:200,json:{scope:identity,catalogFingerprint:'a'.repeat(64),records:[],nextCursor:null}});
+  if(u.pathname==='/v1/workspace-catalog/check')return route.fulfill({status:200,json:{scope:identity,fingerprints:{customers:'a'.repeat(64)}}});
+  if(u.pathname==='/v1/bulk/review-receipt-overlaps'){
+   const body=req.postDataJSON();calls.push(body);assert.equal(req.headers()['x-csrf-token'],'synthetic-csrf');assert.deepEqual(Object.keys(body).sort(),['kind','sourceIds']);assert.ok(body.sourceIds.length<=500);
+   if(fail&&calls.length===2)return route.fulfill({status:503,json:{message:'The receipt review is too large to complete.'}});
+   return route.fulfill({status:200,json:{scope:identity,kind:body.kind,results:body.sourceIds.map(sourceId=>({sourceId,status:sourceId===' 001 '?'possible_match':'no_visible_match'}))}});
+  }
+  if(u.pathname.startsWith('/v1/'))throw Error('Unexpected protected request '+u.pathname);return route.continue();
+ });
+ await page.goto(origin+'/workspace');await page.getByRole('heading',{name:'Your workspace',exact:true}).waitFor();await page.getByRole('button',{name:'Import & export',exact:true}).click();
+ const panel=page.getByRole('region',{name:'Review IDs from saved import records'});
+ const csv=['sourceId',' 001 ',' 001 ','=2+3',...Array.from({length:600},(_,i)=>'id'+i)].join('\n');
+ await panel.getByLabel('Choose CSV for saved import review').setInputFiles({name:'candidate.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+ await panel.getByText('CSV: candidate.csv',{exact:false}).waitFor();await panel.getByRole('button',{name:'Check saved import records'}).click();
+ await panel.getByText('Checked 603 rows: 2 possible matches, 601 without a visible match.',{exact:false}).waitFor();
+ assert.deepEqual(calls.map(c=>c.sourceIds.length),[500,102]);assert.equal(calls[0].sourceIds[0],' 001 ');
+ await panel.getByLabel('Filter saved import review results').selectOption('possible_match');
+ await panel.getByText('Showing 2 of 603 reviewed rows.',{exact:true}).waitFor();
+ assert.equal(await panel.getByRole('table').getByRole('row').count(),3);
+ const [partialJsonDownload]=await Promise.all([page.waitForEvent('download'),panel.getByRole('button',{name:'Download filtered review JSON'}).click()]);
+ const partialJson=JSON.parse(await readFile(await partialJsonDownload.path(),'utf8'));assert.match(partialJsonDownload.suggestedFilename(),/partial/);assert.equal(partialJson.selection,'possible_match');assert.equal(partialJson.includedCount,2);assert.equal(partialJson.totalReviewed,603);assert.equal(partialJson.rows.length,2);assert.ok(partialJson.rows.every(row=>row.sourceId===' 001 '));assert.match(partialJson.limitations,/partial report/);
+ await panel.getByText('The full-report buttons below include all 603 reviewed rows, regardless of the filter.',{exact:false}).waitFor();
+ const [jsonDownload]=await Promise.all([page.waitForEvent('download'),panel.getByRole('button',{name:'Download exact review JSON'}).click()]);
+ const json=JSON.parse(await readFile(await jsonDownload.path(),'utf8'));assert.equal(json.rows.length,603);assert.equal(json.rows[0].sourceId,' 001 ');assert.equal(json.rows[2].sourceId,'=2+3');assert.equal(json.rows.at(-1).sourceId,'id599');assert.equal(json.timeSource,'device_clock');assert.match(json.limitations,/does not mean/);
+ const [csvDownload]=await Promise.all([page.waitForEvent('download'),panel.getByRole('button',{name:'Download spreadsheet review CSV'}).click()]);
+ const exported=parseBulkCsv(await readFile(await csvDownload.path(),'utf8'));assert.equal(exported.rows.length,603);assert.equal(exported.rows[2][exported.headers.indexOf('source_id')],"'=2+3");assert.match(exported.rows[0][exported.headers.indexOf('advisory_notice')],/does not mean/);
+ await panel.getByLabel('Filter saved import review results').selectOption('no_visible_match');await panel.getByText('Showing 601 of 603 reviewed rows.',{exact:true}).waitFor();
+ await panel.getByRole('button',{name:'Next results'}).click();assert.equal(await panel.getByText('Page 2 of 7',{exact:true}).count(),1);
+ const [partialCsvDownload]=await Promise.all([page.waitForEvent('download'),panel.getByRole('button',{name:'Download filtered review CSV'}).click()]);
+ const partialCsv=parseBulkCsv(await readFile(await partialCsvDownload.path(),'utf8')),column=name=>partialCsv.headers.indexOf(name);assert.match(partialCsvDownload.suggestedFilename(),/partial/);assert.equal(partialCsv.rows.length,601);assert.equal(partialCsv.rows[0][column('source_id')],"'=2+3");assert.equal(partialCsv.rows.at(-1)[column('source_id')],'id599');assert.equal(partialCsv.rows[0][column('selection')],'no_visible_match');assert.equal(partialCsv.rows[0][column('included_count')],'601');assert.equal(partialCsv.rows[0][column('total_reviewed')],'603');
+ await panel.getByLabel('Filter saved import review results').selectOption('possible_match');assert.equal(await panel.getByText('Page 1 of 1',{exact:true}).count(),1);
+ await panel.getByLabel('Original ID column for saved import review').selectOption('');assert.equal(await panel.getByText('Checked 603 rows:',{exact:false}).count(),0);assert.equal(await panel.getByRole('button',{name:'Download exact review JSON'}).count(),0);
+ await panel.getByLabel('Original ID column for saved import review').selectOption('0');calls.length=0;fail=true;await panel.getByRole('button',{name:'Check saved import records'}).click();await panel.getByRole('alert').waitFor();
+ assert.equal(await panel.getByText('Checked 603 rows:',{exact:false}).count(),0);assert.equal(await panel.getByRole('button',{name:'Download exact review JSON'}).count(),0);assert.equal(await panel.getByRole('button',{name:'Download spreadsheet review CSV'}).count(),0);assert.equal(calls.length,2);
+ fail=false;calls.length=0;await panel.getByRole('button',{name:'Check saved import records'}).click();await panel.getByText('Checked 603 rows: 2 possible matches, 601 without a visible match.',{exact:false}).waitFor();
+ let deniedDownloads=0;page.on('download',()=>deniedDownloads++);await panel.getByLabel('Filter saved import review results').selectOption('no_visible_match');identity.grants.push('claims:read');await panel.getByRole('button',{name:'Download filtered review JSON'}).click();await panel.getByRole('button',{name:'Download filtered review JSON'}).waitFor({state:'detached'});assert.equal(deniedDownloads,0);
+ await panel.getByRole('heading',{name:'Review IDs from saved import records'}).waitFor();assert.equal(await panel.getByText('CSV: candidate.csv',{exact:false}).count(),0);
+ await panel.getByLabel('Choose CSV for saved import review').setInputFiles({name:'unmatched.csv',mimeType:'text/csv',buffer:Buffer.from('sourceId\nunique')});
+ await panel.getByText('CSV: unmatched.csv',{exact:false}).waitFor();await panel.getByRole('button',{name:'Check saved import records'}).click();
+ await panel.getByText('Checked 1 rows:',{exact:false}).waitFor();await panel.getByLabel('Filter saved import review results').selectOption('possible_match');
+ await panel.getByText('No rows match this filter.',{exact:true}).waitFor();assert.equal(await panel.getByRole('table').count(),0);assert.equal(await panel.getByRole('button',{name:'Download filtered review JSON'}).isDisabled(),true);assert.equal(await panel.getByRole('button',{name:'Download filtered review CSV'}).isDisabled(),true);
+ assert.deepEqual(errors,[]);await context.close();console.log('PASS receipt overlap exact IDs, 601 distinct IDs in 2 requests, pagination, partial failure and scope reset');
+}finally{await browser?.close();app.server.closeAllConnections();await app.close();}

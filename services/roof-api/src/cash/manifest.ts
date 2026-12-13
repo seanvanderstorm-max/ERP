@@ -1,3 +1,8 @@
+import {managementPreservation} from '../management-statements/manifest.js';
+import {comparisonPreservation} from '../comparative-statements/manifest.js';
+import {budgetPreservation} from '../operating-budgets/manifest.js';
+import {groupPreservation} from '../group-reporting/manifest.js';
+import {forecastPreservation} from '../cash-forecasts/manifest.js';
 import type {Pool,PoolClient} from 'pg';
 import type {RequestContext} from '../auth/context.js';
 import type {V} from '../material-receipts/calculation.js';
@@ -22,5 +27,5 @@ export async function scopedCashManifest(c:PoolClient,ctx:RequestContext){const 
  }
  refs(expected,p.sourceProofs);if(stableJSON(cashCalculation(s.kind,s.data,p))!==stableJSON(p.calculation))bad();const {claims,calculation,basisSha256,...basis}=p;if(proposalHash(basis)!==basisSha256)bad();if(s.state==='accepted'&&(s.preparedBy===s.reviewedBy||!s.reviewedBy||!s.reviewNotes||!s.effectiveRevision||!p.calculation.ready||[...p.documents,...p.sourceProofs].some((d:V)=>d.scanState!=='clean'||d.number!==d.documentRevision)))bad();}
  for(const raw of records){const r=mapRow(raw) as V,h=versions.filter(v=>v.record_id===r.id);if(h.length!==r.revision||h.some((v,i)=>v.number!==i+1)||stableJSON(h.at(-1)?.snapshot)!==stableJSON(r))bad();await cashRetained(c,r);let accepted:V|null=null;for(const v of h){const s=v.snapshot,first=h[0].snapshot;if(s.kind!==r.kind||cashFrozen(s.kind).some(k=>stableJSON(first.data[k])!==stableJSON(s.data[k])))bad();if(accepted)retainCashClaims(s.kind,accepted,s.data);if(v.action==='accept'&&(s.state!=='accepted'||s.reviewedBy!==v.actor||s.effectiveRevision!==v.number))bad();if(s.state==='accepted')accepted=s.data;}}
- const seen=new Set();for(const cmd of commands){const v=versions.find(v=>v.id===cmd.response?.versionId);if(!v||seen.has(v.id)||v.record_id!==cmd.record_id||v.actor!==cmd.subject||stableJSON(v.snapshot)!==stableJSON(cmd.response.record))bad();seen.add(v.id);}if(seen.size!==versions.length)bad();return {records,versions,commands,sha256:proposalHash({records,versions,commands})};}
+ const seen=new Set();for(const cmd of commands){const v=versions.find(v=>v.id===cmd.response?.versionId);if(!v||seen.has(v.id)||v.record_id!==cmd.record_id||v.actor!==cmd.subject||stableJSON(v.snapshot)!==stableJSON(cmd.response.record))bad();seen.add(v.id);}if(seen.size!==versions.length)bad();const managementStatements=await managementPreservation(c,ctx);const comparativeStatements=await comparisonPreservation(c,ctx);const operatingBudgets=await budgetPreservation(c,ctx);const groupReporting=await groupPreservation(c,ctx);const forecasts=await forecastPreservation(c,ctx);const evidence={records,versions,commands,...(forecasts.length?{forecasts}:{}),...(groupReporting?{groupReporting}:{}),...(operatingBudgets?{operatingBudgets}:{}),...(comparativeStatements?{comparativeStatements}:{}),...(managementStatements?{managementStatements}:{})};return {...evidence,sha256:proposalHash(evidence)};}
 export const cashManifest=(pool:Pool,ctx:RequestContext)=>withScope(pool,ctx,c=>scopedCashManifest(c,ctx),true);

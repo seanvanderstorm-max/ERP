@@ -1,0 +1,6 @@
+import test from 'node:test';
+import {checkWeeklyWorksheet} from './helpers/check-weekly-worksheet.js';
+
+test("P9BHX Saved worksheet comparison \u00b7 Time to approve a discrepancy remedy", async () => {
+  await checkWeeklyWorksheet("case-in-review-to-accepted", "in_review", "accepted", true);
+});

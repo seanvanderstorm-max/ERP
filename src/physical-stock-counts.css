@@ -1,0 +1,36 @@
+.physical-stock-counts { min-width: 0; }
+.physical-stock-counts .section-head { gap: 1rem; flex-wrap: wrap; }
+.stock-fields, .stock-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 200px),1fr)); gap: .85rem 1.25rem; }
+.stock-filters { max-width: 640px; margin-bottom: 1.5rem; }
+.physical-stock-counts label { display: grid; gap: .4rem; font-weight: 600; }
+.physical-stock-counts input, .physical-stock-counts select, .physical-stock-counts textarea { min-width: 0; width: 100%; box-sizing: border-box; }
+.stock-register-scroll { overflow-x: auto; }
+.stock-register { width: 100%; border-collapse: collapse; text-align: left; }
+.stock-register td, .stock-register th { border-bottom: 1px solid var(--ru-border); padding: .8rem .6rem; vertical-align: top; }
+.stock-register small { display: block; font-weight: 400; color: var(--ru-muted); }
+.stock-number, .stock-totals dd { font-variant-numeric: tabular-nums; }
+.stock-entry, .stock-detail { border-top: 1px solid var(--ru-border); margin-top: 1.5rem; padding-top: 1rem; }
+.stock-entry fieldset { min-width: 0; margin: 1rem 0; padding: 1rem; border: 1px solid var(--ru-border); border-radius: .5rem; }
+.stock-entry legend { font-weight: 700; padding: 0 .35rem; }
+.stock-totals { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1rem 0; }
+.stock-totals dt, .stock-evidence dt { color: var(--ru-muted); }
+.stock-totals dd { font-size: 1.35rem; font-weight: 650; margin: .2rem 0; }
+.stock-totals small { font-size: .8rem; font-weight: 400; }
+.stock-evidence { display: grid; grid-template-columns: minmax(100px, 12rem) minmax(0,1fr); gap: .5rem 1rem; }
+.stock-evidence dd { margin: 0; overflow-wrap: anywhere; }
+.stock-evidence dd, .stock-evidence li { container: stock-value / inline-size; min-width: 0; }
+@container stock-value (max-width: 24rem) {
+  .stock-evidence { grid-template-columns: minmax(0, 1fr); row-gap: .2rem; }
+  .stock-evidence > dt:not(:first-child) { margin-top: .5rem; }
+  .stock-evidence dd > .stock-evidence { margin: .2rem 0; }
+}
+@media (max-width: 650px) {
+  .stock-evidence { grid-template-columns: minmax(0, 1fr); row-gap: .2rem; }
+  .stock-evidence dt:not(:first-child) { margin-top: .5rem; }
+  .stock-evidence dd > .stock-evidence { margin: .2rem 0; }
+}
+.stock-review { max-width: 46rem; margin: 1.25rem 0; }
+.stock-review .protected-actions { margin-top: .7rem; }
+.stock-history { list-style: none; padding: 0; }
+.stock-history li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.stock-error { color: var(--ru-red, #f29c95); }

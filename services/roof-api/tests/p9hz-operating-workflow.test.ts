@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setupDatabase} from './helpers/database.js';
+import {documentReviewFixture} from './helpers/document-review.js';
+import {fieldCommand} from '../src/field/service.js';
+test('P9HZ replacement stays tied to the original field review and job',async()=>{const db=await setupDatabase();try{const f=await documentReviewFixture(db),r=(await f.createField()).result.record;
+ const data={...f.fieldData,documents:[{documentId:f.clean.document.id,versionId:f.clean.version.id}]};
+ const changed=await fieldCommand(db.pool,f.writer,'update',{data},'replace-field-evidence',r.id,1);assert.equal(changed.result.record.data.documents[0].versionId,f.clean.version.id);
+ await assert.rejects(fieldCommand(db.pool,f.writer,'update',{data:{...data,documents:[{documentId:f.quarantine.document.id,versionId:f.clean.version.id}]}},'mismatched-field-evidence',r.id,2));
+ }finally{await db.close();}});
